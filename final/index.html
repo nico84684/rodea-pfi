@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rodea · PFI UADE 2026</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style id="tema">
+/* Tema Rodea: verde campo, hueso y bronce (sección 12.4 del informe). */
+:root{
+  color-scheme:dark;
+  --bg:#12301f; --ink:#F0EBE0; --soft:#ddd7c8; --mute:#a8b6a8; --line:rgba(240,235,224,.16);
+  --c1:#C9A961; --c2:#9fcfa5; --c3:#E07B39;
+  --ok:#8fd19a; --warn:#E9A25F; --risk:#ff8577;
+  --glass:rgba(240,235,224,.07); --glass-hi:rgba(240,235,224,.18);
+  --panel-bg:rgba(10,30,19,.62);
+  --panel-shadow:0 0 0 1px rgba(240,235,224,.12),0 30px 70px rgba(0,0,0,.45);
+  --panel-blur:blur(12px);
+  --vignette:transparent;
+  --h1-grad:linear-gradient(#F0EBE0,#F0EBE0);
+  --scene-mode:dark; --display-weight:700;
+  --display:"Roboto Slab",Georgia,serif;
+  --body:"Roboto","Segoe UI",system-ui,sans-serif;
+  --mono:"Roboto Mono",ui-monospace,Consolas,monospace;
+}
+</style>
+<style id="motor">
+/* Motor de presentación: no editar para cambiar el estilo; cambiar el bloque #tema. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 65% 50%,transparent 40%,var(--vignette) 100%),linear-gradient(90deg,var(--vignette) 0%,transparent 46%)}
+body.no3d .vignette{display:none}
+.slide{position:fixed;inset:0;display:flex;align-items:center;padding-block:64px 72px;padding-left:max(16px,env(safe-area-inset-left,0px),6vw);padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;visibility:hidden}
+body.no3d .slide{justify-content:center}
+.slide.active{visibility:visible}
+.slide.active .panel{pointer-events:auto}
+.speaker-notes{display:none}
+.panel{position:relative;width:min(560px,100%);min-width:0;padding:30px 32px;border-radius:30px;max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:none;background:var(--panel-bg);backdrop-filter:var(--panel-blur);-webkit-backdrop-filter:var(--panel-blur);box-shadow:var(--panel-shadow)}
+body.no3d .panel{width:min(760px,100%)}
+.panel::-webkit-scrollbar{display:none}
+.panel.wide{width:min(660px,100%)}
+body.no3d .panel.wide{width:min(900px,100%)}
+.panel.bare{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;width:min(760px,100%);overflow:visible}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms + 220ms)}
+.slide.active .rv{opacity:1;transform:none}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c2);margin-bottom:14px}
+h1{font-family:var(--display);font-size:clamp(46px,7vw,104px);line-height:.95;font-weight:var(--display-weight,600);letter-spacing:-.045em;background:var(--h1-grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px;padding-right:.1em;text-wrap:balance}
+h2{font-family:var(--display);font-size:clamp(21px,2.2vw,31px);line-height:1.14;font-weight:var(--display-weight,600);letter-spacing:-.035em;margin-bottom:18px;text-wrap:balance}
+.sub{font-size:clamp(17px,1.45vw,21px);color:var(--soft);line-height:1.45;max-width:31em}
+.meta{margin-top:28px;font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.06em;line-height:1.7}
+.claim{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.035em;line-height:1.12;margin-bottom:14px;text-wrap:balance}
+.claim span,.hl{color:var(--c1)}
+ul.pts{list-style:none;display:grid;gap:11px}
+ul.pts li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.42;color:var(--soft)}
+ul.pts li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--c,var(--c1));box-shadow:0 0 12px var(--c,var(--c1))}
+ul.pts.bad li{--c:var(--risk)} ul.pts.good li{--c:var(--ok)}
+ul.pts b,.callout b{color:var(--ink);font-weight:600}
+.callout{margin-top:18px;padding:14px 18px;background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);font-size:14.5px;line-height:1.5;color:var(--soft);border-radius:20px}
+.big{font-family:var(--display);font-size:clamp(38px,4.4vw,62px);font-weight:var(--display-weight,600);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--body);font-size:.3em;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:8px}
+.g{color:var(--ok)} .r{color:var(--risk)} .a{color:var(--warn)} .c1{color:var(--c1)} .c2{color:var(--c2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stat{flex:1;min-width:120px;padding:13px 16px;border-radius:20px;background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.stat .n{font-family:var(--display);font-size:22px;font-weight:var(--display-weight,600);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tag{margin-left:auto;align-self:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--tc,var(--c2));background:color-mix(in srgb,var(--tc,var(--c2)) 16%,transparent)}
+.tag.ok{--tc:var(--ok)} .tag.mock{--tc:var(--warn)} .tag.risk{--tc:var(--risk)} .tag.next{--tc:var(--mute)}
+code{font-family:var(--mono);font-size:.82em;background:var(--glass);padding:2px 7px;border-radius:7px;color:var(--ink);overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.steps{list-style:none;display:grid;gap:7px;counter-reset:s}
+.step{counter-increment:s;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:9px 14px;border-radius:16px;transition:.35s;color:var(--mute);font-size:14.5px}
+.step::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--mute)}
+.step b{color:inherit;font-weight:600;min-width:92px}
+.step.active{background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);color:var(--ink)}
+.step.active::before{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:7px 13px;border-radius:999px;background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);font-size:13px;color:var(--soft)}
+.chip b{color:var(--c1);font-weight:600;margin-right:5px}
+.timeline{display:grid;gap:10px}
+.tl{display:grid;grid-template-columns:72px 1fr;gap:12px;font-size:14.5px;line-height:1.42;color:var(--soft)}
+.tl em{font-style:normal;font-family:var(--mono);color:var(--c1);font-size:12px;padding-top:2px}
+.tl b{color:var(--ink)}
+.ask{font-family:var(--display);font-size:clamp(22px,2.5vw,34px);line-height:1.16;font-weight:var(--display-weight,600);letter-spacing:-.035em;margin-bottom:18px;text-wrap:balance}
+.foot{margin-top:14px;font-size:11.5px;color:var(--mute);line-height:1.45}
+.lockup{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-bottom:26px}
+.lockup svg{width:clamp(58px,7.5vw,112px);height:auto;flex:none}
+.word{font-family:var(--display);font-weight:var(--display-weight,600);font-size:clamp(50px,7.6vw,116px);letter-spacing:-.055em;line-height:.9}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{display:grid;gap:6px;padding:14px;border-radius:20px;background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px color-mix(in srgb,var(--c,var(--c1)) 30%,transparent);min-width:0}
+.card .lvl{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--c1))}
+.card .lvl::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--c1))}
+.card .p{font-family:var(--display);font-size:30px;font-weight:var(--display-weight,600);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.card .who{font-size:12.5px;color:var(--mute);line-height:1.35}
+.card .act{font-size:13.5px;color:var(--soft);font-weight:600;line-height:1.3}
+.tw{overflow-x:auto;margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.38}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+.tbl td:first-child{color:var(--ink);font-weight:600}
+.tbl td.num{font-family:var(--mono);color:var(--c1);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl td.no{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--risk) 60%,transparent)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:130px 1fr 34px;gap:12px;align-items:center;font-size:13.5px;color:var(--soft)}
+.meter .bar{height:7px;border-radius:7px;background:var(--glass);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:calc(var(--v)*20%);border-radius:7px;background:var(--c,var(--ok))}
+.meter span{font-family:var(--mono);font-size:12px;color:var(--ink);text-align:right}
+.lanes{display:grid;gap:8px;font-family:var(--mono);font-size:12.5px}
+.lane{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lane-l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.box{padding:6px 10px;border-radius:10px;background:var(--glass);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--c1)) 45%,transparent);color:var(--ink)}
+.box.ok{--c:var(--ok)} .box.mock{--c:var(--warn)} .box.next{--c:var(--mute);color:var(--mute)}
+.arw{color:var(--mute)}
+.ctrl{display:grid;gap:4px;margin:9px 0}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft)}
+.ctrl label span{font-family:var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:var(--glass);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--c1);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:none;border-radius:50%;background:var(--c1);cursor:pointer}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 45%,transparent)}
+/* HUD */
+.brand{position:fixed;left:max(16px,env(safe-area-inset-left,0px),6vw);top:calc(20px + env(safe-area-inset-top,0px));z-index:6;display:flex;gap:14px;align-items:center}
+.brand .mini{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:var(--display-weight,600);font-size:15px;letter-spacing:-.04em}
+.brand .mini svg{width:24px;height:24px}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;color:var(--ac,var(--c2));background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.spk{display:flex;gap:9px;align-items:center;padding:6px 14px 6px 8px;border-radius:999px;background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);font-size:13px}
+.spk i{min-width:22px;height:22px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;color:var(--bg);background:var(--sc,var(--c1))}
+.hud{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px),6vw);display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:12px;color:var(--mute);z-index:5}
+.dots{display:flex;gap:6px;flex:1;flex-wrap:wrap;min-width:0}
+.dots button{width:18px;height:4px;border:none;border-radius:3px;background:var(--line);cursor:pointer;transition:.3s;padding:0}
+.dots button.on{background:var(--c1);width:34px}
+.dots button.done{background:color-mix(in srgb,var(--c1) 45%,transparent)}
+.dots button.sep{margin-left:14px}
+.dots button:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+.timer{text-align:right;line-height:1.5;padding:7px 15px;border-radius:18px;background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);font-variant-numeric:tabular-nums}
+.timer b{color:var(--ink);font-weight:600;font-size:14px}
+.timer.over .sl b,.timer.late .tt b{color:var(--warn)}
+.bar-top{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));z-index:6;transition:width .5s linear}
+.notes{position:fixed;right:max(20px,env(safe-area-inset-right,0px));top:calc(20px + env(safe-area-inset-top,0px));width:min(400px,calc(100% - 40px));max-height:calc(100vh - 130px);overflow:auto;padding:18px 22px;border-radius:26px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.4);z-index:8;font-size:14.5px;line-height:1.6;color:var(--soft)}
+.notes h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);margin-bottom:8px;font-weight:400}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:20;font-family:var(--mono);color:var(--mute);letter-spacing:.2em;font-size:12px;transition:opacity .8s}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  .slide{align-items:flex-end;padding-block:70px 64px}
+  body.no3d .slide{align-items:center}
+  .panel{padding:20px;max-height:58vh}
+  .panel.bare{max-height:none}
+  .cards3{grid-template-columns:1fr}
+  .meter{grid-template-columns:100px 1fr 30px}
+  .brand .spk span{display:none}
+  .timer{font-size:10.5px;padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+<style id="proyector">
+/* Proyector de resolución media: todo escala con --u (1% del alto de un cuadro 16:9) y tiene un piso en px. */
+:root{--u:min(1vh,.5625vw)}
+body{background:radial-gradient(1400px 820px at 88% -5%,#21523a 0%,transparent 62%),radial-gradient(1000px 700px at 0% 105%,#0a1d12 0%,transparent 65%),var(--bg)}
+body.no3d .slide{justify-content:center;padding:max(58px,calc(var(--u)*9)) 5vw max(66px,calc(var(--u)*10.5))}
+body.no3d .panel.stage{width:min(1600px,100%);max-height:none;overflow:visible;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:1}
+.brand .mini{font-family:"Roboto",system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.03em}
+.brand .mini svg{width:28px;height:28px}
+body.first .brand{opacity:0}
+body.nohud .hud,body.nohud .brand,body.nohud .bar-top,body.nohud .slidebar{opacity:0}
+.hud,.brand,.bar-top{transition:opacity .4s}
+/* versión publicada: sin cronómetro ni orador, con marca, unidad y avance */
+body.public .spk,body.public .timer,body.public .notes,body.public .bar-top{display:none}
+/* pie: avance según la slide */
+.brand .pill{font-size:12px;padding:7px 14px;color:var(--c2)}
+.prog{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-size:13px;color:var(--mute);white-space:nowrap;min-width:0}
+.prog b{font-family:var(--display);font-size:18px;color:var(--ink);font-weight:700}
+.prog span{overflow:hidden;text-overflow:ellipsis;color:var(--soft);max-width:34vw}
+.dots{flex:1;flex-wrap:nowrap;overflow:hidden}
+.dots button{flex:1 1 0;max-width:22px;min-width:5px;width:auto;height:6px}
+.dots button.on{flex-grow:2;max-width:40px}
+.dots button.sep{margin-left:10px}
+.slidebar{position:fixed;left:0;bottom:0;height:4px;width:0;background:var(--c1);z-index:6;transition:width .5s ease}
+/* logos de tecnologías */
+.tk{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:.32em;background:#F0EBE0;vertical-align:-.32em;margin-right:.38em;flex:none}
+.tk svg{width:1em;height:1em}
+.tks{display:flex;gap:.35em;margin-top:.5em;font-size:max(14px,calc(var(--u)*2.9))}
+.tks .tk{margin:0}
+.stackrow{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*2.2)}
+.stackrow span{display:inline-flex;align-items:center;gap:.45em;padding:calc(var(--u)*.7) calc(var(--u)*1.6) calc(var(--u)*.7) calc(var(--u)*.8);border-radius:99px;background:var(--glass);font-size:max(13px,calc(var(--u)*2.4));color:var(--soft)}
+.stackrow .tk{margin:0;vertical-align:0}
+
+.stage .kicker{font-size:max(13px,calc(var(--u)*2.4));letter-spacing:.16em;color:var(--c2);margin-bottom:calc(var(--u)*1.6);font-weight:600}
+.stage h2{font-size:max(24px,calc(var(--u)*6.1));line-height:1.1;margin-bottom:calc(var(--u)*3.4);letter-spacing:-.02em}
+.stage h2 em{font-style:normal;color:var(--c1)}
+.stage ul.pts{gap:calc(var(--u)*2.2)}
+.stage ul.pts li{font-size:max(16px,calc(var(--u)*3.6));line-height:1.3;padding-left:1.1em;color:var(--soft)}
+.stage ul.pts li::before{width:.42em;height:.42em;top:.45em;left:.1em}
+.stage .foot{font-size:max(12px,calc(var(--u)*2.05));margin-top:calc(var(--u)*2.6);color:var(--mute)}
+.stage .row{gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*3)}
+.stage .stat{padding:calc(var(--u)*1.7) calc(var(--u)*2.4);border-radius:calc(var(--u)*2.2);min-width:0}
+.stage .stat .l{font-size:max(11px,calc(var(--u)*1.95));margin-bottom:calc(var(--u)*.9);color:var(--soft);letter-spacing:.08em}
+.stage .stat .n{font-size:max(20px,calc(var(--u)*5.2));color:var(--ink);letter-spacing:-.03em}
+.stage .stat .n small{font-size:.5em;color:var(--mute);font-family:var(--body);font-weight:500;letter-spacing:0;margin-left:.2em}
+.stage .callout{font-size:max(15px,calc(var(--u)*3));padding:calc(var(--u)*2) calc(var(--u)*2.8);border-radius:calc(var(--u)*2.2);border-left:calc(var(--u)*.7) solid var(--c1);margin-top:calc(var(--u)*2.6);line-height:1.35}
+.stage .chips{gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*2.6)}
+.stage .chip{font-size:max(13px,calc(var(--u)*2.5));padding:calc(var(--u)*1) calc(var(--u)*2)}
+.stage .tbl{font-size:max(15px,calc(var(--u)*3.1))}
+.stage .tbl th{font-size:max(11px,calc(var(--u)*1.95));padding-bottom:calc(var(--u)*1.2);color:var(--c2)}
+.stage .tbl td{padding:calc(var(--u)*1.4) calc(var(--u)*2) calc(var(--u)*1.4) 0;color:var(--soft)}
+.stage .tbl td.num{font-family:var(--display);font-weight:700;color:var(--c1);text-align:right;padding-right:0}
+.stage .tbl th.num{text-align:right;padding-right:0}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--u)*6);align-items:center}
+.split.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.stage .split h2{font-size:max(22px,calc(var(--u)*5.3))}
+.nw{white-space:nowrap}
+.h3{font-family:var(--mono);font-size:max(11px,calc(var(--u)*2.1));letter-spacing:.1em;text-transform:uppercase;color:var(--c2);margin-bottom:calc(var(--u)*1.4)}
+.st{display:inline-block;font-family:var(--mono);font-size:.58em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2em .7em;border-radius:99px;vertical-align:.25em;margin-left:.35em;color:var(--sc,var(--ok));background:color-mix(in srgb,var(--sc,var(--ok)) 16%,transparent)}
+.st.plan{--sc:var(--warn)}
+
+/* portada y fotos de fondo */
+.ph{position:absolute;inset:0;background:center/cover no-repeat;z-index:0}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,38,24,.97) 0%,rgba(14,38,24,.88) 40%,rgba(14,38,24,.35) 100%),linear-gradient(0deg,rgba(14,38,24,.92) 0%,transparent 45%)}
+.slide.active .ph{animation:phin 1.6s ease both}
+@keyframes phin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.stage .lockup{gap:calc(var(--u)*3);margin-bottom:calc(var(--u)*4)}
+.stage .lockup svg{width:max(64px,calc(var(--u)*15))}
+.stage .word{font-family:"Roboto",system-ui,sans-serif;font-weight:700;font-size:max(56px,calc(var(--u)*17));letter-spacing:-.045em;color:var(--ink)}
+.stage .claim{font-size:max(24px,calc(var(--u)*5.8));font-weight:700;letter-spacing:-.02em;max-width:17em;margin-bottom:calc(var(--u)*3)}
+.stage .sub{font-size:max(16px,calc(var(--u)*3));max-width:40em;color:var(--soft)}
+.stage .meta{font-family:var(--body);font-size:max(14px,calc(var(--u)*2.7));color:var(--ink);letter-spacing:0;margin-top:calc(var(--u)*4.5);line-height:1.5}
+.stage .meta span{color:var(--mute)}
+.ruler{display:flex;gap:calc(var(--u)*1.1);align-items:center;margin-top:calc(var(--u)*3.2);font-family:var(--mono);font-size:max(12px,calc(var(--u)*2.2));color:var(--mute)}
+.ruler i{width:calc(var(--u)*1.1);height:calc(var(--u)*4.2);border-radius:99px;background:#869988}
+.ruler i.o{background:var(--c1)}
+.ruler span{margin-left:calc(var(--u)*1.6)}
+
+/* escala de condición corporal con ilustraciones */
+.ccstrip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*3.4)}
+.ccstrip figure{display:grid;gap:calc(var(--u)*.9);text-align:center}
+.ccstrip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:calc(var(--u)*1.4);filter:sepia(.3) saturate(.7);display:block}
+.ccstrip figcaption{font-family:var(--display);font-weight:700;font-size:max(15px,calc(var(--u)*3.4));color:var(--mute);line-height:1}
+.ccstrip figcaption small{display:block;font-family:var(--body);font-weight:500;font-size:.56em;margin-top:.35em}
+.ccstrip .opt img{box-shadow:0 0 0 calc(var(--u)*.6) var(--c1)}
+.ccstrip .opt figcaption{color:var(--c1)}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*4)}
+.fact .n{font-family:var(--display);font-weight:800;font-size:max(30px,calc(var(--u)*7.6));color:var(--c1);letter-spacing:-.03em;line-height:1}
+.fact p{font-size:max(14px,calc(var(--u)*2.9));color:var(--soft);line-height:1.3;margin-top:calc(var(--u)*1)}
+
+/* comparación lo publicado / lo que hace falta */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:calc(var(--u)*2.4);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.vs>div{padding:calc(var(--u)*1.8) calc(var(--u)*3);font-size:max(16px,calc(var(--u)*3.5));line-height:1.25;border-top:1px solid var(--line)}
+.vs>.hd{font-family:var(--mono);font-size:max(11px,calc(var(--u)*2.1));letter-spacing:.1em;text-transform:uppercase;border-top:none;padding-block:calc(var(--u)*1.6)}
+.vs>.l{color:var(--mute)}
+.vs>.r{color:var(--ink);font-weight:500;background:color-mix(in srgb,var(--c1) 10%,transparent)}
+.vs>.l::before{content:"✕";color:var(--risk);font-weight:700;margin-right:.6em}
+.vs>.r::before{content:"✓";color:var(--c1);font-weight:700;margin-right:.6em}
+.vs>.hd.r{color:var(--c1)} .vs>.hd::before{content:none}
+
+/* teléfonos con capturas reales */
+.phones{display:flex;gap:calc(var(--u)*3);justify-content:center;align-items:center}
+.phone{height:max(300px,calc(var(--u)*63));aspect-ratio:640/1651;border-radius:calc(var(--u)*3.4);overflow:hidden;background:#fff;box-shadow:0 0 0 calc(var(--u)*.9) #08170e,0 0 0 calc(var(--u)*1.15) rgba(240,235,224,.28),0 30px 60px rgba(0,0,0,.5)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone.tilt{transform:rotate(-3deg)} .phone.tilt2{transform:rotate(3deg) translateY(calc(var(--u)*2))}
+
+/* impacto */
+.quote{font-family:var(--display);font-weight:700;font-size:max(24px,calc(var(--u)*6.2));line-height:1.1;letter-spacing:-.02em;color:var(--ink);max-width:22em}
+.quote q{quotes:"«" "»"} .quote q::before,.quote q::after{color:var(--c1)}
+.by{font-size:max(14px,calc(var(--u)*2.6));color:var(--mute);margin:calc(var(--u)*1.6) 0 calc(var(--u)*4.4)}
+.stage .cards3{gap:calc(var(--u)*2)}
+.stage .card{padding:calc(var(--u)*2.6) calc(var(--u)*2.8);border-radius:calc(var(--u)*2.4);gap:calc(var(--u)*1)}
+.stage .card .lvl{font-size:max(11px,calc(var(--u)*2.1))}
+.stage .card .lvl::before{width:.8em;height:.8em}
+.stage .card .p{font-size:max(20px,calc(var(--u)*4.6));letter-spacing:-.02em}
+.stage .card .who{font-size:max(14px,calc(var(--u)*2.9));color:var(--soft);line-height:1.3}
+
+/* histograma en vivo / sobre fotos */
+.hist{width:100%;height:auto;display:block;font-family:var(--body)}
+.hist text{fill:var(--soft)}
+.hist .ax{font-family:var(--display);font-weight:700;font-size:30px;fill:var(--ink)}
+.hist .v{font-family:var(--display);font-weight:700;font-size:26px}
+.hist rect.b{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s}
+.slide.active .hist rect.b{transform:none}
+.legend2{display:flex;gap:calc(var(--u)*3);font-size:max(14px,calc(var(--u)*2.7));color:var(--soft);margin-bottom:calc(var(--u)*1.2)}
+.legend2 i{display:inline-block;width:.8em;height:.8em;border-radius:.2em;margin-right:.45em;vertical-align:-.05em}
+.kpi{display:grid;gap:calc(var(--u)*2.2)}
+.kpi>div{padding:calc(var(--u)*2) calc(var(--u)*2.6);border-radius:calc(var(--u)*2.2);background:var(--glass)}
+.kpi .n{font-family:var(--display);font-weight:800;font-size:max(28px,calc(var(--u)*7));line-height:1;color:var(--c1);letter-spacing:-.03em}
+.kpi p{font-size:max(14px,calc(var(--u)*2.8));color:var(--soft);line-height:1.3;margin-top:calc(var(--u)*.8)}
+
+/* arquitectura en carriles */
+.flow{display:grid;gap:calc(var(--u)*2.2)}
+.lane2{display:grid;grid-template-columns:calc(var(--u)*18) minmax(0,1fr);gap:calc(var(--u)*2);align-items:center}
+.lane2 .ll{font-family:var(--mono);font-size:max(11px,calc(var(--u)*2));letter-spacing:.08em;text-transform:uppercase;color:var(--c2);line-height:1.35}
+.lane2 .ll b{display:block;color:var(--ink);font-family:var(--display);text-transform:none;letter-spacing:0;font-size:1.45em;margin-bottom:.15em}
+.boxes{display:flex;align-items:stretch;gap:calc(var(--u)*.9)}
+.bx{flex:1;min-width:0;padding:calc(var(--u)*1.5) calc(var(--u)*1.7);border-radius:calc(var(--u)*1.8);background:var(--glass);border:2px solid color-mix(in srgb,var(--c,var(--c2)) 70%,transparent)}
+.bx b{display:block;font-size:max(14px,calc(var(--u)*2.85));color:var(--ink);line-height:1.12}
+.bx span{display:block;font-size:max(11px,calc(var(--u)*2.1));color:var(--mute);margin-top:calc(var(--u)*.6);line-height:1.25}
+.bx.key{--c:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.bx.plan{border-style:dashed;--c:var(--mute)}
+.ar{align-self:center;color:var(--c1);font-size:max(14px,calc(var(--u)*3));font-weight:700}
+.leg{display:flex;gap:calc(var(--u)*3);margin-top:calc(var(--u)*2.4);font-size:max(12px,calc(var(--u)*2.3));color:var(--mute)}
+.leg i{display:inline-block;width:1.6em;height:.9em;border-radius:.3em;border:2px solid var(--c2);margin-right:.5em;vertical-align:-.1em}
+.leg i.d{border-style:dashed;border-color:var(--mute)}
+
+/* barras horizontales */
+.hb{display:grid;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*2.2)}
+.hb .t{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:max(14px,calc(var(--u)*2.9));color:var(--soft)}
+.hb .t b{font-family:var(--display);color:var(--ink);font-size:1.3em;white-space:nowrap}
+.hb .track{height:max(12px,calc(var(--u)*3.2));border-radius:99px;background:var(--glass);overflow:hidden}
+.hb .track i{display:block;height:100%;width:var(--w);background:var(--c,var(--c2));border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .6s}
+.slide.active .hb .track i{transform:none}
+.box2{padding:calc(var(--u)*2.6) calc(var(--u)*3);border-radius:calc(var(--u)*2.4);background:var(--glass)}
+.box2 .say{font-family:var(--display);font-weight:700;font-size:max(16px,calc(var(--u)*3.4));color:var(--ink);margin-top:calc(var(--u)*2.2);line-height:1.2}
+.box2 .say em{font-style:normal;color:var(--c1)}
+
+/* negocio */
+.mk{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5em;font-size:max(15px,calc(var(--u)*3));color:var(--soft);margin-bottom:calc(var(--u)*1.8)}
+.mk b{font-family:var(--display);color:var(--c1);font-size:1.35em}
+.kpi4{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.8)}
+
+/* cierre */
+.stage .timeline{gap:calc(var(--u)*2);margin-top:calc(var(--u)*3.4)}
+.stage .tl{grid-template-columns:calc(var(--u)*7) 1fr;font-size:max(16px,calc(var(--u)*3.5));gap:calc(var(--u)*1.6);align-items:baseline}
+.stage .tl em{font-family:var(--display);font-weight:800;font-size:1.2em;color:var(--c1)}
+.stage .ask{font-size:max(24px,calc(var(--u)*6));line-height:1.1;max-width:20em}
+.stage .ask span{color:var(--c1)}
+.thanks{display:flex;align-items:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*5);font-family:var(--display);font-weight:700;font-size:max(20px,calc(var(--u)*4.4))}
+.thanks svg{width:max(44px,calc(var(--u)*9))}
+
+/* fotos y videos propios en tarjetas verticales */
+.media{display:flex;gap:calc(var(--u)*3);justify-content:center;align-items:center}
+.clip{position:relative;margin:0;height:max(300px,calc(var(--u)*63));aspect-ratio:464/832;border-radius:calc(var(--u)*3);overflow:hidden;background:#0a1a10;box-shadow:0 0 0 calc(var(--u)*.5) rgba(240,235,224,.22),0 30px 60px rgba(0,0,0,.5)}
+.clip.photo{aspect-ratio:9/16}
+.clip video,.clip img{width:100%;height:100%;object-fit:cover;display:block}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*6) calc(var(--u)*2.2) calc(var(--u)*2);background:linear-gradient(transparent,rgba(8,23,14,.94));font-size:max(13px,calc(var(--u)*2.5));color:var(--ink);line-height:1.3}
+.clip figcaption b{color:var(--c1)}
+
+/* demo */
+.stage .steps{gap:calc(var(--u)*1)}
+.stage .step{font-size:max(15px,calc(var(--u)*3.1));padding:calc(var(--u)*1.2) calc(var(--u)*2);border-radius:calc(var(--u)*1.8);color:var(--soft);gap:calc(var(--u)*1.8);flex-wrap:nowrap}
+.stage .step::before{font-size:.8em;color:var(--c1);font-weight:600}
+.stage .step b{min-width:0;color:var(--ink)}
+.stage .step.active{background:color-mix(in srgb,var(--c1) 16%,transparent);box-shadow:inset 0 0 0 2px var(--c1);color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:.5em;font-family:var(--mono);font-size:max(12px,calc(var(--u)*2.2));letter-spacing:.1em;text-transform:uppercase;color:var(--risk);margin-left:1em;vertical-align:.3em}
+.live::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--risk);box-shadow:0 0 0 .25em color-mix(in srgb,var(--risk) 25%,transparent)}
+.demo-rec{display:none}
+.demo-media.rec .demo-rec{display:block}
+.demo-media.rec .phones{display:none}
+.phones.sm{gap:calc(var(--u)*2)}
+.phones.sm .phone{height:max(260px,calc(var(--u)*52))}
+
+/* versión extendida */
+.st.risk{--sc:var(--risk)} .st.mid{--sc:var(--c1)}
+.stage .tbl.sm{font-size:max(13px,calc(var(--u)*2.6))}
+.stage .tbl.sm td{padding-block:calc(var(--u)*1.1)}
+.stage .tbl td .st{margin-left:0;vertical-align:.1em;font-size:.72em}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2.4);align-items:start}
+.shot{display:grid;gap:calc(var(--u)*1.6);justify-items:center;text-align:center;margin:0}
+.shot .phone{height:max(230px,calc(var(--u)*45))}
+.shot figcaption{font-size:max(13px,calc(var(--u)*2.45));color:var(--soft);line-height:1.3;max-width:15em}
+.shot figcaption b{display:block;color:var(--ink);font-size:1.08em}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.pgrid figure{margin:0;position:relative;border-radius:calc(var(--u)*1.4);overflow:hidden;box-shadow:0 0 0 2px rgba(240,235,224,.2),0 16px 36px rgba(0,0,0,.4)}
+.pgrid img{display:block;width:100%;aspect-ratio:1100/684;object-fit:cover;object-position:top left}
+.pgrid figcaption{position:absolute;left:0;bottom:0;padding:.35em .8em;background:rgba(8,23,14,.9);color:var(--ink);font-weight:600;font-size:max(12px,calc(var(--u)*2.3));border-top-right-radius:.6em}
+.persona .p{font-size:max(18px,calc(var(--u)*3.8))!important}
+.persona .q{font-family:var(--display);font-weight:700;font-size:max(15px,calc(var(--u)*2.9));line-height:1.22;color:var(--ink);margin-top:calc(var(--u)*.8)}
+.persona .q::before{content:"«";color:var(--c1)} .persona .q::after{content:"»";color:var(--c1)}
+.persona .src{font-family:var(--mono);font-size:max(10px,calc(var(--u)*1.8));color:var(--mute);margin-top:calc(var(--u)*.6)}
+.canvas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*1)}
+.canvas>div{background:var(--glass);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.7);font-size:max(12px,calc(var(--u)*2.4));color:var(--soft);line-height:1.3}
+.canvas h4{font-family:var(--mono);font-size:max(10px,calc(var(--u)*1.85));letter-spacing:.08em;text-transform:uppercase;color:var(--c2);margin-bottom:.5em;font-weight:600}
+.canvas .t2{grid-row:span 2}
+.canvas .uvp{background:color-mix(in srgb,var(--c1) 15%,transparent);box-shadow:inset 0 0 0 2px var(--c1)}
+.canvas .uvp p{font-family:var(--display);font-weight:700;color:var(--ink);font-size:1.18em;line-height:1.2}
+.canvas .c1{grid-column:1/3} .canvas .c2{grid-column:3/6}
+.chart{width:100%;height:auto;display:block;font-family:var(--body)}
+.chart text{fill:var(--soft);font-size:22px}
+.chart .lbl{font-family:var(--display);font-weight:700;font-size:21px}
+.chart polyline{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 1.6s ease .5s}
+.slide.active .chart polyline{stroke-dashoffset:0}
+.map{display:block;width:auto;max-width:100%;height:min(48vh,560px);margin:0 auto;font-family:var(--body)}
+.map text{fill:var(--soft);font-size:19px}
+.map .ax{fill:var(--mute);font-size:18px}
+.map .me{font-family:var(--display);font-weight:700;font-size:24px;fill:var(--c1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*5)}
+
+/* anexo: accesos para profundizar, índice y volver */
+.deep{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*1);margin-top:calc(var(--u)*2.4);font-family:var(--mono);font-size:max(10px,calc(var(--u)*1.9));letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.deep button,.apnav button{font-family:var(--body);font-weight:600;font-size:max(13px,calc(var(--u)*2.4));letter-spacing:0;text-transform:none;padding:.3em .9em;border-radius:99px;background:transparent;border:1.5px solid color-mix(in srgb,var(--c1) 65%,transparent);color:var(--c1);cursor:pointer;transition:background .2s}
+.deep button::after{content:" →"}
+.deep button:hover,.apnav button:hover,.deep button:focus-visible,.apnav button:focus-visible{background:color-mix(in srgb,var(--c1) 18%,transparent);outline:none}
+.apnav{position:fixed;right:max(16px,env(safe-area-inset-right,0px),2vw);top:calc(20px + env(safe-area-inset-top,0px));z-index:7;display:none;gap:10px}
+body.inap .apnav{display:flex}
+.apnav button{background:color-mix(in srgb,var(--bg) 80%,transparent);font-size:14px}
+.apnav .back[hidden]{display:none}
+.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*1.8);align-items:start}
+.idx .grp{display:grid;gap:calc(var(--u)*1)}
+.idx h3{font-family:var(--mono);font-size:max(11px,calc(var(--u)*2));letter-spacing:.12em;text-transform:uppercase;color:var(--gc,var(--c2));padding-bottom:calc(var(--u)*1);border-bottom:3px solid var(--gc,var(--c2));margin-bottom:calc(var(--u)*.4)}
+.idx button{display:grid;gap:.2em;text-align:left;padding:calc(var(--u)*1.3) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.6);border:none;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);font-family:var(--body);font-size:max(12px,calc(var(--u)*2.15));line-height:1.25;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.idx button b{font-family:var(--display);font-size:max(14px,calc(var(--u)*2.9));color:var(--ink);font-weight:700}
+.idx button i{font-style:normal;font-family:var(--mono);font-size:.85em;color:var(--gc,var(--c2))}
+.idx button:hover,.idx button:focus-visible{transform:translateY(-2px);background:color-mix(in srgb,var(--gc,var(--c2)) 14%,transparent);box-shadow:inset 0 0 0 2px var(--gc,var(--c2));outline:none}
+
+@media(prefers-reduced-motion:reduce){.chart polyline{transition:none;stroke-dashoffset:0}}
+@media(max-width:900px){
+  .shots,.pgrid,.two{grid-template-columns:1fr 1fr} .canvas{grid-template-columns:1fr 1fr} .canvas .c1,.canvas .c2{grid-column:auto}
+  .media{flex-wrap:wrap} .clip{height:40vh}
+  .split,.split.even,.facts3,.kpi4{grid-template-columns:1fr}
+  .ccstrip{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .phone{height:42vh}
+  .boxes{flex-wrap:wrap} .ar{display:none} .lane2{grid-template-columns:1fr}
+  body.no3d .slide{align-items:flex-start;overflow-y:auto;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){.slide.active .ph{animation:none}.hist rect.b,.hb .track i{transition:none;transform:none}}
+</style>
+</head>
+<body class="public">
+<script type="application/json" id="deck-config">
+{
+  "brand": {"name": "rodea", "logo": true},
+  "threeD": false,
+  "speakers": {
+    "A": {"name": "Nicole Blanco", "role": "Nicole · Producto y negocio", "color": "#C9A961"},
+    "B": {"name": "Nicolás Fernández", "role": "Nicolás · Datos y técnica", "color": "#9fcfa5"}
+  },
+  "acts": [
+    {"name": "Acto 1 · Problema, investigación, Rodea y demo", "short": "PROBLEMA", "target": 380},
+    {"name": "Acto 2 · Datos, modelo y teléfono", "short": "TÉCNICA", "target": 365},
+    {"name": "Acto 3 · Negocio, objetivos y cierre", "short": "CIERRE", "target": 160},
+    {"name": "Anexo · Para profundizar", "short": "ANEXO", "target": 580}
+  ]
+}
+</script>
+<!-- Isotipo de Rodea (informe, sección 12.4): cabeza bovina mocha en hueso sobre verde campo y regla de nueve marcas con el óptimo 5–6 en bronce. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="#1C4630"/>
+    <g fill="#F0EBE0">
+      <path d="M23 20.6C18.6 16.6 11.2 16.9 8.2 19.7C11 23.7 17.6 25.2 23 23.9Z"/>
+      <path d="M41 20.6C45.4 16.6 52.8 16.9 55.8 19.7C53 23.7 46.4 25.2 41 23.9Z"/>
+      <path d="M32 11.5C39.6 11.5 43.6 14.6 43.6 20.2C43.6 25.8 40.9 29.4 39.7 33.4V38.8C39.7 43.1 36.6 45.6 32 45.6C27.4 45.6 24.3 43.1 24.3 38.8V33.4C23.1 29.4 20.4 25.8 20.4 20.2C20.4 14.6 24.4 11.5 32 11.5Z"/>
+    </g>
+    <g fill="#869988">
+      <rect x="12.9" y="50" width="2.6" height="6.4" rx="1.3"/><rect x="17.35" y="50" width="2.6" height="6.4" rx="1.3"/><rect x="21.8" y="50" width="2.6" height="6.4" rx="1.3"/><rect x="26.25" y="50" width="2.6" height="6.4" rx="1.3"/>
+      <rect x="30.7" y="50" width="2.6" height="6.4" rx="1.3" fill="#C9A961"/><rect x="35.15" y="50" width="2.6" height="6.4" rx="1.3" fill="#C9A961"/>
+      <rect x="39.6" y="50" width="2.6" height="6.4" rx="1.3"/><rect x="44.05" y="50" width="2.6" height="6.4" rx="1.3"/><rect x="48.5" y="50" width="2.6" height="6.4" rx="1.3"/>
+    </g>
+  </symbol>
+</defs></svg>
+<div id="load">CARGANDO…</div>
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+<div class="bar-top" id="bar"></div>
+<!-- Logos de tecnologías: Simple Icons 11.0.0 (CC0). Marcas de sus respectivos dueños, usadas solo para identificarlas. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-flutter" viewBox="0 0 24 24"><path fill="#02569B" d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></symbol>
+  <symbol id="i-dart" viewBox="0 0 24 24"><path fill="#0175C2" d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="#34A853" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+  <symbol id="i-tensorflow" viewBox="0 0 24 24"><path fill="#FF6F00" d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788-.018-4.618-3.074-1.756V7.603l6.168 3.564z"/></symbol>
+  <symbol id="i-firebase" viewBox="0 0 24 24"><path fill="#FFCA28" d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z"/></symbol>
+  <symbol id="i-pytorch" viewBox="0 0 24 24"><path fill="#EE4C2C" d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/></symbol>
+  <symbol id="i-onnx" viewBox="0 0 24 24"><path fill="#005CED" d="M23.0325 11.2963c-.0503 0-.1006 0-.1508.0126l-4.021-7.4387c.0754-.1383.1131-.289.1131-.4524 0-.5403-.4398-.9675-.9675-.9675-.2765 0-.5278.113-.7037.3015L9.286 1.156C9.2357.6785 8.821.3016 8.3184.3016c-.5277 0-.9675.4398-.9675.9675 0 .1634.0377.3141.113.4524l-6.245 8.9591c-.0753-.0251-.1633-.0377-.2513-.0377-.5403 0-.9675.4398-.9675.9676 0 .5403.4398.9675.9675.9675h.0377l3.3676 8.3309c-.0503.1257-.088.2639-.088.402 0 .5404.4398.9676.9676.9676.2764 0 .5277-.113.7036-.3015l10.1152.9926c.1005.4273.49.7288.9424.7288.5403 0 .9676-.4398.9676-.9675 0-.2388-.088-.465-.2262-.6283l5.1141-8.8712c.0503.0126.1005.0126.1634.0126.5403 0 .9675-.4398.9675-.9676 0-.5403-.4272-.98-.9675-.98zM17.2272 4.021c.1131.1508.2765.264.4524.3267l-1.533 11.5728c-.1005.0252-.1885.0503-.2764.1005L7.4513 8.708c.0251-.0754.0377-.1634.0377-.2514 0-.0628-.0126-.1256-.0126-.1884zm4.8754 8.5068l-5.177 3.556a1.105 1.105 0 0 0-.1256-.0753L18.3455 4.335h.0126l3.9456 7.288c-.1508.1759-.2388.3895-.2388.6408 0 .1005.0126.1885.0377.2638zM6.3832 7.5016c-.4649.0754-.8293.4775-.8293.955v.0628l-3.4555 2.0481 5.378-7.7026zm.3519 1.91c.1256-.0252.2513-.088.3518-.1634l8.356 7.2628c-.0377.113-.0628.2262-.0628.3518v.0503l-9.311 3.845c-.1382-.201-.3518-.3518-.6031-.402zm8.8963 8.1172c.1257.1382.3016.2513.5026.289l.465 4.046c-.201.1006-.3519.264-.4524.4524l-9.8136-.955zm1.1435.2136c.3267-.1633.5403-.49.5403-.867 0-.088-.0126-.1634-.0377-.2513l4.7372-3.2545-4.8 8.331zm.2513-14.3497l-9.889 4.31-.1131-.0755 1.2565-5.3906h.0377c.3393 0 .6409-.1759.8168-.4397l7.891 1.5706zM1.935 11.6105c0-.0629-.0126-.1257-.0126-.1885l3.9079-2.2995c.0754.0754.1633.1508.2638.201L4.8252 20.243l-3.2043-7.9036c.1885-.176.3142-.4398.3142-.7288Z"/></symbol>
+  <symbol id="i-fastapi" viewBox="0 0 24 24"><path fill="#009688" d="M12 0C5.375 0 0 5.375 0 12c0 6.627 5.375 12 12 12 6.626 0 12-5.373 12-12 0-6.625-5.373-12-12-12zm-.624 21.62v-7.528H7.19L13.203 2.38v7.528h4.029L11.376 21.62z"/></symbol>
+  <symbol id="i-python" viewBox="0 0 24 24"><path fill="#3776AB" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></symbol>
+  <symbol id="i-docker" viewBox="0 0 24 24"><path fill="#2496ED" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol>
+  <symbol id="i-postgresql" viewBox="0 0 24 24"><path fill="#4169E1" d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol>
+  <symbol id="i-googlecloud" viewBox="0 0 24 24"><path fill="#4285F4" d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></symbol>
+</defs></svg>
+
+
+
+<section class="slide" data-act="1" data-spk="A" data-t="20" data-scene="">
+  <div class="ph" style="background-image:url(img/rodeo-sierras.jpg)"></div>
+  <div class="panel bare stage">
+    <div class="lockup rv"><svg viewBox="0 0 64 64" role="img" aria-label="Logo de Rodea"><use href="#logo"/></svg><span class="word">rodea</span></div>
+    <p class="claim rv">La condición corporal de tu rodeo, <span>en el bolsillo.</span></p>
+    <p class="sub rv">Evaluación automatizada de la condición corporal en ganado de carne con visión por computadora y aprendizaje profundo.</p>
+    <div class="ruler rv"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><span>escala 1–9 · óptimo 5–6</span></div>
+    <p class="meta rv">Nicole Camila Blanco · Nicolás Sebastián Fernández<br><span>Tutor: Lucas Guido Katarzynski · Ingeniería en Informática · UADE · 2026</span></p>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="1" data-spk="A" data-t="60" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">01 · El problema</p>
+    <h2 class="rv">La vaca flaca que no se ve en agosto <em>es el ternero que no nace</em></h2>
+    <div class="ccstrip rv">
+      <figure><img src="img/cc1.jpg" alt="Vaca en condición corporal 1"><figcaption>1<small>Emaciado</small></figcaption></figure>
+      <figure><img src="img/cc2.jpg" alt="Vaca en condición corporal 2"><figcaption>2<small>Muy flaco</small></figcaption></figure>
+      <figure><img src="img/cc3.jpg" alt="Vaca en condición corporal 3"><figcaption>3<small>Flaco</small></figcaption></figure>
+      <figure><img src="img/cc4.jpg" alt="Vaca en condición corporal 4"><figcaption>4<small>Lev. flaco</small></figcaption></figure>
+      <figure class="opt"><img src="img/cc5.jpg" alt="Vaca en condición corporal 5"><figcaption>5<small>Moderado</small></figcaption></figure>
+      <figure class="opt"><img src="img/cc6.jpg" alt="Vaca en condición corporal 6"><figcaption>6<small>Bueno</small></figcaption></figure>
+      <figure><img src="img/cc7.jpg" alt="Vaca en condición corporal 7"><figcaption>7<small>Muy bueno</small></figcaption></figure>
+      <figure><img src="img/cc8.jpg" alt="Vaca en condición corporal 8"><figcaption>8<small>Gordo</small></figcaption></figure>
+      <figure><img src="img/cc9.jpg" alt="Vaca en condición corporal 9"><figcaption>9<small>Muy gordo</small></figcaption></figure>
+    </div>
+    <div class="facts3">
+      <div class="fact rv"><div class="n">A ojo</div><p>sin instrumento, y dos evaluadores no siempre coinciden</p></div>
+      <div class="fact rv"><div class="n">45 días</div><p>tarda una vaca en cambiar su estado: agosto es la última ventana</p></div>
+      <div class="fact rv"><div class="n">+28 %</div><p>de preñez al subir la CC de 2,5 a 3,5 (escala 1–5)</p></div>
+    </div>
+    <p class="foot rv">Fuentes: user research propio (2026); +28 %: SAPA. Ilustraciones de la escala: University of Minnesota.</p>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="1" data-spk="A" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">02 · La brecha</p>
+    <h2 class="rv">La tecnología existe, pero se hizo para el tambo, <em>no para la cría</em></h2>
+    <div class="vs rv">
+      <div class="hd l">Lo publicado</div><div class="hd r">Lo que necesita la cría argentina</div>
+      <div class="l">Vacas lecheras</div><div class="r">Aberdeen Angus, Hereford, Brangus</div>
+      <div class="l">Cámara fija o 3D en la manga</div><div class="r">El celular que el productor ya tiene</div>
+      <div class="l">Con conexión</div><div class="r">Sin señal en los lotes del fondo</div>
+      <div class="l">Datos de otras razas y países</div><div class="r">Datos de razas argentinas, que hoy no existen</div>
+    </div>
+    <p class="foot rv">Fuente: estado del arte del informe (cap. 2), incluidos CControl.Ar (cámara 3D fija) y EdgeBCS-YOLO (2026).</p>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-arte">Mapa del estado del arte</button></div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="1" data-spk="A" data-t="50" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">03 · Hipótesis y objetivos</p>
+    <h2 class="rv">Una pregunta medible, <em>con la prueba fijada antes de medir</em></h2>
+    <div class="tw rv"><table class="tbl">
+      <thead><tr><th>Hipótesis</th><th>Qué afirma</th><th>Prueba</th></tr></thead>
+      <tbody>
+        <tr><td>H1 · principal</td><td>Ajustar el modelo con fotos propias de razas argentinas mejora la estimación frente al mismo modelo sin ajustar</td><td>McNemar e IC 95 % del MAE</td></tr>
+        <tr><td>H2</td><td>El modelo concuerda con el experto casi como un segundo experto</td><td>IC 95 % de la diferencia de Kappa</td></tr>
+        <tr><td>H3</td><td>Achicarlo para el teléfono cuesta 5 puntos de exactitud o menos</td><td>Diferencia pareada</td></tr>
+      </tbody>
+    </table></div>
+    <div class="chips rv">
+      <span class="chip"><b>OE1</b>Conjunto de datos</span>
+      <span class="chip"><b>OE2</b>Línea de base</span>
+      <span class="chip"><b>OE3</b>Contraste de la mejora</span>
+      <span class="chip"><b>OE4</b>En el teléfono, ≤ 2 s</span>
+      <span class="chip"><b>OE5</b>Usabilidad</span>
+    </div>
+    <p class="foot rv">Tipología: investigación. Escala 1–9; tolerancia de ±1 punto; partición por animal; α = 0,05.</p>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="1" data-spk="A" data-t="50" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">04 · User research</p>
+        <h2 class="rv">Fuimos a escuchar <em>antes de construir</em></h2>
+        <div class="row rv">
+          <div class="stat"><div class="l">Entrevistas en profundidad</div><div class="n">5</div></div>
+          <div class="stat"><div class="l">Jornadas de observación</div><div class="n">8</div></div>
+        </div>
+        <ul class="pts" style="margin-top:calc(var(--u)*3)">
+          <li class="rv"><b>Sin instrumento:</b> la condición se evalúa a ojo.</li>
+          <li class="rv"><b>Sin desempate:</b> si dos evaluadores no coinciden, no hay cómo resolverlo.</li>
+          <li class="rv"><b>Sin señal:</b> la herramienta tiene que funcionar sin conexión.</li>
+        </ul>
+        <div class="deep rv">Profundizar <button type="button" data-go="ap-ur">User research</button><button type="button" data-go="ap-hallazgos">Hallazgos</button><button type="button" data-go="ap-personas">Personas</button></div>
+      </div>
+      <div>
+        <p class="quote rv" style="font-size:max(22px,calc(var(--u)*5.2))"><q>Si evita diez vacas vacías en el año, se paga sola.</q></p>
+        <p class="by rv">E5 · médico veterinario, más de 20 años en cría</p>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="1" data-spk="A" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">05 · La solución</p>
+        <h2 class="rv">Tres aplicaciones: <em>dos para crear el dato, una para usarlo</em></h2>
+        <div class="cards3 rv">
+          <div class="card" style="--c:var(--c2)"><div class="lvl">Instrumento</div><div class="p">Rodea Campo</div><div class="who">Captura guiada de tres vistas, sin conexión, con raza, pelaje y sexo.</div></div>
+          <div class="card" style="--c:var(--c2)"><div class="lvl">Instrumento</div><div class="p">Rodea Panel</div><div class="who">Puntuación a ciegas desde la web, exportación versionada.</div></div>
+          <div class="card" style="--c:var(--c1)"><div class="lvl">Producto</div><div class="p">Rodea</div><div class="who">Raza y dos fotos: la condición corporal en el teléfono, sin señal.</div></div>
+        </div>
+        <div class="callout rv"><b>Impacto:</b> detectar la vaca flaca a tiempo, cuando todavía hay margen para corregirla.</div>
+        <div class="deep rv">Profundizar <button type="button" data-go="ap-rodea">Rodea</button><button type="button" data-go="ap-campo">Rodea Campo</button><button type="button" data-go="ap-panel">Rodea Panel</button></div>
+      </div>
+      <div class="phones rv">
+        <div class="phone"><img src="img/r071_inicio.jpg" alt="Rodea 0.7.1: pantalla de inicio con las últimas evaluaciones"></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="1" data-spk="A+B" data-t="120" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">Rodea 0.7.1 en el teléfono</p>
+        <h2 class="rv">De la foto al puntaje, <em>en modo avión</em></h2>
+        <ol class="steps" id="pasosDemo">
+          <li class="step rv"><b>Modo avión:</b> sin señal, como en el potrero.</li>
+          <li class="step rv"><b>Raza:</b> Aberdeen Angus.</li>
+          <li class="step rv"><b>Foto de costado:</b> el detector marca la vaca.</li>
+          <li class="step rv"><b>Foto de atrás:</b> la primera ya se procesa.</li>
+          <li class="step rv"><b>Resultado:</b> CC 1–9, precisión y aviso orientativo.</li>
+          <li class="step rv"><b>Historial:</b> para compartir con el asesor.</li>
+        </ol>
+        
+      </div>
+      <div class="demo-media rv" id="demoMedia">
+        <div class="media"><figure class="clip demo-rec"><video src="img/demo-rodea.mp4" muted playsinline preload="auto" aria-label="Grabación de la demo de Rodea"></video></figure></div>
+        <div class="phones sm">
+          <div class="phone"><img src="img/r071_elegir.jpg" alt="Rodea 0.7.1: elegir la vaca evaluada"></div>
+          <div class="phone"><img src="img/r071_resultado.jpg" alt="Rodea 0.7.1: resultado con el aviso de estimación orientativa"></div>
+          <div class="phone"><img src="img/r071_detalle.jpg" alt="Rodea 0.7.1: evaluación guardada en el historial"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+
+
+<section class="slide" data-act="2" data-spk="B" data-t="60" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">06 · El instrumento y el dataset</p>
+        <h2 class="rv">El dato no existía: <em>construimos el instrumento</em></h2>
+        <ul class="pts">
+          <li class="rv"><b>Rodea Campo:</b> tres vistas guiadas, con raza, sin conexión.</li>
+          <li class="rv"><b>Rodea Panel:</b> puntuación a distancia; el servidor impone el ciego.</li>
+        </ul>
+        <div class="row rv">
+          <div class="stat"><div class="l">Jornadas</div><div class="n">8</div></div>
+          <div class="stat"><div class="l">Animales</div><div class="n">99</div></div>
+          <div class="stat"><div class="l">Fotos</div><div class="n">232</div></div>
+          <div class="stat"><div class="l">Puntajes ciegos</div><div class="n">297</div></div>
+        </div>
+        <div class="deep rv">Profundizar <button type="button" data-go="ap-campo">Rodea Campo</button><button type="button" data-go="ap-panel">Rodea Panel</button></div>
+      </div>
+      <div class="media rv">
+        <figure class="clip"><video src="img/campo.mp4" poster="img/campo-poster.jpg" muted loop playsinline preload="auto" aria-label="Video de trabajo con la hacienda en el campo"></video><figcaption>En el campo, el animal se mueve: <b>la toma dura segundos</b>.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="2" data-spk="B" data-t="70" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">07 · La etiqueta</p>
+    <h2 class="rv">La etiqueta es el eslabón más débil, <em>y la medimos antes de entrenar</em></h2>
+    <div class="split even">
+      <div class="box2 rv">
+        <p class="h3">Foto contra vivo, sobre los mismos animales</p>
+        <div class="hb"><div class="t">Con la evaluadora de campo <b>−2,1</b></div><div class="track"><i style="--w:84%;--c:var(--risk)"></i></div></div>
+        <div class="hb"><div class="t">Con el evaluador de campo 2 <b>−0,3</b></div><div class="track"><i style="--w:12%;--c:var(--ok)"></i></div></div>
+        <div class="hb"><div class="t">Entre puntajes sobre fotos, a ±1 <b>88–95 %</b></div><div class="track"><i style="--w:92%;--c:var(--c2)"></i></div></div>
+        <p class="say">Con imágenes de referencia: <em>ordenan bien, pero comprimen la escala.</em></p>
+      </div>
+      <div class="box2 rv" style="box-shadow:inset 0 0 0 2px var(--c1)">
+        <p class="h3">Después de la entrega · 269 vacas sintéticas, 3 evaluadores a ciegas</p>
+        <div class="hb"><div class="t">Ordenan casi igual (Spearman) <b>0,81–0,87</b></div><div class="track"><i style="--w:85%;--c:var(--ok)"></i></div></div>
+        <div class="hb"><div class="t">Coinciden en el número exacto <b>19–33 %</b></div><div class="track"><i style="--w:26%;--c:var(--warn)"></i></div></div>
+        <p class="say">La foto contiene la condición; <em>falta un ancla común.</em></p>
+      </div>
+    </div>
+    <p class="foot rv">Decisión: entrenar solo con puntajes sobre fotos, que es lo que ve el modelo. Sintéticas: cada evaluador corrido entre +0,4 y +0,7 puntos respecto de E5; mediana de los tres contra lo pedido al generador: Spearman 0,93.</p>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="2" data-spk="B" data-t="45" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">08 · Arquitectura</p>
+    <h2 class="rv">El modelo corre en el teléfono, <em>porque en el potrero no hay señal</em></h2>
+    <div class="flow">
+      <div class="lane2 rv"><div class="ll"><b>Teléfono</b>sin señal<div class="tks"><i class="tk" title="Flutter"><svg><use href="#i-flutter"/></svg></i><i class="tk" title="Dart"><svg><use href="#i-dart"/></svg></i><i class="tk" title="Android"><svg><use href="#i-android"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>Calidad</b><span>nitidez y brillo</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Detector</b><span>EfficientDet-Lite0 · 16 bits · 7,3 MB</span></div><span class="ar">→</span><div class="bx"><b>Recorte</b><span>al animal · 5 recuadros</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Modelo CC</b><span>MobileNetV3 · TFLite</span></div><span class="ar">→</span><div class="bx"><b>Resultado</b><span>CC + precisión medida</span></div></div></div>
+      <div class="lane2 rv"><div class="ll"><b>Nube</b>cuando hay señal<div class="tks"><i class="tk" title="Firebase"><svg><use href="#i-firebase"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>cola local, sin pérdidas</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Re-puntuación</b><span>diseñado</span></div></div></div>
+      <div class="lane2 rv"><div class="ll"><b>Pipeline ML</b>entrenamiento<div class="tks"><i class="tk" title="Python"><svg><use href="#i-python"/></svg></i><i class="tk" title="PyTorch"><svg><use href="#i-pytorch"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>Exportación</b><span>versionada e inmutable</span></div><span class="ar">→</span><div class="bx"><b>Partición</b><span>por animal y por jornada</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-pytorch"/></svg></i>PyTorch</b><span>ajuste y evaluación</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-onnx"/></svg></i>ONNX → TFLite</b><span>misma salida que PyTorch</span></div></div></div>
+    </div>
+    <div class="leg rv"><span><i></i>Implementado</span><span><i class="d"></i>Diseñado, pendiente</span></div>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-adr">Decisiones de arquitectura</button><button type="button" data-go="ap-req">Requerimientos</button><button type="button" data-go="ap-pruebas">Pruebas</button></div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="2" data-spk="B" data-t="80" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">09 · El contraste de la hipótesis</p>
+    <h2 class="rv">No rechazamos la hipótesis nula, <em>y sabemos por qué</em></h2>
+    <div class="split even">
+      <div class="box2 rv">
+        <p class="h3">H1 · pruebas fijadas de antemano</p>
+        <div class="tw"><table class="tbl sm">
+          <thead><tr><th>Conjunto</th><th>Ajustado contra sin ajustar</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>51 animales</td><td>Error +0,04 (IC −0,02 a +0,10) · McNemar p = 1,00</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
+            <tr><td>99 animales</td><td>Error −0,085 (IC −0,14 a −0,03) · aciertos a ±1 sin cambio, p = 1,00</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="box2 rv">
+        <p class="h3">¿Por qué le gana al promedio con 99?</p>
+        <div class="hb"><div class="t">Modelo ajustado (MAE) <b>0,60</b></div><div class="track"><i style="--w:60%;--c:var(--c2)"></i></div></div>
+        <div class="hb"><div class="t">Responder siempre el promedio <b>0,77</b></div><div class="track"><i style="--w:77%;--c:var(--mute)"></i></div></div>
+        <div class="hb"><div class="t">Correlación dentro de una misma jornada <b>≈ 0</b></div><div class="track"><i style="--w:2%;--c:var(--risk)"></i></div></div>
+        <p class="say">Aprendió <em>de dónde viene la foto</em>, no la condición de la vaca.</p>
+      </div>
+    </div>
+    <p class="foot rv">MobileNetV3-Large, siempre medido con animales que el modelo no vio. La jornada arrastra establecimiento, raza, luz y teléfono. H2 se rechaza (Kappa 0,00 frente a 0,57 del segundo experto).</p>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-corridas">Corridas de entrenamiento</button></div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="2" data-spk="B" data-t="60" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">10 · Recorte y sintéticas</p>
+    <h2 class="rv">Dos intentos de <em>sacarle el atajo</em></h2>
+    <div class="split even">
+      <div class="box2 rv">
+        <p class="h3">Recortar la foto al animal · jornadas nunca vistas</p>
+        <div class="hb"><div class="t">Modelo con recorte, el de la app <b>0,73</b></div><div class="track"><i style="--w:73%;--c:var(--ok)"></i></div></div>
+        <div class="hb"><div class="t">Responder siempre el promedio <b>0,83</b></div><div class="track"><i style="--w:83%;--c:var(--mute)"></i></div></div>
+        <p class="say">Le gana al promedio, <em>pero todavía no ordena:</em> por eso la app dice «orientativa».</p>
+      </div>
+      <div class="box2 rv">
+        <p class="h3">Sumar 269 vacas generadas · jornadas ya vistas</p>
+        <div class="hb"><div class="t">Solo reales (MAE) <b>0,60</b></div><div class="track"><i style="--w:60%;--c:var(--c2)"></i></div></div>
+        <div class="hb"><div class="t">Reales + sintéticas <b>0,72</b></div><div class="track"><i style="--w:72%;--c:var(--risk)"></i></div></div>
+        <p class="say">Si ya vio la jornada, <em>empeoran.</em> En jornadas nuevas, sin diferencia clara.</p>
+      </div>
+    </div>
+    <p class="foot rv">MAE: error medio en puntos de la escala 1–9. Recorte: seis semillas, dejando afuera una jornada por vez. Sintéticas, solo en entrenamiento; cambio del MAE (IC 95 %). Jornadas ya vistas, foto completa: +0,12 (0,06 a 0,18) con un evaluador, en las barras, y +0,15 (0,08 a 0,23) con tres*. Jornadas nuevas: −0,01 (−0,07 a 0,06)* con foto completa y −0,05 (−0,13 a 0,02) con recorte. *Posterior a la entrega.</p>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="2" data-spk="B" data-t="50" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">11 · En el teléfono</p>
+        <h2 class="rv"><em>1,7 segundos</em> por animal en un teléfono de gama media</h2>
+        <div class="row rv">
+          <div class="stat"><div class="l">Galaxy A15 · requisito ≤ 2 s</div><div class="n">1,7<small>s</small></div></div>
+          <div class="stat"><div class="l">Galaxy Z Fold5</div><div class="n">1,05<small>s</small></div></div>
+          <div class="stat"><div class="l">moto g15</div><div class="n">≈ 2,5<small>s</small></div></div>
+        </div>
+        <div class="tw rv" style="margin-top:calc(var(--u)*3)"><table class="tbl sm">
+          <thead><tr><th>Modelo de CC</th><th>Tamaño</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>32 bits</td><td>11,9 MB</td><td>Idéntico a PyTorch</td></tr>
+            <tr><td>16 bits</td><td>6,0 MB</td><td><span class="st">Equivalente</span></td></tr>
+            <tr><td>8 bits</td><td>menor</td><td><span class="st risk">Cambia la CC de 13 a 30 de 99 animales</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="foot rv">A15: promedio de 10 mediciones, todas por debajo de 2 s. Cada foto se prepara mientras se saca la siguiente. Cinco recuadros por foto, promediados: estabilidad ante el encuadre.</p>
+      </div>
+      <div class="phones rv">
+        <div class="phone"><img src="img/r071_precision.jpg" alt="Rodea 0.7.1: precisión medida del modelo y tiempos del cálculo"></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+
+
+<section class="slide" data-act="3" data-spk="A" data-t="60" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">12 · Modelo de negocio · B2B</p>
+    <h2 class="rv">Suscripción freemium <em>por establecimiento</em></h2>
+    <p class="mk rv"><b>78.720</b> productores con más de 100 cabezas → meta: <b>1.330</b> suscriptos al año 5 (1,7 %)</p>
+    <div class="split">
+      <div>
+        <div class="tw rv"><table class="tbl">
+          <thead><tr><th>Plan</th><th>Para quién</th><th class="num">USD/mes</th></tr></thead>
+          <tbody>
+            <tr><td>Gratuito</td><td>Hasta 20 evaluaciones por mes</td><td class="num">0</td></tr>
+            <tr><td>Productor</td><td>101 a 250 cabezas</td><td class="num">25</td></tr>
+            <tr><td>Establecimiento</td><td>251 a 1.000 · acceso del asesor</td><td class="num">45</td></tr>
+            <tr><td>Empresa</td><td>Más de 1.000 o varios campos</td><td class="num">85</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="kpi4 rv">
+        <div class="stat"><div class="l">VAN al 20,3 %</div><div class="n">61.249<small>USD</small></div></div>
+        <div class="stat"><div class="l">TIR</div><div class="n">39,7 %</div></div>
+        <div class="stat"><div class="l">LTV / CAC</div><div class="n">14,4</div></div>
+        <div class="stat"><div class="l">Financiamiento máx.</div><div class="n">97.424<small>USD</small></div></div>
+      </div>
+    </div>
+    <div class="callout rv"><b>Margen acotado:</b> con 20 % menos de precio o de conversión, el VAN es negativo. Primero, un piloto pago; ningún costo fijo sin un modelo válido.</div>
+    <p class="foot rv">Escenario base a 5 años, USD constantes, tasa CAPM con riesgo país. Productores: MAGyP (2025).</p>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-canvas">Lean Canvas</button><button type="button" data-go="ap-escenarios">Escenarios</button><button type="button" data-go="ap-legal">Legal y seguridad</button></div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="3" data-spk="A" data-t="50" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">13 · Los objetivos, uno por uno</p>
+    <h2 class="rv">Cómo quedó <em>cada objetivo</em></h2>
+    <div class="tw rv"><table class="tbl">
+      <thead><tr><th>Objetivo</th><th>Evidencia</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>OE1 · Conjunto de datos</td><td>Doble etiquetado ciego y concordancia medida; 232 de 500 imágenes</td><td><span class="st plan">Parcial</span></td></tr>
+        <tr><td>OE2 · Línea de base</td><td>Dos arquitecturas: MobileNetV3-Large y ResNet50</td><td><span class="st">Cumplido</span></td></tr>
+        <tr><td>OE3 · Contraste de la mejora</td><td>Realizado con las pruebas fijadas: H0 no se rechaza</td><td><span class="st risk">No alcanzado</span></td></tr>
+        <tr><td>OE4 · En el teléfono</td><td>1,7 s en gama media; falta un modelo válido</td><td><span class="st plan">Parcial</span></td></tr>
+        <tr><td>OE5 · Usabilidad</td><td>Protocolo e instrumento SUS listos</td><td><span class="st plan">Pendiente</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout rv">Un resultado negativo <b>bien medido</b> también es un resultado.</div>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-objetivos">Objetivos en detalle</button></div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="3" data-spk="B" data-t="50" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">Lo que aprendimos</p>
+        <p class="ask rv" style="font-size:max(20px,calc(var(--u)*4.3));margin-bottom:0">El cuello de botella es <span>el dato, no el modelo.</span> Y el instrumento para conseguirlo ya funciona en el campo.</p>
+        <div class="box2 rv" style="margin-top:calc(var(--u)*2.4)">
+          <p class="h3">Proyección · probabilidad de responder la pregunta</p>
+          <div class="hb"><div class="t">≈ 500 fotos, etiquetado cruzado, toda la escala <b>98–100 %</b></div><div class="track"><i style="--w:99%;--c:var(--ok)"></i></div></div>
+        </div>
+        <div class="timeline">
+          <div class="tl rv"><em>1</em><div>Anclar la escala con un árbitro veterinario.</div></div>
+          <div class="tl rv"><em>2</em><div>Sumar jornadas con vacas flacas y gordas.</div></div>
+          <div class="tl rv"><em>3</em><div>Repetir el contraste y lanzar el piloto.</div></div>
+        </div>
+        <div class="thanks rv" style="margin-top:calc(var(--u)*3)"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>Muchas gracias. <button type="button" data-go="ap-indice" style="margin-left:auto;font:inherit;font-size:max(12px,calc(var(--u)*2.2));padding:.3em .9em;border-radius:99px;background:transparent;border:1.5px solid color-mix(in srgb,var(--c1) 65%,transparent);color:var(--c1);cursor:pointer">Anexo →</button></div>
+      </div>
+      <div class="media rv">
+        <figure class="clip"><video src="img/vaca-ternero.mp4" poster="img/vaca-ternero-poster.jpg" data-start="0.4" muted playsinline preload="auto" aria-label="Video de una vaca Aberdeen Angus con su ternero al pie de la sierra"></video><figcaption>Una vaca Angus <b>con su ternero</b>: el resultado que buscamos.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+
+<section class="slide" id="ap-indice" data-act="4" data-spk="A" data-t="15" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">Anexo · Para profundizar</p>
+    <h2 class="rv">¿Sobre qué quieren <em>saber más?</em></h2>
+    <div class="idx rv">
+      <div class="grp" style="--gc:#C9A961"><h3>Usuarios</h3>
+        <button type="button" data-go="ap-ur"><i>A1</i><b>User research</b>5 entrevistas y 8 jornadas</button>
+        <button type="button" data-go="ap-hallazgos"><i>A2</i><b>Hallazgos</b>6 hipótesis contrastadas</button>
+        <button type="button" data-go="ap-personas"><i>A3</i><b>Personas</b>cría, asesora y feedlot</button></div>
+      <div class="grp" style="--gc:#E9A25F"><h3>Mercado</h3>
+        <button type="button" data-go="ap-arte"><i>A4</i><b>Estado del arte</b>7 soluciones en el mapa</button>
+        <button type="button" data-go="ap-canvas"><i>A5</i><b>Lean Canvas</b>la ventaja es el dato</button>
+        <button type="button" data-go="ap-escenarios"><i>A6</i><b>Escenarios</b>el valle y el financiamiento</button></div>
+      <div class="grp" style="--gc:#9fcfa5"><h3>Producto</h3>
+        <button type="button" data-go="ap-campo"><i>A7</i><b>Rodea Campo</b>captura y etiquetado</button>
+        <button type="button" data-go="ap-panel"><i>A8</i><b>Rodea Panel</b>gestión del dataset</button>
+        <button type="button" data-go="ap-rodea"><i>A9</i><b>Rodea</b>la app del productor</button></div>
+      <div class="grp" style="--gc:#7fb3e6"><h3>Técnica</h3>
+        <button type="button" data-go="ap-req"><i>A10</i><b>Requerimientos</b>y su estado</button>
+        <button type="button" data-go="ap-adr"><i>A11</i><b>Decisiones</b>y lo que descartamos</button>
+        <button type="button" data-go="ap-corridas"><i>A12</i><b>Corridas</b>y el control por jornada</button>
+        <button type="button" data-go="ap-pruebas"><i>A13</i><b>Pruebas</b>y mejoras del campo</button></div>
+      <div class="grp" style="--gc:#c9a3e6"><h3>Cierre</h3>
+        <button type="button" data-go="ap-legal"><i>A14</i><b>Legal y seguridad</b>condiciones de viabilidad</button>
+        <button type="button" data-go="ap-objetivos"><i>A15</i><b>Objetivos</b>qué cumplimos y qué falta</button></div>
+    </div>
+    <p class="foot rv">Tocá un tema para ir a su slide; «↩ Volver» regresa a donde estabas.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-ur" data-act="4" data-spk="A" data-t="35" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A1 · User research</p>
+    <h2 class="rv">Antes de diseñar, <em>escuchamos al campo</em></h2>
+    <div class="row rv">
+      <div class="stat"><div class="l">Entrevistas en profundidad</div><div class="n">5<small>de 38 a 68 min</small></div></div>
+      <div class="stat"><div class="l">Jornadas de observación</div><div class="n">8</div></div>
+      <div class="stat"><div class="l">Perfiles</div><div class="n">3<small>cría · asesor · terminación</small></div></div>
+      <div class="stat"><div class="l">Hipótesis previas</div><div class="n">6</div></div>
+    </div>
+    <ul class="pts" style="margin-top:calc(var(--u)*3.4)">
+      <li class="rv"><b>Primero el problema:</b> la guía no menciona la solución hasta el final.</li>
+      <li class="rv"><b>Compromiso, no agrado:</b> ¿lo probarías?, ¿nos dejás entrar a tu campo?</li>
+      <li class="rv"><b>Anonimizado:</b> informantes E1 a E5; establecimientos solo por provincia.</li>
+    </ul>
+    <p class="foot rv">Entrevistas, de junio a octubre de 2026; jornadas, de agosto a noviembre. Estrategia cualitativa, triangulada con la observación en campo (informe, cap. 4).</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-hallazgos" data-act="4" data-spk="A" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A2 · Hallazgos</p>
+    <h2 class="rv">Tres hipótesis confirmadas y <em>dos matices que cambiaron el diseño</em></h2>
+    <div class="tw rv"><table class="tbl sm">
+      <thead><tr><th>Hipótesis</th><th>Resultado</th><th>Qué cambió en el diseño</th></tr></thead>
+      <tbody>
+        <tr><td>La CC se evalúa a ojo, sin instrumento</td><td><span class="st">Confirmada</span></td><td>Rodea asiste al experto, no lo reemplaza</td></tr>
+        <tr><td>Las discrepancias no tienen cómo resolverse</td><td><span class="st">Confirmada</span></td><td>La concordancia entre expertos es el piso de referencia</td></tr>
+        <tr><td>Sin señal en el lugar de evaluación</td><td><span class="st">Confirmada</span></td><td>Todo el flujo corre en el teléfono</td></tr>
+        <tr><td>El productor de cría es quien más lo valora</td><td><span class="st plan">Matizada</span></td><td>La terminación queda como caso de alto valor futuro</td></tr>
+        <tr><td>Se decide animal por animal</td><td><span class="st plan">Matizada</span></td><td>Lectura por rodeo con alerta tipo semáforo</td></tr>
+        <tr><td>Hay disposición a probarlo</td><td><span class="st mid">Con reservas</span></td><td>Demostración sobre los animales del propio campo</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-personas" data-act="4" data-spk="A" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A3 · User personas</p>
+    <h2 class="rv">Tres personas, <em>tres decisiones distintas</em></h2>
+    <div class="cards3">
+      <div class="card persona rv" style="--c:var(--c1)"><div class="lvl">Ganadería multi-establecimiento</div><div class="p">Ricardo, 52</div><div class="who">Tres campos de ciclo completo, un encargado por campo.</div><div class="q">Si la flaca la veo en agosto, la salvo. Si la veo en noviembre, ya perdí el ternero.</div><div class="src">Base: entrevista E1</div></div>
+      <div class="card persona rv" style="--c:var(--c2)"><div class="lvl">Asesora veterinaria de cría</div><div class="p">Marina, 38</div><div class="who">Visita varios establecimientos según el calendario reproductivo.</div><div class="q">Me sirve para mostrarle al productor cómo viene el rodeo con números, no con mi palabra.</div><div class="src">Base: E5, E2 y E3</div></div>
+      <div class="card persona rv" style="--c:var(--c3)"><div class="lvl">Terminación en feedlot</div><div class="p">Javier, 41</div><div class="who">Lotes de cientos de animales con salida continua a faena.</div><div class="q">No necesito saber cómo está cada vaca: necesito saber qué lote cargo el lunes.</div><div class="src">Base: E1, dimensión feedlot</div></div>
+    </div>
+    <p class="foot rv">Nombres y frases sintéticos: representan arquetipos, no informantes identificables.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-arte" data-act="4" data-spk="A" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A4 · Estado del arte</p>
+    <h2 class="rv">Nadie combina el celular que el productor ya tiene <em>con validación en razas argentinas</em></h2>
+    <div class="rv">
+      <svg class="map" viewBox="0 0 1000 500" role="img" aria-label="Mapa de posicionamiento: siete soluciones relevadas en la mitad inferior; el cuadrante del celular con validación en razas argentinas está vacante y es el objetivo de Rodea">
+        <rect x="525" y="20" width="440" height="215" rx="12" fill="#C9A961" fill-opacity=".1" stroke="#C9A961" stroke-opacity=".6" stroke-dasharray="8 7" stroke-width="2"/>
+        <text x="545" y="222" style="fill:#C9A961;font-size:18px">Cuadrante vacante: ninguna de las siete lo cubre</text>
+        <line x1="90" y1="450" x2="975" y2="450" stroke="rgba(240,235,224,.5)" stroke-width="2"/>
+        <line x1="90" y1="450" x2="90" y2="15" stroke="rgba(240,235,224,.5)" stroke-width="2"/>
+        <line x1="525" y1="450" x2="525" y2="20" stroke="rgba(240,235,224,.18)" stroke-dasharray="6 6"/>
+        <line x1="90" y1="235" x2="975" y2="235" stroke="rgba(240,235,224,.18)" stroke-dasharray="6 6"/>
+        <text class="ax" x="95" y="482">infraestructura fija o equipo dedicado</text>
+        <text class="ax" x="970" y="482" text-anchor="end">el teléfono que el productor ya tiene →</text>
+        <text class="ax" transform="translate(62 440) rotate(-90)">validación publicada en razas de carne argentinas →</text>
+        <g fill="#ddd7c8">
+          <circle cx="177" cy="282" r="8"/><text x="192" y="289">CControl.Ar · cámara 3D fija</text>
+          <circle cx="847" cy="316" r="8"/><text x="832" y="323" text-anchor="end">Proyecto Agro (UNS) · sin validación por raza</text>
+          <circle cx="455" cy="345" r="8"/><text x="470" y="352">EdgeBCS-YOLO · cámara 2D</text>
+          <rect x="317" y="362" width="16" height="16" fill="none" stroke="#ddd7c8" stroke-width="2.5"/><text x="342" y="377">GanaderIA · dron, peso y conteo</text>
+          <circle cx="247" cy="395" r="8"/><text x="262" y="402">CattleEye · lechería</text>
+          <circle cx="490" cy="416" r="8"/><text x="505" y="423">Reta (UNSL) · lechería</text>
+          <circle cx="151" cy="437" r="8"/><text x="166" y="444">BCS-YOLO · lechería</text>
+        </g>
+        <circle cx="873" cy="110" r="20" fill="none" stroke="#C9A961" stroke-width="4"/><circle cx="873" cy="110" r="8" fill="#C9A961"/>
+        <text class="me" x="840" y="118" text-anchor="end">rodea</text>
+        <text x="840" y="146" text-anchor="end" style="fill:#C9A961;font-size:18px">objetivo declarado, no resultado medido</text>
+      </svg>
+    </div>
+    <p class="foot rv">Esquema sobre la tabla comparativa del informe (cap. 2): siete soluciones y Rodea: el orden en cada eje es el del informe; las distancias son ilustrativas.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-canvas" data-act="4" data-spk="A" data-t="35" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A5 · Lean Canvas</p>
+    <h2 class="rv">La ventaja difícil de copiar <em>no es el código: es el dato</em></h2>
+    <div class="canvas rv">
+      <div class="t2"><h4>Problema</h4>CC a ojo; evaluadores que no coinciden; la vaca flaca se detecta tarde.</div>
+      <div><h4>Solución</h4>Dos fotos, sin señal, con confianza; lectura por rodeo.</div>
+      <div class="t2 uvp"><h4>Propuesta única de valor</h4><p>La condición corporal de tu rodeo, objetiva y en el momento, desde el celular y sin señal.</p></div>
+      <div><h4>Ventaja injusta</h4>Dataset propio de razas argentinas con doble etiquetado ciego.</div>
+      <div class="t2"><h4>Segmentos</h4>78.720 productores con más de 100 cabezas y sus asesores. Primeros: campos ya digitalizados.</div>
+      <div><h4>Métricas clave</h4>Campos activos, conversión, churn, uso en agosto y septiembre.</div>
+      <div><h4>Canales</h4>Veterinarios asesores, cooperativas, grupos técnicos, Google Play.</div>
+      <div class="c1"><h4>Costos</h4>Equipo, nube, CAC de USD 75, comisión de la tienda del 15 %.</div>
+      <div class="c2"><h4>Ingresos</h4>Suscripción por establecimiento de USD 25, 45 u 85 por mes; plan gratuito de hasta 20 evaluaciones.</div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-escenarios" data-act="4" data-spk="A" data-t="35" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A6 · Escenarios y financiamiento</p>
+    <h2 class="rv">El valle del año 2: hay que financiar <em>USD 97.424</em>, no solo la inversión inicial</h2>
+    <div class="split">
+      <div class="rv">
+        <div class="legend2"><span><i style="background:#ff8577"></i>Pesimista</span><span><i style="background:#C9A961"></i>Base</span><span><i style="background:#8fd19a"></i>Optimista</span></div>
+        <svg class="chart" viewBox="0 0 900 460" role="img" aria-label="Flujo de fondos acumulado por escenario en miles de USD: el base toca su mínimo de −97 en el año 2 y termina en 234; el pesimista no recupera; el optimista termina en 535">
+          <g stroke="rgba(240,235,224,.12)"><line x1="80" y1="404.8" x2="850" y2="404.8"/><line x1="80" y1="202.3" x2="850" y2="202.3"/><line x1="80" y1="101" x2="850" y2="101"/></g>
+          <line x1="80" y1="303.5" x2="850" y2="303.5" stroke="rgba(240,235,224,.45)" stroke-width="2" stroke-dasharray="7 6"/>
+          <g text-anchor="end"><text x="68" y="411">−200</text><text x="68" y="310">0</text><text x="68" y="209">200</text><text x="68" y="108">400</text></g>
+          <g text-anchor="middle"><text x="80" y="450">0</text><text x="230" y="450">1</text><text x="380" y="450">2</text><text x="530" y="450">3</text><text x="680" y="450">4</text><text x="830" y="450">5 años</text></g>
+          <polyline stroke="#ff8577" points="80,321.8 230,346.1 380,375.2 530,401.0 680,409.4 830,386.4"/>
+          <polyline stroke="#8fd19a" points="80,321.8 230,338.5 380,334.5 530,293.9 680,210.7 830,32.5"/>
+          <polyline stroke="#C9A961" stroke-width="7" points="80,321.8 230,341.8 380,352.9 530,336.2 680,286.9 830,185.1"/>
+          <circle cx="380" cy="352.9" r="10" fill="#C9A961"/><line x1="380" y1="342" x2="380" y2="296" stroke="#C9A961" stroke-width="2"/><text class="lbl" x="380" y="286" text-anchor="middle" style="fill:#C9A961">mínimo −97</text>
+        </svg>
+      </div>
+      <div class="kpi">
+        <div class="rv"><div class="n" style="font-size:max(24px,calc(var(--u)*5.6))">−134.876</div><p>VAN pesimista en USD: sequía y un competidor gratuito; no recupera</p></div>
+        <div class="rv"><div class="n" style="font-size:max(24px,calc(var(--u)*5.6))">USD 32,95</div><p>precio de equilibrio: un 18 % debajo del supuesto</p></div>
+      </div>
+    </div>
+    <p class="foot rv">Flujo acumulado en miles de USD. Financiamiento no dilutivo: concursos AgTech, aportes no reembolsables, incubadoras y la Ley 27.506 de Economía del Conocimiento.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-campo" data-act="4" data-spk="B" data-t="35" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A7 · Rodea Campo · captura y etiquetado</p>
+    <h2 class="rv">La app que <em>garantiza el protocolo</em> en el potrero</h2>
+    <div class="shots">
+      <figure class="shot rv"><div class="phone"><img src="img/campo_captura.jpg" alt="Rodea Campo: guía de encuadre de la vista lateral"></div><figcaption><b>Guía por vista</b>una sola vaca, de cabeza a cola</figcaption></figure>
+      <figure class="shot rv"><div class="phone"><img src="img/campo_elegir.jpg" alt="Rodea Campo: elegir la vaca entre las detectadas"></div><figcaption><b>El detector propone</b>elige quien sacó la foto</figcaption></figure>
+      <figure class="shot rv"><div class="phone"><img src="img/campo_ficha.jpg" alt="Rodea Campo: ficha del animal con raza, pelaje y sexo"></div><figcaption><b>Ficha del animal</b>raza, pelaje y sexo como covariables</figcaption></figure>
+      <figure class="shot rv"><div class="phone"><img src="img/campo_cruzado.jpg" alt="Rodea Campo: lista de etiquetado cruzado"></div><figcaption><b>Etiquetado cruzado</b>sin ver el puntaje del otro</figcaption></figure>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-panel" data-act="4" data-spk="B" data-t="35" data-scene="">
+  <div class="panel bare stage">
+    <div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)">
+      <div>
+        <p class="kicker rv">A8 · Rodea Panel · gestión web</p>
+        <h2 class="rv">El dataset, <em>auditable desde la oficina</em></h2>
+        <ul class="pts">
+          <li class="rv"><b>Resumen:</b> avance, distribución y plan de muestreo.</li>
+          <li class="rv"><b>Animales:</b> filtros por raza y estado.</li>
+          <li class="rv"><b>Usuarios:</b> nadie ve datos sin aprobación.</li>
+          <li class="rv"><b>Exportar:</b> paquete versionado para entrenar.</li>
+        </ul>
+      </div>
+      <div class="pgrid rv">
+        <figure><img src="img/panel_resumen.jpg" alt="Rodea Panel: resumen del dataset"><figcaption>Resumen</figcaption></figure>
+        <figure><img src="img/panel_animales.jpg" alt="Rodea Panel: lista de animales"><figcaption>Animales</figcaption></figure>
+        <figure><img src="img/panel_usuarios.jpg" alt="Rodea Panel: aprobación de usuarios"><figcaption>Usuarios</figcaption></figure>
+        <figure><img src="img/panel_exportar.jpg" alt="Rodea Panel: exportación del dataset"><figcaption>Exportar</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-rodea" data-act="4" data-spk="B" data-t="30" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A9 · Rodea 0.7.1 · app de producto</p>
+    <h2 class="rv">La app del productor: <em>dos fotos y un resultado honesto</em></h2>
+    <div class="shots">
+      <figure class="shot rv"><div class="phone"><img src="img/r071_inicio.jpg" alt="Rodea 0.7.1: pantalla de inicio"></div><figcaption><b>Inicio</b>con o sin señal</figcaption></figure>
+      <figure class="shot rv"><div class="phone"><img src="img/r071_raza.jpg" alt="Rodea 0.7.1: elegir la raza"></div><figcaption><b>Raza</b>antes de capturar</figcaption></figure>
+      <figure class="shot rv"><div class="phone"><img src="img/r071_falta.jpg" alt="Rodea 0.7.1: aviso cuando falta la vaca en la foto"></div><figcaption><b>Falta la vaca</b>marcarla o repetir la foto</figcaption></figure>
+      <figure class="shot rv"><div class="phone"><img src="img/r071_resultado.jpg" alt="Rodea 0.7.1: resultado con la estimación orientativa"></div><figcaption><b>Resultado</b>estimación orientativa</figcaption></figure>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-req" data-act="4" data-spk="B" data-t="30" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A10 · Requerimientos</p>
+    <h2 class="rv">Los requerimientos que <em>salen del campo</em></h2>
+    <div class="tw rv"><table class="tbl sm">
+      <thead><tr><th>Requerimiento</th><th>Qué exige</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>RNF-02 · Sin conexión</td><td>Captura, calidad, estimación y guardado solo con el teléfono</td><td><span class="st">Cumple</span></td></tr>
+        <tr><td>RNF-03 · Rendimiento</td><td>≤ 2 s por animal (p95) en gama media, Galaxy A15</td><td><span class="st">Cumple: 1,7 s en el A15</span></td></tr>
+        <tr><td>RNF-04 · Exactitud</td><td>≥ 75 % a ±1 punto en escala 1–9, validado por el usuario (E5)</td><td><span class="st mid">84 %, pero el promedio da 86 %</span></td></tr>
+        <tr><td>RNF-01 · Usabilidad</td><td>≤ 3 interacciones por captura; botones operables con guantes</td><td><span class="st plan">Prueba SUS pendiente</span></td></tr>
+        <tr><td>RNF-07 · Privacidad</td><td>Consentimiento previo; ubicación a 2 decimales (≈ 1 km)</td><td><span class="st plan">En corrección</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-adr" data-act="4" data-spk="B" data-t="55" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A11 · Decisiones de arquitectura</p>
+    <h2 class="rv">Cada decisión, <em>con la alternativa que descartamos</em></h2>
+    <div class="tw rv"><table class="tbl sm">
+      <thead><tr><th>Elegimos</th><th>Descartamos</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Inferencia en el teléfono</td><td class="no">Inferencia en servidor</td><td>En el potrero no hay señal</td></tr>
+        <tr><td><i class="tk"><svg><use href="#i-firebase"/></svg></i>Caché offline de Firestore</td><td class="no">Base SQLite propia</td><td>Una sola fuente de verdad: la cola es una consulta</td></tr>
+        <tr><td>Escrituras por lote, idempotentes</td><td class="no">Transacciones</td><td>Exigen leer del servidor: fallan sin conexión</td></tr>
+        <tr><td>Ciego en reglas del servidor</td><td class="no">Ocultarlo en la pantalla</td><td>El dato no viaja; se verifica con pruebas</td></tr>
+        <tr><td>Kappa ponderado</td><td class="no">Kappa simple</td><td>Escala ordinal: 4 contra 5 no es 4 contra 8</td></tr>
+        <tr><td><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>EfficientDet-Lite0</td><td class="no">YOLOv8</td><td>Licencia Apache 2.0 y no AGPL; medido antes de integrar</td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot rv">Detector contra 95 regiones confirmadas: 32 bits (13,8 MB) y 16 bits (7,3 MB) encuentran al animal en el 100 % y aciertan la caja en el 95 %; 8 bits (4,6 MB) baja a 88 % y no cumple. Se integró 16 bits.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-corridas" data-act="4" data-spk="B" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A12 · Corridas de entrenamiento</p>
+    <h2 class="rv">El error baja, <em>pero el modelo no ordena</em></h2>
+    <div class="tw rv"><table class="tbl sm">
+      <thead><tr><th>Datos y evaluación</th><th class="num">MAE</th><th class="num">±1</th><th class="num">MAE trivial</th></tr></thead>
+      <tbody>
+        <tr><td>1 · 16 animales, en vivo, 1 evaluador</td><td class="num">1,24</td><td class="num">56 %</td><td class="num">1,22</td></tr>
+        <tr><td>2 · 46 animales, sobre fotos, 2 evaluadores</td><td class="num">0,56</td><td class="num">98 %</td><td class="num">0,47</td></tr>
+        <tr><td>3 · 51 animales (44 en validación), sobre fotos, 3 evaluadores</td><td class="num">0,53</td><td class="num">98 %</td><td class="num">0,53</td></tr>
+        <tr><td>99 animales, foto completa</td><td class="num">0,60</td><td class="num">89 %</td><td class="num">0,77</td></tr>
+        <tr><td><b>99 animales, jornadas no vistas, con recorte (el de la app)</b></td><td class="num"><b>0,73</b></td><td class="num">84 %</td><td class="num">0,83</td></tr>
+        <tr><td>Ídem con ResNet50, casi 5 veces más grande</td><td class="num">0,78</td><td class="num">86 %</td><td class="num">0,83</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout rv"><b>Control por jornada:</b> con 99 animales la correlación es 0,51, pero dentro de cada jornada es 0,02. La red reconocía la jornada, no la condición.</div>
+    <p class="foot rv">Modelo de la app: 84 animales reales y 269 sintéticas. Solo con reales da 0,78, diferencia no significativa (IC 95 % −0,13 a 0,02).</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-pruebas" data-act="4" data-spk="B" data-t="35" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A13 · Pruebas</p>
+    <h2 class="rv">Cada jornada de captura <em>fue también una prueba de campo</em></h2>
+    <div class="row rv">
+      <div class="stat"><div class="l">Pruebas · instrumento</div><div class="n">184</div></div>
+      <div class="stat"><div class="l">Pruebas · producción</div><div class="n">55</div></div>
+      <div class="stat"><div class="l">Pruebas · pipeline</div><div class="n">146</div></div>
+      <div class="stat"><div class="l">Reglas de acceso</div><div class="n">60+<small>verificaciones</small></div></div>
+    </div>
+    <div class="tw rv" style="margin-top:calc(var(--u)*2.6)"><table class="tbl sm">
+      <thead><tr><th>Hallazgo en el campo</th><th>Mejora</th></tr></thead>
+      <tbody>
+        <tr><td>25 % de las laterales con el ángulo invertido</td><td>Guía con el lado de la cabeza marcado</td></tr>
+        <tr><td>Fotos movidas u oscuras descubiertas tarde</td><td>Control de nitidez y brillo en el teléfono</td></tr>
+        <tr><td>Primera detección de más de 8 s</td><td>Precalentamiento del detector</td></tr>
+        <tr><td>El teléfono recortaba distinto que el entrenamiento</td><td>Preprocesamiento idéntico, píxel por píxel</td></tr>
+        <tr><td>Correr el recuadro un 4 % movía la estimación unos 0,2 puntos</td><td>Recuadro obligatorio y promedio de cinco variantes</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-legal" data-act="4" data-spk="A" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A14 · Viabilidad legal y seguridad</p>
+    <h2 class="rv">Viable, con condiciones que <em>el diseño ya incorpora</em></h2>
+    <div class="two">
+      <div class="rv"><p class="h3">Datos y seguridad</p>
+        <ul class="pts">
+          <li><b>Ley 25.326:</b> consentimiento previo, finalidad declarada y supresión en 5 días hábiles.</li>
+          <li><b>Identidad gestionada:</b> sin contraseñas propias; TLS y cifrado en reposo.</li>
+          <li><b>Ubicación a 2 decimales</b> (≈ 1 km). <span class="st plan">En corrección</span></li>
+        </ul></div>
+      <div class="rv"><p class="h3">Propiedad y responsabilidad</p>
+        <ul class="pts">
+          <li><b>Licencias permisivas:</b> Apache 2.0 y BSD; AGPL excluida.</li>
+          <li><b>Ley 11.723 e INPI:</b> registrar software, dataset y marca.</li>
+          <li><b>Descargo:</b> apoyo a la decisión, no diagnóstico veterinario.</li>
+        </ul></div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-objetivos" data-act="4" data-spk="B" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A15 · Cumplimiento de objetivos</p>
+    <h2 class="rv">Lo construido está; <em>lo que falta depende del dato</em></h2>
+    <div class="tw rv"><table class="tbl sm">
+      <thead><tr><th>Objetivo</th><th>Evidencia</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>OE1 · Dataset</td><td>232 de 500 imágenes, 99 animales; todos con dos puntajes independientes o más sobre fotos</td><td><span class="st plan">Parcial · 46 % del volumen</span></td></tr>
+        <tr><td>OE2 · Línea de base</td><td>En campo nuevo: MobileNetV3-Large 0,73 y ResNet50 0,78, sin diferencia significativa; EfficientNet-B3 sin evaluar</td><td><span class="st">Cumplido</span></td></tr>
+        <tr><td>OE3 · Mejora significativa</td><td>51 animales: +0,04 (IC −0,02 a +0,10). 99 animales: −0,085 (IC −0,14 a −0,03), pero ±1 no cambia (p = 1,00)</td><td><span class="st risk">No alcanzado</span></td></tr>
+        <tr><td>OE4 · En el teléfono</td><td>Sin conexión, 1,7 s en el A15, paridad con PyTorch y cuantización medida; falta un modelo válido</td><td><span class="st plan">Parcial</span></td></tr>
+        <tr><td>OE5 · Usabilidad</td><td>Protocolo e instrumento SUS listos; uso exploratorio con dos usuarios, sin SUS</td><td><span class="st plan">Pendiente</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot rv">OE3: diferencia de MAE entre el modelo ajustado y el de referencia. La regla fijada de antemano exige las dos condiciones: menos error y más aciertos a ±1.</p>
+  </div>
+  
+</section>
+
+<div class="brand"><div class="mini" id="brandMini"></div><div class="pill" id="actPill"></div><div class="spk" id="spk"><i id="spkI"></i><span id="spkN"></span></div></div>
+<div class="notes" id="notes" hidden><h4 id="nh"></h4><div id="nb"></div></div>
+<div class="hud"><div class="dots" id="dots"></div><div class="timer" id="timer"><div class="tt"><span id="tAct"></span> <b id="tTot">00:00</b> / <span id="tActT"></span></div><div class="sl">SLIDE <b id="tSl">0:00</b> / <span id="tTg"></span></div></div></div>
+
+<script id="motor-js">
+/* ================= MOTOR (no editar para crear una presentación) ================= */
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rand=(a,b)=>a+Math.random()*(b-a);
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const json=(t,d)=>{try{return t?JSON.parse(t):d}catch(e){console.warn('JSON inválido:',t);return d}};
+
+const cfg=json($('#deck-config').textContent,{});
+const SPEAKERS=cfg.speakers||{};
+const ACTS=(cfg.acts&&cfg.acts.length?cfg.acts:[{name:'Presentación',short:'TOTAL',target:600}]);
+const slides=$$('.slide');const NSL=slides.length;
+const META=slides.map(s=>({act:clamp((+s.dataset.act||1)-1,0,ACTS.length-1),spk:s.dataset.spk||'',t:+s.dataset.t||60,
+  scene:s.dataset.scene||'',opts:json(s.dataset.sceneOpts,{}),notes:((s.querySelector('.speaker-notes')||{}).textContent||'').trim()}));
+const firstOf=a=>META.findIndex(m=>m.act===a);
+const spkInfo=k=>{const ks=(k||'').split('+').filter(Boolean),ps=ks.map(x=>SPEAKERS[x]||{name:x});
+  return{tag:ks.join('+')||'·',name:ps.map(p=>p.role||p.name).join(' + ')||'—',color:(ps[0]&&ps[0].color)||css('--c1')}};
+
+/* marca */
+const bn=(cfg.brand&&cfg.brand.name)||'';
+$('#brandMini').innerHTML=((cfg.brand&&cfg.brand.logo!==false&&$('#logo'))?'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>':'')+bn.replace(/[<&]/g,'');
+if(ACTS.length<2)$('#actPill').hidden=true;
+
+/* ---------- 3D ---------- */
+const WANT3D=cfg.threeD!==false&&typeof THREE!=='undefined';
+let renderer=null;if(WANT3D){try{renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true})}catch(e){renderer=null}}
+const GL=!!renderer;if(!GL)document.body.classList.add('no3d');
+let scene,camera,stars,GLOWTEX;const SP=200,mouse={x:0,y:0},C={};
+const LIGHT=css('--scene-mode')==='light';
+const BLEND=()=>LIGHT?THREE.NormalBlending:THREE.AdditiveBlending;
+function glow(color,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOWTEX,color,transparent:true,opacity:LIGHT?.45:1,blending:BLEND(),depthWrite:false}));s.scale.setScalar(size);return s}
+function pmat(size,color,extra){return new THREE.PointsMaterial(Object.assign({size,map:GLOWTEX,color,transparent:true,blending:BLEND(),depthWrite:false},extra||{}))}
+function label(text,o){o=o||{};const px=o.px||52,scale=o.scale||.9,c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+  x.font=(o.weight||600)+' '+px+'px '+(o.mono?css('--mono'):css('--body'));x.textAlign='center';x.textBaseline='middle';
+  if(!LIGHT){x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=10}x.fillStyle=o.color||css('--ink');x.fillText(String(text),256,64);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false,fog:false}));sp.scale.set(scale*4,scale,1);sp.renderOrder=10;return sp}
+const stdMat=(c,e)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e==null?.45:e,metalness:.3,roughness:.35});
+const edges=(geo,op)=>new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:LIGHT?C.ink:0xffffff,transparent:true,opacity:op||.35}));
+function pointsGeo(n,withColor){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new THREE.BufferAttribute(p,3));let c=null;if(withColor){c=new Float32Array(n*3);g.setAttribute('color',new THREE.BufferAttribute(c,3))}return{g,p,c}}
+const col=k=>C[k]||C.c1;
+
+/* Biblioteca de escenas: S(nombre, (grupo, opciones) => ({cam,look,update})) */
+const SCENES={};const S=(n,f)=>SCENES[n]=f;
+S('vacio',g=>({cam:[0,0,16],look:[0,0,0],update(){}}));
+S('anillo',(g,o)=>{const R=4,ARC=(o.arc||300)*Math.PI/180,tg=new THREE.TorusGeometry(R,.42,20,200,ARC),pa=tg.attributes.position,cc=new Float32Array(pa.count*3);
+  for(let i=0;i<pa.count;i++){let a=Math.atan2(pa.getY(i),pa.getX(i));if(a<-1e-4)a+=Math.PI*2;const c=C.c1.clone().lerp(C.c2,clamp(a/ARC));cc.set([c.r,c.g,c.b],i*3)}
+  tg.setAttribute('color',new THREE.BufferAttribute(cc,3));const ring=new THREE.Group();ring.rotation.z=(90-(o.arc||300)/2+180)*Math.PI/180;g.add(ring);ring.add(new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true})));
+  const core=new THREE.Mesh(new THREE.SphereGeometry(1,32,32),new THREE.MeshBasicMaterial({color:C.c1}));g.add(core);const cg=glow(C.c1,5);g.add(cg);
+  const sig=[];for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.RingGeometry(1.2,1.3,64),new THREE.MeshBasicMaterial({color:C.c1,transparent:true,side:THREE.DoubleSide,depthWrite:false}));g.add(r);sig.push({r,o:i/3})}
+  const N=700,{g:hg,p:hp}=pointsGeo(N);for(let i=0;i<N;i++){const a=rand(0,6.283),r=rand(6,10);hp.set([Math.cos(a)*r,Math.sin(a)*r*.62,rand(-2.5,2.5)],i*3)}const halo=new THREE.Points(hg,pmat(.13,C.c2,{opacity:.8}));g.add(halo);
+  return{cam:[0,0,16],look:[0,0,0],update(t){sig.forEach(s=>{const k=(t*.4+s.o)%1;s.r.scale.setScalar(1+k*3.5);s.r.material.opacity=(1-k)*.7});cg.scale.setScalar(4.6+Math.sin(t*2.5)*.5);halo.rotation.z=t*.03;ring.rotation.z+=.002;g.rotation.y=Math.sin(t*.35)*.4;g.rotation.x=Math.sin(t*.25)*.12}}});
+S('red-neuronal',(g,o)=>{const layers=o.layers||[4,7,7,3],cl=[C.c2,C.c1,C.c1,C.ok],nodes=[];
+  layers.forEach((n,li)=>{const l=[];for(let i=0;i<n;i++){const p=new THREE.Vector3((li-(layers.length-1)/2)*3.8,(i-(n-1)/2)*1.4,rand(-1.1,1.1));const m=new THREE.Mesh(new THREE.SphereGeometry(.17,16,16),new THREE.MeshBasicMaterial({color:cl[li%cl.length]}));m.position.copy(p);g.add(m);const s=glow(cl[li%cl.length],1.5);s.position.copy(p);g.add(s);l.push(p)}nodes.push(l)});
+  const ed=[],arr=[];for(let li=0;li<layers.length-1;li++)nodes[li].forEach(a=>nodes[li+1].forEach(b=>{ed.push([a,b]);arr.push(a.x,a.y,a.z,b.x,b.y,b.z)}));
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:C.c1,transparent:true,opacity:.14})));
+  const N=170,sig=[],{g:pg,p}=pointsGeo(N);for(let i=0;i<N;i++)sig.push({e:ed[(Math.random()*ed.length)|0],t:Math.random(),v:rand(.25,.75)});g.add(new THREE.Points(pg,pmat(.4,LIGHT?C.c2:0xffffff)));g.scale.setScalar(.85);
+  return{cam:[0,0,17],look:[0,0,0],update(t,dt){sig.forEach((s,i)=>{s.t+=dt*s.v;if(s.t>1){s.t=0;s.e=ed[(Math.random()*ed.length)|0]}const[a,b]=s.e;p.set([a.x+(b.x-a.x)*s.t,a.y+(b.y-a.y)*s.t,a.z+(b.z-a.z)*s.t],i*3)});pg.attributes.position.needsUpdate=true;g.rotation.y=Math.sin(t*.25)*.35}}});
+S('red',(g,o)=>{const hubs=o.hubs||[['',0,0],['',5.8,1.4],['',-6.4,.8]],N=o.points||1400,{g:pg,p,c}=pointsGeo(N,true),own=[];
+  for(let i=0;i<N;i++){const h=(Math.random()*hubs.length)|0,H=hubs[h];p.set([H[1]+gauss()*1.45,rand(-.06,.06),H[2]+gauss()*1.45],i*3);const cc=C.c2.clone().lerp(C.c1,Math.random()*.5);c.set([cc.r,cc.g,cc.b],i*3);own.push(h)}
+  g.add(new THREE.Points(pg,pmat(.17,0xffffff,{vertexColors:true})));const hp=hubs.map(h=>new THREE.Vector3(h[1],.25,h[2]));
+  hubs.forEach((h,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.36,20,20),new THREE.MeshBasicMaterial({color:C.c1}));m.position.copy(hp[i]);g.add(m);const gl=glow(C.c1,2.6);gl.position.copy(hp[i]);g.add(gl);if(h[0]){const lb=label(h[0],{scale:.62});lb.position.set(hp[i].x,1.5,hp[i].z);g.add(lb)}});
+  const arr=[];for(let k=0;k<300;k++){const i=(Math.random()*N)|0,h=hp[own[i]];arr.push(h.x,h.y,h.z,p[i*3],p[i*3+1],p[i*3+2])}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));g.add(new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:C.c2,transparent:true,opacity:.1})));
+  const bb=[];for(let i=1;i<hubs.length;i++)bb.push([0,i]);const ba=[];bb.forEach(([a,b])=>ba.push(hp[a].x,hp[a].y,hp[a].z,hp[b].x,hp[b].y,hp[b].z));const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(ba,3));g.add(new THREE.LineSegments(bg,new THREE.LineBasicMaterial({color:C.c1,transparent:true,opacity:.55})));
+  const M=bb.length?28:0,{g:qg,p:q}=pointsGeo(M),pul=[];for(let i=0;i<M;i++)pul.push({e:bb[i%bb.length],k:Math.random(),d:i%4<2?1:-1,v:rand(.25,.5)});if(M)g.add(new THREE.Points(qg,pmat(.5,LIGHT?C.c1:0xffffff)));
+  const grid=new THREE.PolarGridHelper(11,16,6,64,C.line,C.line);grid.position.y=-.08;g.add(grid);
+  return{cam:[0,7.5,13.5],look:[0,0,0],update(t,dt){pul.forEach((u,i)=>{u.k+=dt*u.v*u.d;if(u.k>1)u.k=0;if(u.k<0)u.k=1;const A=hp[u.e[0]],B=hp[u.e[1]];q.set([A.x+(B.x-A.x)*u.k,A.y+(B.y-A.y)*u.k,A.z+(B.z-A.z)*u.k],i*3)});if(M)qg.attributes.position.needsUpdate=true;g.rotation.y=Math.sin(t*.12)*.3}}});
+S('fuga',(g,o)=>{const N=900,{g:pg,p,c}=pointsGeo(N,true),st=[];for(let i=0;i<N;i++){const v=new THREE.Vector3(gauss(),gauss(),gauss()).multiplyScalar(1.25);if(v.length()>3.3)v.setLength(rand(2.4,3.3));st.push({h:v,pos:v.clone(),d:new THREE.Vector3(),s:0,ph:0,f:1,w:rand(0,6)})}
+  g.add(new THREE.Points(pg,pmat(.2,0xffffff,{vertexColors:true})));g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(3.8,2),new THREE.MeshBasicMaterial({color:C.c2,wireframe:true,transparent:true,opacity:.07})));
+  if(o.label){const l1=label(o.label,{scale:.7,color:css('--risk')});l1.position.set(5.8,3.6,0);g.add(l1)}if(o.base){const l2=label(o.base,{scale:.6,color:css('--c2')});l2.position.set(0,-4.7,0);g.add(l2)}
+  let acc=0;const tmp=new THREE.Color(),rate=o.rate||8;
+  return{cam:[0,0,16],look:[0,0,0],update(t,dt){acc+=dt*rate;while(acc>1){acc--;const s=st[(Math.random()*N)|0];if(s.ph===0){s.ph=1;s.d.copy(s.h).normalize().add(new THREE.Vector3(rand(-.3,.3),rand(-.3,.3),rand(-.3,.3))).normalize();s.s=rand(2,3.6)}}
+    for(let i=0;i<N;i++){const s=st[i];let m=1;if(s.ph===1){s.pos.addScaledVector(s.d,s.s*dt);const r=s.pos.length();tmp.copy(C.c2).lerp(C.risk,clamp((r-3)/1.4));m=1-clamp((r-4.5)/5);if(r>10){s.ph=2;s.f=0;s.pos.copy(s.h)}}
+      else{s.pos.set(s.h.x+Math.sin(t+s.w)*.05,s.h.y+Math.cos(t*.8+s.w)*.05,s.h.z);tmp.copy(C.c2);if(s.ph===2){s.f+=dt*.8;m=clamp(s.f);if(s.f>=1)s.ph=0}}
+      if(LIGHT){tmp.lerp(C.bg,1-m);m=1}p[i*3]=s.pos.x;p[i*3+1]=s.pos.y;p[i*3+2]=s.pos.z;c[i*3]=tmp.r*m;c[i*3+1]=tmp.g*m;c[i*3+2]=tmp.b*m}
+    pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;g.rotation.y=t*.08}}});
+S('radar',(g,o)=>{const R=6,N=760,w=o.weights||[.68,.2,.12],cls=[[],[],[]];for(let i=0;i<N;i++){const r=Math.sqrt(Math.random())*R*.96,a=rand(-Math.PI,Math.PI),q=Math.random();cls[q<w[0]?0:q<w[0]+w[1]?1:2].push({x:Math.cos(a)*r,z:Math.sin(a)*r,a})}
+  const COLS=[C.ok,C.warn,C.risk],SZ=[.2,.27,.4],sets=[];cls.forEach((arr,ci)=>{const{g:pg,p,c}=pointsGeo(arr.length,true);arr.forEach((q,i)=>p.set([q.x,0,q.z],i*3));g.add(new THREE.Points(pg,pmat(SZ[ci],0xffffff,{vertexColors:true})));sets.push({arr,pg,c,col:COLS[ci]})});
+  g.add(new THREE.PolarGridHelper(R,12,4,64,C.line,C.line));const hold=new THREE.Group();g.add(hold);
+  const fan=new THREE.Mesh(new THREE.CircleGeometry(R,48,0,.55),new THREE.MeshBasicMaterial({color:C.c1,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));fan.rotation.x=-Math.PI/2;hold.add(fan);
+  hold.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.02,0),new THREE.Vector3(R,.02,0)]),new THREE.LineBasicMaterial({color:C.c1})));g.add(new THREE.Mesh(new THREE.SphereGeometry(.35,20,20),new THREE.MeshBasicMaterial({color:C.c1})));const TAU=Math.PI*2;
+  return{cam:[0,9.5,11],look:[0,-.5,0],update(t){const s=t*1.1;hold.rotation.y=-s;sets.forEach(q=>{q.arr.forEach((pt,i)=>{const d=(((s-pt.a)%TAU)+TAU)%TAU,b=.2+.8*Math.exp(-d*1.3),cc=LIGHT?C.bg.clone().lerp(q.col,b):q.col.clone().multiplyScalar(b);q.c.set([cc.r,cc.g,cc.b],i*3)});q.pg.attributes.color.needsUpdate=true})}}});
+S('flujo',(g,o)=>{const L=o.labels||['Entrada','Proceso','Salida'],n=L.length,xs=L.map((_,i)=>(i-(n-1)/2)*(12/Math.max(1,n-1)));
+  xs.forEach((x,i)=>{const geo=i===0?new THREE.CylinderGeometry(1.1,1.1,1.6,40):i===n-1?new THREE.BoxGeometry(2.6,1.8,.14):new THREE.IcosahedronGeometry(1.3,1);
+    const m=i>0&&i<n-1?new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:C.c1,wireframe:true})):new THREE.Mesh(geo,stdMat(i===0?C.c2:C.c3,.4));m.position.x=x;g.add(m);if(i===n-1)m.add(edges(geo,.6));const gl=glow(C.c1,i>0&&i<n-1?4:2.4);gl.position.x=x;g.add(gl);m.userData.spin=i>0&&i<n-1;
+    const lb=label(L[i],{scale:.55,px:44});lb.position.set(x,-2.1,0);g.add(lb)});
+  const mids=g.children.filter(c=>c.userData&&c.userData.spin);const N=70,{g:pg,p,c}=pointsGeo(N,true),pr=[];for(let i=0;i<N;i++)pr.push({x:rand(xs[0],xs[n-1]),ph:rand(0,6),k:null});g.add(new THREE.Points(pg,pmat(.32,0xffffff,{vertexColors:true})));
+  return{cam:[0,1,15],look:[0,0,0],update(t,dt){pr.forEach((q,i)=>{q.x+=dt*2.3;if(q.x>xs[n-1]-1.1){q.x=xs[0];q.k=null}if(q.x>(n>2?xs[1]:0)&&q.k===null){const r=Math.random();q.k=r<.68?C.ok:r<.88?C.warn:C.risk}const cc=q.k||C.c2;p.set([q.x,Math.sin(q.x*1.3+q.ph)*.35,Math.cos(q.ph)*.3],i*3);c.set([cc.r,cc.g,cc.b],i*3)});
+    pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;mids.forEach(m=>{m.rotation.y+=dt*.6;m.rotation.x+=dt*.3});g.rotation.y=Math.sin(t*.2)*.15}}});
+S('barras',(g,o)=>{const cats=o.cats||[['A',.4,.7],['B',.5,.8],['C',.3,.6]],ser=o.series||['Antes','Después'],max=o.max||Math.max(...cats.flatMap(c=>c.slice(1))),sc=[C.c2,C.ok,C.c3,C.warn],bars=[],k=ser.length,gap=3.8;
+  cats.forEach((c,i)=>{const x=(i-(cats.length-1)/2)*gap,lb=label(c[0],{scale:.6,px:50,color:css('--mute')});lb.position.set(x,-.75,1.2);g.add(lb);
+    c.slice(1).forEach((val,j)=>{const dx=(j-(k-1)/2)*1.3,geo=new THREE.BoxGeometry(1.1,1,1.1);geo.translate(0,.5,0);const m=new THREE.Mesh(geo,stdMat(sc[j%sc.length],.35));m.position.set(x+dx,0,0);m.add(edges(geo,.35));g.add(m);
+      const vl=label(o.format==='pct'?Math.round(val*100)+'%':String(val).replace('.',','),{scale:.6,mono:true,color:'#'+sc[j%sc.length].getHexString()});g.add(vl);bars.push({m,vl,val,delay:.4+i*.2+j*.15,x:x+dx})})});
+  const grid=new THREE.GridHelper(16,16,C.line,C.line);grid.position.y=-.01;g.add(grid);
+  return{cam:[-2,4.5,18],look:[-2,2.8,0],update(t){bars.forEach(b=>{const h=Math.max(.001,b.val/max*7.5*easeOut((t-b.delay)/1.1));b.m.scale.y=h;b.vl.position.set(b.x,h+.55,0);b.vl.material.opacity=clamp((t-b.delay-.6)*2)});g.rotation.y=Math.sin(t*.25)*.3-.12}}});
+S('torres',(g,o)=>{const items=o.items||[['A',10,'c1'],['B',4,'ok']],mx=Math.max(...items.map(i=>Math.sqrt(Math.abs(i[1]))))||1,tw=[];
+  items.forEach((it,i)=>{const x=(i-(items.length-1)/2)*3.4,cc=col(it[2]),geo=new THREE.BoxGeometry(2,1,2);geo.translate(0,.5,0);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:cc,emissive:cc,emissiveIntensity:.45,metalness:.3,roughness:.3,transparent:true,opacity:.92}));
+    m.position.x=x;m.add(edges(geo,.4));g.add(m);const lb=label(it[0],{scale:.6});lb.position.set(x,-.8,1.4);g.add(lb);const gl=glow(cc,3);g.add(gl);tw.push({m,gl,x,h:.01,target:Math.sqrt(Math.abs(it[1]))/mx*9.5})});
+  g.add(new THREE.GridHelper(14,14,C.line,C.line));
+  return{cam:[0,5,19],look:[0,4,0],update(t,dt){tw.forEach(q=>{const tg=q.target*easeOut(t/1.2);q.h+=(tg-q.h)*(1-Math.exp(-5*dt));q.m.scale.y=Math.max(.01,q.h);q.gl.position.set(q.x,q.h+.3,0)});g.rotation.y=Math.sin(t*.3)*.4}}});
+S('niveles',(g,o)=>{const items=o.items||[['Inicio',1],['Medio',4],['Escala',10]],spin=[],cs=[C.c1,C.c2,C.c3,C.ok];
+  items.forEach((it,i)=>{const r=1.3+i*1.1,y=i*2.2,cc=cs[i%cs.length],d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.16,64),new THREE.MeshBasicMaterial({color:cc,transparent:true,opacity:.22,depthWrite:false}));d.position.y=y;g.add(d);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(r,.035,8,96),new THREE.MeshBasicMaterial({color:cc}));rim.rotation.x=Math.PI/2;rim.position.y=y+.08;g.add(rim);const grp=new THREE.Group();grp.position.y=y+.45;g.add(grp);spin.push(grp);
+    const k=Math.max(1,Math.min(14,it[1]|0));for(let j=0;j<k;j++){const a=j/k*Math.PI*2,rr=k===1?0:r*.6,geo=new THREE.BoxGeometry(.42,.42,.42),m=new THREE.Mesh(geo,stdMat(cc,.6));m.position.set(Math.cos(a)*rr,0,Math.sin(a)*rr);m.add(edges(geo,.5));grp.add(m)}
+    const lb=label(it[0],{scale:.6,px:44});lb.position.set(r+3,y+.2,0);g.add(lb)});
+  return{cam:[2.5,3.6,14],look:[1.6,2.2,0],update(t,dt){spin.forEach((s,i)=>s.rotation.y+=dt*(.3+i*.15));g.rotation.y=Math.sin(t*.25)*.2}}});
+S('escudo',(g,o)=>{const names=o.labels||['Seguridad','Calidad','Auditoría','Continuidad'];g.add(new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,1.4,32),stdMat(C.c1,.5)));g.add(glow(C.c1,5));
+  const sh=new THREE.Mesh(new THREE.IcosahedronGeometry(3,1),new THREE.MeshBasicMaterial({color:C.ok,wireframe:true,transparent:true,opacity:.3}));g.add(sh);const orb=[];
+  names.forEach((n,i)=>{const grp=new THREE.Group();g.add(grp);const m=new THREE.Mesh(new THREE.SphereGeometry(.3,16,16),new THREE.MeshBasicMaterial({color:C.ok}));m.position.x=5;m.add(glow(C.ok,1.6));const lb=label(n,{scale:.55,px:46});lb.position.y=.85;m.add(lb);grp.add(m);orb.push(grp)});
+  const N=50,{g:pg,p,c}=pointsGeo(N,true),th=[],spawn=q=>{q.d=new THREE.Vector3(gauss(),gauss()*.6,gauss()).normalize();q.r=rand(10,13);q.v=-rand(2.5,4);q.hit=0};for(let i=0;i<N;i++){const q={};spawn(q);q.r=rand(3.2,13);th.push(q)}g.add(new THREE.Points(pg,pmat(.3,0xffffff,{vertexColors:true})));let flash=0;
+  return{cam:[0,2,16],look:[0,0,0],update(t,dt){th.forEach((q,i)=>{q.r+=q.v*dt;if(q.v<0&&q.r<3.1){q.v=-q.v*.8;q.hit=1;flash=1}if(q.v>0&&q.r>12)spawn(q);const cc=q.hit?C.risk:C.mute,m=q.hit?clamp(1-(q.r-3)/7):.6;p.set([q.d.x*q.r,q.d.y*q.r,q.d.z*q.r],i*3);c.set([cc.r*m,cc.g*m,cc.b*m],i*3)});
+    pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;flash=Math.max(0,flash-dt*2);sh.material.opacity=.25+flash*.25;sh.rotation.y=t*.1;orb.forEach((q,i)=>q.rotation.y=i*2*Math.PI/names.length+t*.25)}}});
+S('orbita',(g,o)=>{const items=o.items||['Uno','Dos','Tres'],hi=o.highlight==null?0:o.highlight,mem=[];const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2,1),new THREE.MeshBasicMaterial({color:C.c1,wireframe:true}));g.add(core);g.add(glow(C.c1,6));
+  if(o.center){const cl=label(o.center,{scale:.7,color:css('--c1')});cl.position.y=-2.2;g.add(cl)}
+  items.forEach((r,i)=>{const tilt=new THREE.Group();tilt.rotation.set(rand(-.7,.7),0,rand(-.7,.7));g.add(tilt);const rad=3.4+(i%3)*.95,ring=new THREE.Mesh(new THREE.TorusGeometry(rad,.012,6,100),new THREE.MeshBasicMaterial({color:C.c2,transparent:true,opacity:.35}));ring.rotation.x=Math.PI/2;tilt.add(ring);
+    const sp=new THREE.Group();tilt.add(sp);const cc=i===hi?C.ok:C.c2.clone().lerp(C.c3,i/Math.max(1,items.length-1)),m=new THREE.Mesh(new THREE.SphereGeometry(i===hi?.46:.32,20,20),new THREE.MeshBasicMaterial({color:cc}));m.position.x=rad;m.add(glow(cc,i===hi?2.8:1.8));sp.add(m);
+    const lb=label(r,{scale:.5,px:46,color:i===hi?css('--ok'):css('--ink')});lb.position.y=.9;m.add(lb);mem.push({sp,v:(i%2?-1:1)*(.3+i*.05),ph:rand(0,6)})});
+  return{cam:[0,1.5,15],look:[0,0,0],update(t,dt){core.rotation.y+=dt*.5;core.rotation.x+=dt*.3;mem.forEach(q=>q.sp.rotation.y=q.ph+t*q.v)}}});
+S('arquitectura',(g,o)=>{const top=o.top||[['Datos','warn'],['Proceso','ok'],['Servicio','ok'],['Cliente','mute']],base=o.base||[],sp=Math.min(3.3,18/Math.max(1,top.length-1)),xs=top.map((_,i)=>(i-(top.length-1)/2)*sp);
+  top.forEach(([n,k],i)=>{const cc=col(k),geo=new THREE.BoxGeometry(1.4,1.4,1.4),m=new THREE.Mesh(geo,stdMat(cc,.35));m.position.set(xs[i],1.4,0);m.add(edges(geo,.55));g.add(m);const gl=glow(cc,2.6);gl.position.set(xs[i],1.4,0);g.add(gl);const lb=label(n,{scale:.5,px:46});lb.position.set(xs[i],-.05,0);g.add(lb)});
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(xs[0],1.4,0),new THREE.Vector3(xs[xs.length-1],1.4,0)]),new THREE.LineBasicMaterial({color:C.c1,transparent:true,opacity:.4})));
+  const bw=base.length?Math.min(6,16/base.length):0;base.forEach(([n,k],i)=>{const x=(i-(base.length-1)/2)*(bw+.6),geo=new THREE.BoxGeometry(bw,.16,2.2),m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col(k),transparent:true,opacity:.18,depthWrite:false}));m.position.set(x,-1.6,0);m.add(edges(geo,.45));g.add(m);const lb=label(n,{scale:.5,px:44,color:css('--soft')});lb.position.set(x,-2.3,1.2);g.add(lb)});
+  const N=26,{g:pg,p}=pointsGeo(N),pr=[];for(let i=0;i<N;i++)pr.push(Math.random());g.add(new THREE.Points(pg,pmat(.45,LIGHT?C.c1:0xffffff)));g.rotation.y=.35;
+  return{cam:[0,.5,23],look:[0,0,0],update(t,dt){pr.forEach((k,i)=>{k=(k+dt*.09)%1;pr[i]=k;p.set([xs[0]+(xs[xs.length-1]-xs[0])*k,1.4,0],i*3)});pg.attributes.position.needsUpdate=true;g.rotation.y=.35+Math.sin(t*.25)*.12}}});
+S('decisiones',(g,o)=>{const ch=o.chosen||['Opción A','Opción B'],no=o.discarded||['Alternativa A','Alternativa B'],rows=[],n=ch.length;
+  ch.forEach((nm,i)=>{const y=(n-1)/2*1.6-i*1.6,ga=new THREE.BoxGeometry(.9,.9,.9),a=new THREE.Mesh(ga,stdMat(C.c1,.6));a.position.set(1.6,y,0);a.add(edges(ga,.6));g.add(a);const gl=glow(C.c1,1.8);gl.position.copy(a.position);g.add(gl);
+    const la=label(nm,{scale:.5,px:46});la.position.set(4.2,y,0);g.add(la);const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),new THREE.MeshBasicMaterial({color:C.risk,wireframe:true,transparent:true,opacity:.45}));b.position.set(-1.8,y,0);g.add(b);
+    if(no[i]){const lb=label(no[i],{scale:.5,px:46,color:css('--mute')});lb.position.set(-4.4,y,0);g.add(lb)}rows.push({a,b,i})});
+  return{cam:[0,0,15],look:[0,0,0],update(t,dt){rows.forEach(r=>{r.a.rotation.y+=dt*.6;r.a.rotation.x+=dt*.3;r.b.position.z=-Math.abs(Math.sin(t*.5+r.i))*1.6;r.b.material.opacity=.22+.2*Math.abs(Math.cos(t*.7+r.i))});g.rotation.y=Math.sin(t*.25)*.2}}});
+S('cinta',(g,o)=>{const names=o.stations||['Commit','Tests','Build','Deploy'],n=names.length,span=18,xs=names.map((_,i)=>-span/2+i*span/Math.max(1,n-1)),cs=[C.ink,C.c1,C.c2,C.c3,C.ok],fail=o.fail==null?.28:o.fail,cnt=o.counters||{};
+  const belt=new THREE.Mesh(new THREE.BoxGeometry(span+5,.08,.8),new THREE.MeshBasicMaterial({color:C.line}));belt.position.y=-.6;g.add(belt);
+  xs.forEach((x,i)=>{const cc=i===n-1?C.ok:cs[i%cs.length],geo=new THREE.BoxGeometry(1.7,1.7,1.7),e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:cc}));e.position.set(x,.2,0);g.add(e);const gl=glow(cc,3.2);gl.position.set(x,.2,0);g.add(gl);const lb=label(names[i],{scale:.55,px:46,color:css('--soft')});lb.position.set(x,-1.7,0);g.add(lb)});
+  const cubes=[],rings=[];let spawn=0,ok=0,ko=0;const okE=cnt.ok&&$(cnt.ok),koE=cnt.fail&&$(cnt.fail);
+  function mk(){const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshBasicMaterial({color:C.ink,transparent:true}));m.position.set(xs[0]-2.5,.2,0);g.add(m);cubes.push({m,fail:Math.random()<fail,vy:0,dead:false})}g.rotation.y=.5;
+  return{cam:[1,3,22],look:[1,0,0],update(t,dt){spawn-=dt;if(spawn<=0){mk();spawn=.95}
+    for(let i=cubes.length-1;i>=0;i--){const c=cubes[i],m=c.m;if(c.dead){c.vy-=dt*14;m.position.y+=c.vy*dt;m.rotation.x+=dt*5;m.material.opacity-=dt*.8;if(m.material.opacity<=0){g.remove(m);cubes.splice(i,1)}continue}
+      m.position.x+=dt*3.2;m.rotation.y+=dt*2;if(c.fail&&n>1&&m.position.x>xs[1]+.6){c.dead=true;c.vy=3;m.material.color.copy(C.risk);ko++;if(koE)koE.textContent=ko}
+      else if(m.position.x>xs[n-1]+.5){g.remove(m);cubes.splice(i,1);ok++;if(okE)okE.textContent=ok;const r=new THREE.Mesh(new THREE.RingGeometry(.8,.95,48),new THREE.MeshBasicMaterial({color:C.ok,transparent:true,side:THREE.DoubleSide}));r.position.set(xs[n-1],.2,0);r.rotation.y=Math.PI/2;g.add(r);rings.push({r,a:0})}}
+    for(let i=rings.length-1;i>=0;i--){const q=rings[i];q.a+=dt;q.r.scale.setScalar(1+q.a*4);q.r.material.opacity=1-q.a;if(q.a>=1){g.remove(q.r);rings.splice(i,1)}}}}});
+S('pantalla',(g,o)=>{const scr=new THREE.Group();g.add(scr);scr.add(new THREE.Mesh(new THREE.PlaneGeometry(9,5.6,18,11),new THREE.MeshBasicMaterial({color:C.c1,wireframe:true,transparent:true,opacity:.18})));
+  scr.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(9,5.6)),new THREE.LineBasicMaterial({color:C.ink,transparent:true,opacity:.7})));const bar=new THREE.Mesh(new THREE.PlaneGeometry(9,.12),new THREE.MeshBasicMaterial({color:C.ok,transparent:true,opacity:.7}));scr.add(bar);scr.add(glow(C.c1,13));
+  const live=label(o.badge||'● EN VIVO',{scale:.7,color:css('--risk'),mono:true});live.position.set(-3.1,3.4,0);scr.add(live);
+  const rings=[];for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(6+i*1.1,.015,6,120),new THREE.MeshBasicMaterial({color:C.c2,transparent:true,opacity:.35}));r.rotation.x=1.2+i*.2;scr.add(r);rings.push(r)}
+  const els=o.steps?$$(o.steps+' .step'):[],every=o.every||4;let last=-1;
+  return{cam:[0,0,15],look:[0,0,0],update(t){bar.position.y=((t*1.2)%1)*5.6-2.8;live.material.opacity=.5+.5*Math.abs(Math.sin(t*3));rings.forEach((r,i)=>r.rotation.z=t*.15*(i+1)*(i%2?-1:1));scr.rotation.y=Math.sin(t*.3)*.35;
+    if(els.length){const a=Math.floor(t/every)%els.length;if(a!==last){els.forEach((e,i)=>e.classList.toggle('active',i===a));last=a}}}}});
+S('radar-calidad',(g,o)=>{const ax=o.axes||['A','B','C','D','E'],sc=o.scores||ax.map(()=>3),R=4.4,n=ax.length,ang=i=>Math.PI/2-i*2*Math.PI/n,pt=(i,r)=>new THREE.Vector3(Math.cos(ang(i))*r,Math.sin(ang(i))*r,0);
+  for(let l=1;l<=5;l++){const ps=[];for(let i=0;i<n;i++)ps.push(pt(i,R*l/5));g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ps),new THREE.LineBasicMaterial({color:C.line,transparent:true,opacity:l===5?.9:.5})))}
+  const sp=[];for(let i=0;i<n;i++)sp.push(new THREE.Vector3(),pt(i,R));g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(sp),new THREE.LineBasicMaterial({color:C.line})));
+  ax.forEach((a,i)=>{const l=label(a,{scale:.5,px:44,color:css('--soft')});l.position.copy(pt(i,R+1.25));g.add(l)});const val=new THREE.Group();g.add(val);const shape=new THREE.Shape();sc.forEach((s,i)=>{const q=pt(i,R*s/5);i?shape.lineTo(q.x,q.y):shape.moveTo(q.x,q.y)});shape.closePath();
+  val.add(new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color:C.c1,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false})));val.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(sc.map((s,i)=>pt(i,R*s/5))),new THREE.LineBasicMaterial({color:C.c1})));
+  sc.forEach((s,i)=>{const cc=s>=4?C.ok:s===3?C.warn:C.risk,m=new THREE.Mesh(new THREE.SphereGeometry(.18,16,16),new THREE.MeshBasicMaterial({color:cc}));m.position.copy(pt(i,R*s/5));m.add(glow(cc,1.3));val.add(m)});
+  return{cam:[0,0,16],look:[0,0,0],update(t){val.scale.setScalar(Math.max(.001,easeOut((t-.3)/1.3)));g.rotation.y=Math.sin(t*.3)*.25}}});
+S('ciclo',(g,o)=>{const nodes=o.nodes||[['Planear','c2'],['Hacer','c1'],['Medir','ok'],['Ajustar','warn']],R=5.2,n=nodes.length,ring=new THREE.Group(),ns=[];g.add(ring);
+  ring.add(new THREE.Mesh(new THREE.TorusGeometry(R,.035,8,160),new THREE.MeshBasicMaterial({color:C.c1,transparent:true,opacity:.5})));
+  nodes.forEach(([nm,k],i)=>{const a=Math.PI/2-i*2*Math.PI/n,cc=col(k),m=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24),new THREE.MeshBasicMaterial({color:cc}));m.position.set(Math.cos(a)*R,Math.sin(a)*R,0);const gl=glow(cc,2.6);m.add(gl);ring.add(m);
+    const lb=label(nm,{scale:.8});lb.position.set(Math.cos(a)*(R+1.6),Math.sin(a)*(R+1.3),0);ring.add(lb);ns.push({m,gl})});
+  const orb=glow(LIGHT?C.c1:0xffffff,1.8);ring.add(orb);if(o.center){ring.add(label(o.center,{scale:1.3,px:70,color:css('--c1')}))}const els=o.steps?$$(o.steps+' .step'):[];let last=-1;const seg=2*Math.PI/n;
+  return{cam:[0,0,17],look:[0,0,0],update(t){const ph=t*.5,a=Math.PI/2-ph;orb.position.set(Math.cos(a)*R,Math.sin(a)*R,.1);const act=Math.round(ph/seg)%n;
+    ns.forEach((q,i)=>{const d=Math.abs(((ph-i*seg)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI),k=clamp(1-d/.9);q.m.scale.setScalar(1+k*.6);q.gl.scale.setScalar(2.4+k*2)});
+    if(els.length&&act!==last){els.forEach((e,i)=>e.classList.toggle('active',i===act));last=act}ring.rotation.x=Math.sin(t*.3)*.25;ring.rotation.y=Math.sin(t*.2)*.3}}});
+S('nudo',g=>{const geo=new THREE.TorusKnotGeometry(3.2,.9,260,20,2,3),n=geo.attributes.position.count,cc=new Float32Array(n*3);for(let i=0;i<n;i++){const c=C.c1.clone().lerp(C.c2,i/n);cc.set([c.r,c.g,c.b],i*3)}
+  geo.setAttribute('color',new THREE.BufferAttribute(cc,3));const knot=new THREE.Points(geo,pmat(.18,0xffffff,{vertexColors:true}));g.add(knot);g.add(glow(C.c2,12));
+  return{cam:[0,0,16],look:[0,0,0],update(t){knot.rotation.y=t*.25;knot.rotation.x=t*.12;g.rotation.z=Math.sin(t*.2)*.1}}});
+
+let scenes=[],cur=0,prev=0,slideT0=performance.now();const actT0=ACTS.map(()=>0),actOn=ACTS.map(()=>false);let camPos=null,camLook=null;
+function setup3D(){
+  ['c1','c2','c3','ok','warn','risk','ink','mute','bg'].forEach(k=>{try{C[k]=new THREE.Color(css('--'+k))}catch(e){C[k]=new THREE.Color(0x888888)}});C.line=C.mute.clone().lerp(C.bg,.6);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(C.bg);scene=new THREE.Scene();scene.fog=new THREE.FogExp2(C.bg,.014);camera=new THREE.PerspectiveCamera(50,1,.1,3000);
+  scene.add(new THREE.AmbientLight(0xffffff,LIGHT?.9:.7));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,10,7);scene.add(dl);
+  GLOWTEX=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+  const sn=1800,{g:sg,p}=pointsGeo(sn);for(let i=0;i<sn;i++)p.set([rand(-160,160),rand(-90,90),rand(-170,-25)],i*3);stars=new THREE.Points(sg,pmat(1.4,LIGHT?C.mute:C.c2,{opacity:LIGHT?.35:.7,fog:false}));scene.add(stars);
+  META.forEach((m,i)=>{const g=new THREE.Group();g.position.x=i*SP;scene.add(g);const f=SCENES[m.scene]||SCENES.vacio;let o;try{o=f(g,m.opts||{})}catch(e){console.warn('Escena',m.scene,e);o=SCENES.vacio(g)}o.t=0;scenes.push(o)});
+  camPos=new THREE.Vector3();camLook=new THREE.Vector3();addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1});addEventListener('resize',resize);resize()}
+function resize(){if(!GL)return;renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;
+  if(innerWidth>900)camera.setViewOffset(innerWidth,innerHeight,-innerWidth*.2,0,innerWidth,innerHeight);else camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.16,innerWidth,innerHeight);camera.updateProjectionMatrix()}
+const actOf=i=>META[i].act;
+function startAct(a){actOn[a]=true;actT0[a]=performance.now()}
+let lastSec=-1;
+function go(n,force){n=clamp(n,0,NSL-1);if(n===cur&&!force)return;const fa=actOf(cur),ta=actOf(n);
+  if(!force&&!actOn[fa]&&fa===ta)startAct(fa);if(!force&&ta!==fa&&!actOn[ta])startAct(ta);
+  prev=cur;cur=n;if(scenes[cur])scenes[cur].t=0;slideT0=performance.now();
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));$$('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur)});
+  const m=META[cur],sp=spkInfo(m.spk),A=ACTS[ta];$('#spkI').textContent=sp.tag;$('#spkN').textContent=sp.name;$('#spk').style.setProperty('--sc',sp.color);
+  $('#actPill').textContent=A.name;if(A.color)$('#actPill').style.setProperty('--ac',A.color);$('#tAct').textContent=A.short||A.name;$('#tActT').textContent=fmt(A.target||600);
+  $('#nh').textContent='Slide '+(cur+1)+' · '+sp.name+' · objetivo '+fmt(m.t);$('#nb').textContent=m.notes;$('#tTg').textContent=fmt(m.t);lastSec=-1;
+  try{if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1))}catch(_){}}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-(loop.last||now))/1000,.05)*(RM?.25:1);loop.last=now;
+  if(GL){const s=scenes[cur],tp=new THREE.Vector3(cur*SP+s.cam[0]+mouse.x*1.4,s.cam[1]-mouse.y*.8,s.cam[2]),tl=new THREE.Vector3(cur*SP+s.look[0],s.look[1],s.look[2]),k=1-Math.exp(-2.6*dt);
+    camPos.lerp(tp,k);camLook.lerp(tl,k);camera.position.copy(camPos);camera.lookAt(camLook);new Set([cur,prev]).forEach(i=>{scenes[i].t+=dt;scenes[i].update(scenes[i].t,dt)});stars.position.x=camPos.x*.92;stars.rotation.y+=dt*.01;renderer.render(scene,camera)}
+  const a=actOf(cur),A=ACTS[a],tgt=A.target||600,el=actOn[a]?(now-actT0[a])/1000:0,sl=(now-slideT0)/1000,sec=Math.floor(el*2+sl);
+  if(sec!==lastSec){lastSec=sec;$('#tTot').textContent=String(Math.floor(el/60)).padStart(2,'0')+':'+String(Math.floor(el%60)).padStart(2,'0');$('#tSl').textContent=fmt(sl);
+    $('#timer').classList.toggle('over',sl>META[cur].t+10);$('#timer').classList.toggle('late',el>tgt);$('#bar').style.width=Math.min(100,el/tgt*100)+'%'}}
+/* navegación */
+addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input,textarea')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){if((k===' '||k==='Enter')&&e.target.matches&&e.target.matches('button'))return;e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(NSL-1);
+  else if(/^[1-9]$/.test(k)&&+k<=ACTS.length){const f=firstOf(+k-1);if(f>=0)go(f)}
+  else if(k==='n'||k==='N'){$('#notes').hidden=!$('#notes').hidden}else if(k==='t'||k==='T')startAct(actOf(cur));
+  else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
+  else if(k==='r'||k==='R'){actOn.fill(false);$('#bar').style.width=0;go(0,true)}});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest('input'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+const NO_CLICK='input,button,a,select,textarea,label,.ctrl,.notes,.hud';
+addEventListener('click',e=>{if(e.button!==0||(e.target.closest&&e.target.closest(NO_CLICK)))return;if(window.getSelection&&String(window.getSelection()))return;go(cur+1)});
+addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('input,textarea,.notes'))return;e.preventDefault();go(cur-1)});
+/* arranque */
+function boot(){if(GL){try{setup3D()}catch(e){console.warn('3D desactivado:',e);document.body.classList.add('no3d')}}
+  const dots=$('#dots');for(let i=0;i<NSL;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir a la slide '+(i+1));if(i>0&&actOf(i)!==actOf(i-1))b.classList.add('sep');b.onclick=()=>{go(i);b.blur()};dots.appendChild(b)}
+  slides.forEach(s=>s.querySelectorAll('.rv').forEach((e,i)=>e.style.setProperty('--i',i)));$$('input[type=range]').forEach(e=>e.addEventListener('pointerup',()=>e.blur()));
+  const hm=/^#s(\d+)$/.exec(location.hash);go(hm?clamp(+hm[1]-1,0,NSL-1):0,true);
+  if(GL&&scenes.length){const s=scenes[cur];camPos.set(cur*SP+s.cam[0],s.cam[1],s.cam[2]);camLook.set(cur*SP+s.look[0],s.look[1],s.look[2])}
+  $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),900);requestAnimationFrame(loop)}
+window.deck={go:n=>go(n),get current(){return cur},scenes:Object.keys(SCENES)};
+const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+Promise.race([fontsReady,new Promise(r=>setTimeout(r,2500))]).then(boot);
+})();
+</script>
+<script>
+/* Extras de la presentación:
+   - flujo normal: →, clic, ←, clic derecho y deslizar recorren solo el discurso; el anexo se abre desde los botones
+     «Profundizar», «Índice del anexo» o la tecla 4, y dentro del anexo las flechas recorren sus temas;
+   - pie: «05 / 12 · sección» en el discurso y «A3 / 15 · tema» en el anexo, con barra inferior de avance;
+   - en la portada se oculta la marca del HUD (ya está el logotipo grande); H oculta o muestra la barra de tiempos;
+   - los videos se reproducen desde el inicio solo en la slide activa;
+   - en la demo, ↓ y ↑ marcan el paso; si existe img/demo-rodea.mp4, reemplaza a las capturas. */
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const isAp=s=>s.classList.contains('ap')||s.id==='ap-indice';
+  const IDX=slides.findIndex(s=>s.id==='ap-indice'),N=IDX>=0?IDX:slides.length,LAST=slides.length-1,NAP=LAST-N;
+  const cur=()=>slides.findIndex(s=>s.classList.contains('active'));
+  const go=i=>window.deck&&window.deck.go(i);
+  const pad=n=>String(n).padStart(2,'0');
+  let origin=-1;
+
+  /* demo y videos */
+  const demo=document.getElementById('pasosDemo'),media=document.getElementById('demoMedia');
+  const steps=demo?[...demo.querySelectorAll('.step')]:[];let step=-1;
+  const mark=i=>{step=Math.max(-1,Math.min(steps.length-1,i));steps.forEach((s,k)=>s.classList.toggle('active',k===step))};
+  const rec=media&&media.querySelector('.demo-rec video');
+  if(rec){rec.addEventListener('loadeddata',()=>{media.classList.add('rec');sync()},{once:true});rec.addEventListener('error',()=>media.classList.remove('rec'))}
+  document.querySelectorAll('video[data-start]').forEach(v=>v.addEventListener('ended',()=>{v.currentTime=+v.dataset.start;v.play().catch(()=>{})}));
+
+  /* pie: contador, sección y barra; los puntos del anexo no se muestran */
+  const hud=document.querySelector('.hud'),prog=document.createElement('div');prog.className='prog';
+  prog.innerHTML='<b id="pgN"></b><em id="pgT" style="font-style:normal"></em><span id="pgL"></span>';
+  hud.insertBefore(prog,hud.firstChild);const bar=document.createElement('div');bar.className='slidebar';document.body.appendChild(bar);
+  const st=document.createElement('style');st.textContent='#dots button:nth-child(n+'+(N+1)+'){display:none}';document.head.appendChild(st);
+  const label=s=>{const k=s.querySelector('.kicker');if(!k)return s===slides[0]?'Portada':'';const c=k.cloneNode(true);c.querySelectorAll('.live').forEach(x=>x.remove());return c.textContent.replace(/^\s*A?\d+\s*·\s*/,'').trim()};
+  function sync(){
+    const i=cur();
+    if(i>=0){const n=document.getElementById('pgN'),t=document.getElementById('pgT');let l=label(slides[i]);
+      if(i<N){n.textContent=pad(i+1);t.textContent='/ '+pad(N);bar.style.width=((i+1)/N*100)+'%'}
+      else if(i===IDX){n.textContent='Anexo';t.textContent='';bar.style.width='0%';l='Índice para profundizar'}
+      else{n.textContent='A'+(i-IDX);t.textContent='/ '+NAP;bar.style.width=((i-IDX)/NAP*100)+'%'}
+      document.getElementById('pgL').textContent=l?'· '+l:''}
+    document.body.classList.toggle('first',slides[0].classList.contains('active'));
+    slides.forEach(s=>{const on=s.classList.contains('active');
+      s.querySelectorAll('video').forEach(v=>{if(on){if(v.paused){try{v.currentTime=+v.dataset.start||0}catch(_){}v.play().catch(()=>{})}}else if(!v.paused)v.pause()})});
+    if(demo&&!demo.closest('.slide').classList.contains('active'))mark(-1);
+  }
+
+  /* anexo: botones data-go, «Volver» e «Índice del anexo» */
+  const nav=document.createElement('div');nav.className='apnav';
+  nav.innerHTML='<button type="button" class="back" hidden></button><button type="button" class="toidx">Índice del anexo</button>';document.body.appendChild(nav);
+  function jump(id){const to=slides.indexOf(document.getElementById(id)),from=cur();if(to<0)return;if(from>=0&&from<N)origin=from;go(to)}
+  function back(){if(origin>=0){const o=origin;origin=-1;go(o)}else go(N-1)}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(b){e.preventDefault();e.stopPropagation();b.blur();jump(b.dataset.go)}},true);
+  nav.querySelector('.toidx').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.blur();jump('ap-indice')});
+  nav.querySelector('.back').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.blur();back()});
+  function syncNav(){const i=cur(),on=i>=N;document.body.classList.toggle('inap',on);const b=nav.querySelector('.back');
+    b.hidden=!on;b.textContent='↩ Volver a la slide '+pad(origin>=0?origin+1:N);nav.querySelector('.toidx').hidden=i===IDX}
+
+  /* navegación: el discurso no pasa al anexo; el anexo se recorre dentro de sí mismo */
+  function stepNav(dir){const i=cur();if(i<0)return;
+    if(i<N){const j=i+dir;if(j>=0&&j<N)go(j)}
+    else if(i===IDX){if(dir>0&&IDX<LAST)go(IDX+1);else if(dir<0)back()}
+    else{const j=i+dir;if(j<=LAST)go(j)}}
+  const NO_CLICK='input,button,a,select,textarea,label,.ctrl,.notes,.hud,.apnav,video';
+  const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
+  addEventListener('keydown',e=>{const k=e.key,t=e.target;
+    if(t.matches&&t.matches('input,textarea'))return;
+    if(['ArrowRight','PageDown',' ','Enter'].includes(k)){if((k===' '||k==='Enter')&&t.matches&&t.matches('button'))return;stop(e);stepNav(1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(k)){stop(e);stepNav(-1)}
+    else if(k==='Escape'&&cur()>=N){stop(e);back()}
+    else if(k==='End'){stop(e);go(cur()<N?N-1:LAST)}
+    else if(k==='4'&&cur()<N)origin=cur();
+  },true);
+  addEventListener('click',e=>{if(e.button!==0||(e.target.closest&&e.target.closest(NO_CLICK)))return;if(window.getSelection&&String(window.getSelection()))return;e.stopImmediatePropagation();stepNav(1)},true);
+  addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('input,textarea,.notes'))return;stop(e);stepNav(-1)},true);
+  let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true,capture:true});
+  addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest('input,button'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){e.stopImmediatePropagation();stepNav(d<0?1:-1)}},{capture:true});
+
+  const mo=new MutationObserver(()=>{sync();syncNav()});slides.forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));sync();syncNav();
+  addEventListener('keydown',e=>{
+    if(e.key==='h'||e.key==='H')document.body.classList.toggle('nohud');
+    if(demo&&demo.closest('.slide').classList.contains('active')){
+      if(e.key==='ArrowDown'){e.preventDefault();mark(step+1)}else if(e.key==='ArrowUp'){e.preventDefault();mark(step-1)}}
+  });
+})();
+</script>
+</body>
+</html>
