@@ -851,18 +851,19 @@ body.inap .apnav{display:flex}
 
 <section class="slide" data-act="3" data-spk="A" data-t="50" data-scene="">
   <div class="panel bare stage">
-    <div class="split">
+    <style>@media (min-width:901px){.split.s16{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}</style>
+    <div class="split s16">
       <div>
         <p class="kicker rv">Lo que aprendimos</p>
         <p class="ask rv" style="font-size:max(20px,calc(var(--u)*4.3));margin-bottom:0">El cuello de botella es <span>el dato, no el modelo.</span> Y el instrumento para conseguirlo ya funciona en el campo.</p>
         <div class="box2 rv" style="margin-top:calc(var(--u)*2.4)">
           <p class="h3">Proyección · probabilidad de responder la pregunta</p>
-          <div class="hb"><div class="t">≈ 500 fotos, etiquetado cruzado, toda la escala <b>98–100 %</b></div><div class="track"><i style="--w:99%;--c:var(--ok)"></i></div></div>
+          <div class="hb"><div class="t">≈ 500 fotos, dos evaluadores por vaca, toda la escala <b>98–100 %</b></div><div class="track"><i style="--w:99%;--c:var(--ok)"></i></div></div>
         </div>
         <div class="timeline">
-          <div class="tl rv"><em>1</em><div>Anclar la escala con un árbitro veterinario.</div></div>
+          <div class="tl rv"><em>1</em><div>Un veterinario puntúa en vivo, como referencia común.</div></div>
           <div class="tl rv"><em>2</em><div>Sumar jornadas con vacas flacas y gordas.</div></div>
-          <div class="tl rv"><em>3</em><div>Repetir el contraste y lanzar el piloto.</div></div>
+          <div class="tl rv"><em>3</em><div>Repetir la prueba y lanzar el piloto.</div></div>
         </div>
         <div class="thanks rv" style="margin-top:calc(var(--u)*3)"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>Muchas gracias. <button type="button" data-go="ap-indice" style="margin-left:auto;font:inherit;font-size:max(12px,calc(var(--u)*2.2));padding:.3em .9em;border-radius:99px;background:transparent;border:1.5px solid color-mix(in srgb,var(--c1) 65%,transparent);color:var(--c1);cursor:pointer">Anexo →</button></div>
       </div>
