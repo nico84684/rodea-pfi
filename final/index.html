@@ -501,7 +501,7 @@ body.inap .apnav{display:flex}
     <div class="facts3">
       <div class="fact rv"><div class="n">A ojo</div><p>sin instrumento, y dos evaluadores no siempre coinciden</p></div>
       <div class="fact rv"><div class="n">45 días</div><p>tarda una vaca en cambiar su estado: agosto es la última ventana</p></div>
-      <div class="fact rv"><div class="n">+28 %</div><p>de preñez al subir la CC de 2,5 a 3,5 (escala 1–5)</p></div>
+      <div class="fact rv"><div class="n">+28 %</div><p>de preñez al subir la CC de 2,5 a 3,5 (escala 1–5; ≈ 4 a 6 en la 1–9)</p></div>
     </div>
     <p class="foot rv">Fuentes: user research propio (2026); +28 %: SAPA. Ilustraciones de la escala: University of Minnesota.</p>
   </div>
@@ -655,7 +655,7 @@ body.inap .apnav{display:flex}
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="81" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="62" data-scene="">
   <style>
   .s9 .lead9{font-size:max(15px,calc(var(--u)*3));color:var(--soft);margin:calc(var(--u)*-1.6) 0 calc(var(--u)*2.6)}
   .s9 .concl{font-family:var(--display);font-weight:700;font-size:max(17px,calc(var(--u)*3.6));line-height:1.2;color:var(--ink)}
@@ -677,7 +677,7 @@ body.inap .apnav{display:flex}
     <div class="split even">
       <div class="box2 rv">
         <p class="concl">En vivo y en foto no dan lo mismo</p>
-        <p class="que">Promedio de 1 a 9. Las fotos las puntuaron otras dos personas</p>
+        <p class="que">Promedio de 1 a 9. Las fotos: un veterinario y un productor</p>
         <table class="cmp">
           <tr><th></th><th>En vivo</th><th>En foto</th><th class="d">Diferencia</th></tr>
           <tr><td><b>Evaluadora de campo 1</b><small>puntuó 47 vacas en vivo</small></td><td class="v">7,5</td><td class="v">5,4</td><td class="v d">2,1</td></tr>
@@ -686,7 +686,7 @@ body.inap .apnav{display:flex}
       </div>
       <div class="box2 rv">
         <p class="concl">En foto, los puntajes suelen coincidir</p>
-        <p class="que">99 vacas, esas mismas dos personas, a ciegas</p>
+        <p class="que">99 vacas, los mismos dos, a ciegas · 95 % a ±1 punto</p>
         <div class="hb"><div class="t">Mismo puntaje <b>66 <small>vacas</small></b></div><div class="track"><i style="--w:67%;--c:var(--ok)"></i></div></div>
         <div class="hb"><div class="t">1 punto de diferencia <b>28 <small>vacas</small></b></div><div class="track"><i style="--w:28%;--c:var(--soft)"></i></div></div>
         <div class="hb"><div class="t">2 puntos de diferencia <b>5 <small>vacas</small></b></div><div class="track"><i style="--w:5%;--c:var(--risk)"></i></div></div>
@@ -697,25 +697,24 @@ body.inap .apnav{display:flex}
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="45" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="70" data-scene="">
   <div class="panel bare stage">
-    <p class="kicker rv">08 · Arquitectura</p>
+    <p class="kicker rv">08 · Arquitectura y modelo</p>
     <h2 class="rv">El modelo corre en el teléfono, <em>porque en el potrero no hay señal</em></h2>
     <div class="flow">
       <div class="lane2 rv"><div class="ll"><b>Teléfono</b>sin señal<div class="tks"><i class="tk" title="Flutter"><svg><use href="#i-flutter"/></svg></i><i class="tk" title="Dart"><svg><use href="#i-dart"/></svg></i><i class="tk" title="Android"><svg><use href="#i-android"/></svg></i></div></div>
         <div class="boxes"><div class="bx"><b>Calidad</b><span>nitidez y brillo</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Detector</b><span>EfficientDet-Lite0 · 16 bits · 7,3 MB</span></div><span class="ar">→</span><div class="bx"><b>Recorte</b><span>al animal · 5 recuadros</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Modelo CC</b><span>MobileNetV3 · TFLite</span></div><span class="ar">→</span><div class="bx"><b>Resultado</b><span>CC + precisión medida</span></div></div></div>
       <div class="lane2 rv"><div class="ll"><b>Nube</b>cuando hay señal<div class="tks"><i class="tk" title="Firebase"><svg><use href="#i-firebase"/></svg></i></div></div>
-        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>cola local, sin pérdidas</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Re-puntuación</b><span>diseñado</span></div></div></div>
-      <div class="lane2 rv"><div class="ll"><b>Pipeline ML</b>entrenamiento<div class="tks"><i class="tk" title="Python"><svg><use href="#i-python"/></svg></i><i class="tk" title="PyTorch"><svg><use href="#i-pytorch"/></svg></i></div></div>
-        <div class="boxes"><div class="bx"><b>Exportación</b><span>versionada e inmutable</span></div><span class="ar">→</span><div class="bx"><b>Partición</b><span>por animal y por jornada</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-pytorch"/></svg></i>PyTorch</b><span>ajuste y evaluación</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-onnx"/></svg></i>ONNX → TFLite</b><span>misma salida que PyTorch</span></div></div></div>
+        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>cola local, sin pérdidas</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Re-puntuación</b><span>diseñada, pendiente</span></div></div></div>
+      <div class="lane2 rv"><div class="ll"><b>Modelo</b>cómo aprendió<div class="tks"><i class="tk" title="Python"><svg><use href="#i-python"/></svg></i><i class="tk" title="PyTorch"><svg><use href="#i-pytorch"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>1 · A mirar</b><span>más de un millón de imágenes generales (ImageNet)</span></div><span class="ar">→</span><div class="bx"><b>2 · A puntuar</b><span>118 vacas de otra raza, vistas desde arriba</span></div><span class="ar">→</span><div class="bx key"><b>3 · Nuestras vacas</b><span>99 animales de razas argentinas: ¿mejora?</span></div></div></div>
     </div>
-    <div class="leg rv"><span><i></i>Implementado</span><span><i class="d"></i>Diseñado, pendiente</span></div>
     <div class="deep rv">Profundizar <button type="button" data-go="ap-adr">Decisiones de arquitectura</button><button type="button" data-go="ap-req">Requerimientos</button><button type="button" data-go="ap-pruebas">Pruebas</button></div>
   </div>
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="80" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="72" data-scene="">
   <div class="panel bare stage">
     <p class="kicker rv">09 · El contraste de la hipótesis</p>
     <h2 class="rv">No rechazamos la hipótesis nula, <em>y sabemos por qué</em></h2>
@@ -723,22 +722,24 @@ body.inap .apnav{display:flex}
       <div class="box2 rv">
         <p class="h3">H1 · pruebas fijadas de antemano</p>
         <div class="tw"><table class="tbl sm">
-          <thead><tr><th>Conjunto</th><th>Ajustado contra sin ajustar</th><th>Resultado</th></tr></thead>
+          <thead><tr><th>Conjunto</th><th>Después contra antes</th><th>Resultado</th></tr></thead>
           <tbody>
             <tr><td>51 animales</td><td>Error +0,04 (IC −0,02 a +0,10) · McNemar p = 1,00</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
-            <tr><td>99 animales</td><td>Error −0,085 (IC −0,14 a −0,03) · aciertos a ±1 sin cambio, p = 1,00</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
+            <tr><td>99 animales</td><td>Error −0,085 (IC −0,14 a −0,03) · aciertos a ±1 sin cambio (p = 1,00)</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
           </tbody>
         </table></div>
+        <p class="h3" style="margin-top:calc(var(--u)*2.2)">H2 · acuerdo con el evaluador (Kappa)</p>
+        <p style="font-size:max(14px,calc(var(--u)*2.6));color:var(--soft);line-height:1.35">Modelo <b style="color:var(--ink)">0,18</b> · dos personas <b style="color:var(--ink)">0,73</b> <span class="st risk" style="white-space:nowrap;font-size:.72em">No se cumple</span></p>
       </div>
       <div class="box2 rv">
-        <p class="h3">¿Por qué le gana al promedio con 99?</p>
-        <div class="hb"><div class="t">Modelo ajustado (MAE) <b>0,60</b></div><div class="track"><i style="--w:60%;--c:var(--c2)"></i></div></div>
+        <p class="h3">99 animales · error medio (MAE)</p>
+        <div class="hb"><div class="t">Antes: sin nuestras vacas <b>0,74</b></div><div class="track"><i style="--w:74%;--c:var(--soft)"></i></div></div>
+        <div class="hb"><div class="t">Después: ajustado con nuestras vacas <b>0,65<small style="font-family:var(--body);font-weight:600;font-size:.68em;color:var(--c1);margin-left:.3em">−12 %</small></b></div><div class="track"><i style="--w:65%;--c:var(--c2)"></i></div></div>
         <div class="hb"><div class="t">Responder siempre el promedio <b>0,77</b></div><div class="track"><i style="--w:77%;--c:var(--mute)"></i></div></div>
-        <div class="hb"><div class="t">Correlación dentro de una misma jornada <b>≈ 0</b></div><div class="track"><i style="--w:2%;--c:var(--risk)"></i></div></div>
         <p class="say">Aprendió <em>de dónde viene la foto</em>, no la condición de la vaca.</p>
       </div>
     </div>
-    <p class="foot rv">MobileNetV3-Large, siempre medido con animales que el modelo no vio. La jornada arrastra establecimiento, raza, luz y teléfono. H2 se rechaza (Kappa 0,00 frente a 0,57 del segundo experto).</p>
+    <p class="foot rv">Siempre medido con animales que el modelo no vio. La jornada arrastra establecimiento, raza, luz y teléfono; dentro de cada una, correlación ≈ 0.</p>
     <div class="deep rv">Profundizar <button type="button" data-go="ap-corridas">Corridas de entrenamiento</button></div>
   </div>
   
@@ -751,14 +752,14 @@ body.inap .apnav{display:flex}
     <div class="split even">
       <div class="box2 rv">
         <p class="h3">Recortar la foto al animal · jornadas nunca vistas</p>
-        <div class="hb"><div class="t">Modelo con recorte, el de la app <b>0,73</b></div><div class="track"><i style="--w:73%;--c:var(--ok)"></i></div></div>
+        <div class="hb"><div class="t">Modelo con recorte, el de la app <b>0,73<small style="font-family:var(--body);font-weight:600;font-size:.68em;color:var(--c1);margin-left:.3em">−12 %</small></b></div><div class="track"><i style="--w:73%;--c:var(--ok)"></i></div></div>
         <div class="hb"><div class="t">Responder siempre el promedio <b>0,83</b></div><div class="track"><i style="--w:83%;--c:var(--mute)"></i></div></div>
         <p class="say">Le gana al promedio, <em>pero todavía no ordena:</em> por eso la app dice «orientativa».</p>
       </div>
       <div class="box2 rv">
         <p class="h3">Sumar 269 vacas generadas · jornadas ya vistas</p>
         <div class="hb"><div class="t">Solo reales (MAE) <b>0,60</b></div><div class="track"><i style="--w:60%;--c:var(--c2)"></i></div></div>
-        <div class="hb"><div class="t">Reales + sintéticas <b>0,72</b></div><div class="track"><i style="--w:72%;--c:var(--risk)"></i></div></div>
+        <div class="hb"><div class="t">Reales + sintéticas <b>0,72<small style="font-family:var(--body);font-weight:600;font-size:.68em;color:var(--c1);margin-left:.3em;color:var(--risk)">+20 %</small></b></div><div class="track"><i style="--w:72%;--c:var(--risk)"></i></div></div>
         <p class="say">Si ya vio la jornada, <em>empeoran.</em> En jornadas nuevas, sin diferencia clara.</p>
       </div>
     </div>
@@ -767,7 +768,7 @@ body.inap .apnav{display:flex}
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="50" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="52" data-scene="">
   <div class="panel bare stage">
     <div class="split">
       <div>
@@ -782,7 +783,7 @@ body.inap .apnav{display:flex}
           <thead><tr><th>Modelo de CC</th><th>Tamaño</th><th>Resultado</th></tr></thead>
           <tbody>
             <tr><td>32 bits</td><td>11,9 MB</td><td>Idéntico a PyTorch</td></tr>
-            <tr><td>16 bits</td><td>6,0 MB</td><td><span class="st">Equivalente</span></td></tr>
+            <tr><td>16 bits</td><td>6,0 MB</td><td><span class="st">Equivalente · H3 se cumple</span></td></tr>
             <tr><td>8 bits</td><td>menor</td><td><span class="st risk">Cambia la CC de 13 a 30 de 99 animales</span></td></tr>
           </tbody>
         </table></div>
@@ -838,7 +839,7 @@ body.inap .apnav{display:flex}
       <tbody>
         <tr><td>OE1 · Conjunto de datos</td><td>Doble etiquetado ciego y concordancia medida; 232 de 500 imágenes</td><td><span class="st plan">Parcial</span></td></tr>
         <tr><td>OE2 · Línea de base</td><td>Dos arquitecturas: MobileNetV3-Large y ResNet50</td><td><span class="st">Cumplido</span></td></tr>
-        <tr><td>OE3 · Contraste de la mejora</td><td>Realizado con las pruebas fijadas: H0 no se rechaza</td><td><span class="st risk">No alcanzado</span></td></tr>
+        <tr><td>OE3 · Contraste de la mejora</td><td>Realizado con las pruebas fijadas: H0 no se rechaza</td><td><span class="st risk" style="white-space:nowrap">No alcanzado</span></td></tr>
         <tr><td>OE4 · En el teléfono</td><td>1,7 s en gama media; falta un modelo válido</td><td><span class="st plan">Parcial</span></td></tr>
         <tr><td>OE5 · Usabilidad</td><td>Protocolo e instrumento SUS listos</td><td><span class="st plan">Pendiente</span></td></tr>
       </tbody>
@@ -851,7 +852,7 @@ body.inap .apnav{display:flex}
 
 <section class="slide" data-act="3" data-spk="A" data-t="50" data-scene="">
   <div class="panel bare stage">
-    <style>@media (min-width:901px){.split.s16{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}</style>
+    <style>.clip figcaption{background:linear-gradient(transparent,rgba(8,23,14,.8) 34%,rgba(8,23,14,.96))}@media (min-width:901px){.split.s16{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}</style>
     <div class="split s16">
       <div>
         <p class="kicker rv">Lo que aprendimos</p>
@@ -861,7 +862,7 @@ body.inap .apnav{display:flex}
           <div class="hb"><div class="t">≈ 500 fotos, dos evaluadores por vaca, toda la escala <b>98–100 %</b></div><div class="track"><i style="--w:99%;--c:var(--ok)"></i></div></div>
         </div>
         <div class="timeline">
-          <div class="tl rv"><em>1</em><div>Un veterinario puntúa en vivo, como referencia común.</div></div>
+          <div class="tl rv"><em>1</em><div>Calibrar con un veterinario que puntúe en vivo.</div></div>
           <div class="tl rv"><em>2</em><div>Sumar jornadas con vacas flacas y gordas.</div></div>
           <div class="tl rv"><em>3</em><div>Repetir la prueba y lanzar el piloto.</div></div>
         </div>
@@ -1205,9 +1206,9 @@ body.inap .apnav{display:flex}
     <div class="tw rv"><table class="tbl sm">
       <thead><tr><th>Objetivo</th><th>Evidencia</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>OE1 · Dataset</td><td>232 de 500 imágenes, 99 animales; todos con dos puntajes independientes o más sobre fotos</td><td><span class="st plan">Parcial · 46 % del volumen</span></td></tr>
+        <tr><td>OE1 · Dataset</td><td>232 de 500 imágenes, 99 animales; todos con dos puntajes independientes o más sobre fotos</td><td><span class="st plan" style="white-space:nowrap">Parcial · 46 %</span></td></tr>
         <tr><td>OE2 · Línea de base</td><td>En campo nuevo: MobileNetV3-Large 0,73 y ResNet50 0,78, sin diferencia significativa; EfficientNet-B3 sin evaluar</td><td><span class="st">Cumplido</span></td></tr>
-        <tr><td>OE3 · Mejora significativa</td><td>51 animales: +0,04 (IC −0,02 a +0,10). 99 animales: −0,085 (IC −0,14 a −0,03), pero ±1 no cambia (p = 1,00)</td><td><span class="st risk">No alcanzado</span></td></tr>
+        <tr><td>OE3 · Mejora significativa</td><td>51 animales: +0,04 (IC −0,02 a +0,10). 99 animales: −0,085 (IC −0,14 a −0,03), pero ±1 no cambia (p = 1,00)</td><td><span class="st risk" style="white-space:nowrap">No alcanzado</span></td></tr>
         <tr><td>OE4 · En el teléfono</td><td>Sin conexión, 1,7 s en el A15, paridad con PyTorch y cuantización medida; falta un modelo válido</td><td><span class="st plan">Parcial</span></td></tr>
         <tr><td>OE5 · Usabilidad</td><td>Protocolo e instrumento SUS listos; uso exploratorio con dos usuarios, sin SUS</td><td><span class="st plan">Pendiente</span></td></tr>
       </tbody>
