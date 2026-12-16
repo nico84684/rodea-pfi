@@ -584,7 +584,7 @@ body.inap .apnav{display:flex}
         <div class="cards3 rv">
           <div class="card" style="--c:var(--c2)"><div class="lvl">Instrumento</div><div class="p">Rodea Campo</div><div class="who">Captura guiada de tres vistas, sin conexión, con raza, pelaje y sexo.</div></div>
           <div class="card" style="--c:var(--c2)"><div class="lvl">Instrumento</div><div class="p">Rodea Panel</div><div class="who">Puntuación a ciegas desde la web, exportación versionada.</div></div>
-          <div class="card" style="--c:var(--c1)"><div class="lvl">Producto</div><div class="p">Rodea</div><div class="who">Raza y dos fotos: la condición corporal en el teléfono, sin señal.</div></div>
+          <div class="card" style="--c:var(--c1)"><div class="lvl">Producto</div><div class="p">Rodea</div><div class="who">Raza y foto de costado (la de atrás, opcional): estima sin señal.</div></div>
         </div>
         <div class="callout rv"><b>Impacto:</b> detectar la vaca flaca a tiempo, cuando todavía hay margen para corregirla.</div>
         <div class="deep rv">Profundizar <button type="button" data-go="ap-rodea">Rodea</button><button type="button" data-go="ap-campo">Rodea Campo</button><button type="button" data-go="ap-panel">Rodea Panel</button></div>
@@ -1000,7 +1000,7 @@ body.inap .apnav{display:flex}
     <h2 class="rv">La ventaja difícil de copiar <em>no es el código: es el dato</em></h2>
     <div class="canvas rv">
       <div class="t2"><h4>Problema</h4>CC a ojo; evaluadores que no coinciden; la vaca flaca se detecta tarde.</div>
-      <div><h4>Solución</h4>Dos fotos, sin señal, con confianza; lectura por rodeo.</div>
+      <div><h4>Solución</h4>Foto de costado, sin señal, con confianza; lectura por rodeo.</div>
       <div class="t2 uvp"><h4>Propuesta única de valor</h4><p>La condición corporal de tu rodeo, objetiva y en el momento, desde el celular y sin señal.</p></div>
       <div><h4>Ventaja injusta</h4>Dataset propio de razas argentinas con doble etiquetado ciego.</div>
       <div class="t2"><h4>Segmentos</h4>78.720 productores con más de 100 cabezas y sus asesores. Primeros: campos ya digitalizados.</div>
@@ -1082,7 +1082,7 @@ body.inap .apnav{display:flex}
 <section class="slide ap" id="ap-rodea" data-act="4" data-spk="B" data-t="30" data-scene="">
   <div class="panel bare stage">
     <p class="kicker rv">A9 · Rodea 0.7.1 · app de producto</p>
-    <h2 class="rv">La app del productor: <em>dos fotos y un resultado honesto</em></h2>
+    <h2 class="rv">La app del productor: <em>una foto y un resultado honesto</em></h2>
     <div class="shots">
       <figure class="shot rv"><div class="phone"><img src="img/r071_inicio.jpg" alt="Rodea 0.7.1: pantalla de inicio"></div><figcaption><b>Inicio</b>con o sin señal</figcaption></figure>
       <figure class="shot rv"><div class="phone"><img src="img/r071_raza.jpg" alt="Rodea 0.7.1: elegir la raza"></div><figcaption><b>Raza</b>antes de capturar</figcaption></figure>
@@ -1438,6 +1438,7 @@ function boot(){if(GL){try{setup3D()}catch(e){console.warn('3D desactivado:',e);
   const hm=/^#s(\d+)$/.exec(location.hash);go(hm?clamp(+hm[1]-1,0,NSL-1):0,true);
   if(GL&&scenes.length){const s=scenes[cur];camPos.set(cur*SP+s.cam[0],s.cam[1],s.cam[2]);camLook.set(cur*SP+s.look[0],s.look[1],s.look[2])}
   $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),900);requestAnimationFrame(loop)}
+addEventListener('hashchange',()=>{const hm=/^#s(\d+)$/.exec(location.hash);if(hm)go(clamp(+hm[1]-1,0,NSL-1))});
 window.deck={go:n=>go(n),get current(){return cur},scenes:Object.keys(SCENES)};
 const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 Promise.race([fontsReady,new Promise(r=>setTimeout(r,2500))]).then(boot);
