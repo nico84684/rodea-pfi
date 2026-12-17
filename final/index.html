@@ -427,7 +427,7 @@ body.inap .apnav{display:flex}
   },
   "acts": [
     {"name": "Acto 1 · Problema, investigación, Rodea y demo", "short": "PROBLEMA", "target": 410},
-    {"name": "Acto 2 · Datos, modelo y teléfono", "short": "TÉCNICA", "target": 369},
+    {"name": "Acto 2 · Datos, modelo y teléfono", "short": "TÉCNICA", "target": 379},
     {"name": "Acto 3 · Negocio, objetivos y cierre", "short": "CIERRE", "target": 160},
     {"name": "Anexo · Para profundizar", "short": "ANEXO", "target": 665}
   ]
@@ -800,8 +800,9 @@ body.inap .apnav{display:flex}
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="50" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="60" data-scene="">
   <div class="panel bare stage">
+    <style>.pq{margin:0 0 calc(var(--u)*1.2);font-size:max(14px,calc(var(--u)*2.5));line-height:1.3;color:var(--soft)}.pq b{color:var(--ink)}</style>
     <p class="kicker rv">11 · Recorte y sintéticas</p>
     <h2 class="rv">Recortar la foto ayudó; <em>las vacas generadas, todavía no</em></h2>
     <div class="split even">
@@ -813,9 +814,10 @@ body.inap .apnav{display:flex}
       </div>
       <div class="box2 rv">
         <p class="h3">Sumar 269 vacas generadas · jornadas ya vistas</p>
+        <p class="pq"><b>Para qué:</b> casi no hay vacas reales muy flacas ni muy gordas</p>
         <div class="hb"><div class="t">Solo reales (MAE) <b>0,60</b></div><div class="track"><i style="--w:60%;--c:var(--c2)"></i></div></div>
         <div class="hb"><div class="t">Reales + sintéticas <b>0,72<small style="font-family:var(--body);font-weight:600;font-size:.68em;color:var(--c1);margin-left:.3em;color:var(--risk)">+20 %</small></b></div><div class="track"><i style="--w:72%;--c:var(--risk)"></i></div></div>
-        <p class="say">Si ya vio la jornada, <em>empeoran.</em> En jornadas nuevas, sin diferencia clara.</p>
+        <p class="say">Con las vacas que tenemos, <em>no ayudaron.</em> En los extremos, falta con qué medirlo.</p>
       </div>
     </div>
     <p class="foot rv">MAE: error medio en puntos de la escala 1–9. Recorte: seis semillas, dejando afuera una jornada por vez. Sintéticas, solo en entrenamiento; cambio del MAE (IC 95 %). Jornadas ya vistas, foto completa: +0,12 (0,06 a 0,18) con un evaluador, en las barras, y +0,15 (0,08 a 0,23) con tres*. Jornadas nuevas: −0,01 (−0,07 a 0,06)* con foto completa y −0,05 (−0,13 a 0,02) con recorte. *Posterior a la entrega.</p>
