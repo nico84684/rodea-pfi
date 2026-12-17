@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rodea · Ensayo de la defensa</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
@@ -63,7 +63,36 @@ kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line
 #resumen>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;max-height:90vh;overflow:auto;min-width:min(760px,94vw)}
 #resumen table{border-collapse:collapse;width:100%;font-size:.92rem}#resumen td,#resumen th{padding:4px 8px;border-top:1px solid var(--line);text-align:right}
 #resumen td:nth-child(2),#resumen th:nth-child(2){text-align:left}
-@media(max-width:1100px){main{grid-template-columns:1fr;overflow-y:auto}#der{overflow:visible}}
+#marco{flex:none}
+#marco.grande{position:fixed;inset:0;z-index:8;width:auto;border:0;border-radius:0}
+#nav,.tactil{display:none}
+/* Celular y tableta: slide arriba, texto con desplazamiento y botones al alcance del pulgar. */
+@media(max-width:1100px),(pointer:coarse){
+  body{height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+  button{min-height:44px}
+  header{flex-wrap:wrap;gap:4px 10px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
+  .tit{flex:1 1 0;min-width:0;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .sp,header #bSim,footer,#sigue{display:none}
+  header .chip{padding:1px 9px;font-size:.8rem}
+  #reloj{gap:8px;width:100%;justify-content:space-between;white-space:nowrap;font-size:.8rem}#reloj b{font-size:1.1rem}
+  .meta{gap:6px;font-size:.74rem;margin-bottom:8px}
+  .grp{display:none;width:100%}body.ajustes .grp{display:flex}
+  .grp>span{min-width:3em}.grp button{flex:1;padding:4px 6px;font-size:.88rem}
+  body.ajustes .tactil{display:block;width:100%;font-size:.82rem;color:var(--mute);line-height:1.5}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px 12px}
+  #izq{gap:6px}#der{padding:12px 14px}
+  .texto{font-size:1.12rem;line-height:1.6}
+  #nav{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1.25fr;gap:6px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--panel)}
+  #nav button{min-height:52px;padding:2px;font-size:.78rem;line-height:1.2;touch-action:manipulation}
+  #nav button b{display:block;font-size:1.15rem}#nav button:disabled{opacity:.35}
+  #nav .ppal{background:var(--ink);color:var(--bg);font-weight:700}
+  #resumen>div{padding:14px 12px;width:96vw;min-width:0}#resumen table{font-size:.78rem}#resumen td,#resumen th{padding:4px 4px}
+}
+/* Celular acostado: slide y texto lado a lado. */
+@media(max-height:560px) and (orientation:landscape){
+  main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #reloj{width:auto}#nav button{min-height:44px}#nav button b{display:inline;font-size:1rem;margin-right:4px}
+}
 </style>
 </head>
 <body>
@@ -77,6 +106,7 @@ kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line
     <button data-soy="A">Nicole</button><button data-soy="B">Nicolás</button><button data-soy="*">Los dos</button></div>
   <div id="reloj"><span><small>slide</small> <b id="rSl">0:00</b> <small id="rSlT"></small></span><span id="rSim"></span></div>
   <button id="bSim" title="Tecla S">▶ Simulacro</button>
+  <div class="tactil">Deslizá el dedo hacia los costados para cambiar de slide y tocá la slide para ampliarla. Cifra en <mark class="scr">azul</mark>: está en la slide. En <mark class="mem">naranja</mark>: va de memoria.</div>
 </header>
 <main>
   <section id="izq">
@@ -92,6 +122,11 @@ kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line
   <span><mark class="scr" style="--c:var(--scr)">azul</mark>: la cifra está en la slide, mirala</span>
   <span><mark class="mem" style="--c:var(--mem)">naranja</mark>: va de memoria</span>
 </footer>
+<nav id="nav" aria-label="Controles para celular">
+  <button id="nAnt" class="ppal"><b>◀</b>Anterior</button><button id="nEsp"><b>👁</b><span>Espiar</span></button>
+  <button id="nAju"><b>⚙</b>Ajustes</button><button id="nSim"><b>⏱</b><span>Simulacro</span></button>
+  <button id="nSig" class="ppal"><b>▶</b><span>Siguiente</span></button>
+</nav>
 <div id="resumen" hidden><div></div></div>
 <script>
 (() => {
@@ -161,6 +196,10 @@ function pintar() {
   document.querySelectorAll('[data-nivel]').forEach(b => b.classList.toggle('on', +b.dataset.nivel === nivel));
   document.querySelectorAll('[data-soy]').forEach(b => b.classList.toggle('on', b.dataset.soy === soy));
   const niv = espiar ? 1 : nivel;
+  $('#nAnt').disabled = i === 0; $('#nSig').disabled = i === N - 1 && !sim;
+  $('#nSig span').textContent = i === N - 1 && sim ? 'Terminar' : 'Siguiente';
+  $('#nEsp').disabled = nivel === 1 || !mio; $('#nEsp').classList.toggle('on', espiar);
+  $('#nSim').classList.toggle('on', !!sim); $('#nSim span').textContent = sim ? 'Terminar' : 'Simulacro';
   let h = `<div class="meta"><span class="tag">${s.palabras} palabras · ${Math.round(s.palabras / 125 * 60)} s a 125 ppm de ${s.t} s</span>
     <span class="tag">termina a las ${esc(s.reloj)}</span>${s.recorte ? `<span class="tag rec">${esc(s.recorte)}</span>` : ''}</div>`;
   h += avisos.map(a => `<div class="aviso">${a}</div>`).join('');
@@ -190,12 +229,12 @@ function ir(k) {
       } else avisos = [];
     } else if (k > i) avisos = [];
   }
-  i = k; espiar = false; tSlide = ahora; pintar();
+  i = k; espiar = false; tSlide = ahora; pintar(); $('#der').scrollTop = 0;
 }
 
 function empezar() {
   sim = {t0: performance.now(), real: [], espiadas: [], recortes: 0, soy, nivel};
-  avisos = []; i = 0; espiar = false; tSlide = sim.t0; pintar(); $('#bSim').textContent = '■ Terminar'; $('#bSim').classList.add('on');
+  avisos = []; i = 0; espiar = false; tSlide = sim.t0; pintar(); $('#bSim').textContent = '■ Terminar'; $('#bSim').classList.add('on'); despierto(true);
 }
 function terminar() {
   const ahora = performance.now();
@@ -214,9 +253,9 @@ function terminar() {
     <small style="font-size:.6em;color:var(--mute)">· meta 17:30 a 18:30 · máximo 20:00</small></h2>
     <table><tr><th>#</th><th>Slide</th><th>Plan</th><th>Real</th><th>Diferencia</th><th>Espiadas</th></tr>${filas}</table>
     <h3>Últimos simulacros</h3><table>${hist.map(h => `<tr><td>${esc(h.fecha)}</td><td>${fmt(h.total)}</td><td>nivel ${h.nivel}</td><td>${h.soy === '*' ? 'los dos' : h.soy === 'A' ? 'Nicole' : 'Nicolás'}</td><td>${h.espiadas} espiadas</td></tr>`).join('')}</table>
-    <p class="nota">Esc o clic para cerrar.</p>`;
+    <p class="nota">Esc, clic o un toque para cerrar.</p>`;
   $('#resumen').hidden = false;
-  sim = null; avisos = []; $('#bSim').textContent = '▶ Simulacro'; $('#bSim').classList.remove('on'); pintar();
+  despierto(false); sim = null; avisos = []; $('#bSim').textContent = '▶ Simulacro'; $('#bSim').classList.remove('on'); pintar();
 }
 
 function tic() {
@@ -231,7 +270,40 @@ function tic() {
   } else $('#rSim').innerHTML = '';
 }
 
-function ajustar() { const m = $('#marco'), w = m.clientWidth; m.style.height = w * 9 / 16 + 'px'; $('#deck').style.transform = `scale(${w / 1600})`; }
+/* Durante el simulacro, que el celular no apague la pantalla. */
+let bloqueo = null;
+async function despierto(si) {
+  try { if (si) bloqueo = await navigator.wakeLock.request('screen'); else if (bloqueo) { await bloqueo.release(); bloqueo = null; } } catch (_) {}
+}
+document.addEventListener('visibilitychange', () => { if (sim && !document.hidden) despierto(true); });
+
+/* La slide ocupa el ancho del recuadro; ampliada, toda la pantalla, y con el celular parado va girada. */
+let girada = false;
+function ajustar() {
+  const m = $('#marco'), d = $('#deck');
+  girada = false;
+  if (m.classList.contains('grande')) {
+    const W = innerWidth, H = innerHeight; girada = H > W; m.style.height = 'auto';
+    const e = girada ? Math.min(H / 1600, W / 900) : Math.min(W / 1600, H / 900);
+    d.style.transform = girada ? `translate(${(W + 900 * e) / 2}px,${(H - 1600 * e) / 2}px) rotate(90deg) scale(${e})`
+                               : `translate(${(W - 1600 * e) / 2}px,${(H - 900 * e) / 2}px) scale(${e})`;
+    return;
+  }
+  const w = m.clientWidth; m.style.height = w * 9 / 16 + 'px'; d.style.transform = `scale(${w / 1600})`;
+}
+const ampliar = si => { $('#marco').classList.toggle('grande', si); ajustar(); };
+const tactil = () => matchMedia('(max-width:1100px),(pointer:coarse)').matches;
+function espiarTexto() { if (!espiar && sim) sim.espiadas[i] = (sim.espiadas[i] || 0) + 1; espiar = !espiar; pintar(); }
+
+/* Deslizar: hacia la izquierda avanza, hacia la derecha vuelve. Con la slide girada, el eje es el vertical. */
+let toque = null;
+addEventListener('touchstart', e => { const p = e.touches[0]; toque = e.touches.length === 1 && $('#resumen').hidden ? {x: p.clientX, y: p.clientY} : null; }, {passive: true});
+addEventListener('touchend', e => {
+  if (!toque) return;
+  const p = e.changedTouches[0], dx = p.clientX - toque.x, dy = p.clientY - toque.y; toque = null;
+  const [largo, cruz] = girada ? [dy, dx] : [dx, dy];
+  if (Math.abs(largo) > 60 && Math.abs(largo) > 1.8 * Math.abs(cruz)) ir(i + (largo < 0 ? 1 : -1));
+}, {passive: true});
 
 addEventListener('keydown', e => {
   if (!$('#resumen').hidden) { if (e.key === 'Escape' || e.key === 'Enter') $('#resumen').hidden = true; return; }
@@ -239,12 +311,16 @@ addEventListener('keydown', e => {
   if (['ArrowRight', 'PageDown', 'ArrowDown', 'Enter'].includes(k)) { e.preventDefault(); ir(i + 1); }
   else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); ir(i - 1); }
   else if (/^[1-4]$/.test(k)) { nivel = +k; guardar('nivel', nivel); espiar = false; pintar(); }
-  else if (k === ' ') { e.preventDefault(); if (!espiar && sim) sim.espiadas[i] = (sim.espiadas[i] || 0) + 1; espiar = !espiar; pintar(); }
+  else if (k === ' ') { e.preventDefault(); espiarTexto(); }
   else if (k === 's' || k === 'S') sim ? terminar() : empezar();
   else if (k === 'Home') ir(0); else if (k === 'End') ir(N - 1);
 });
-$('#marco').addEventListener('click', () => ir(i + 1));
-$('#marco').addEventListener('contextmenu', e => { e.preventDefault(); ir(i - 1); });
+$('#marco').addEventListener('click', () => tactil() ? ampliar(!$('#marco').classList.contains('grande')) : ir(i + 1));
+$('#nAnt').onclick = () => ir(i - 1); $('#nSig').onclick = () => ir(i + 1); $('#nEsp').onclick = espiarTexto;
+$('#nAju').onclick = () => $('#nAju').classList.toggle('on', document.body.classList.toggle('ajustes'));
+$('#nSim').onclick = () => { if (!sim) empezar(); else if (confirm('¿Terminar el simulacro?')) terminar(); };
+addEventListener('resize', ajustar);
+$('#marco').addEventListener('contextmenu', e => { e.preventDefault(); if (!tactil()) ir(i - 1); });
 $('#resumen').addEventListener('click', () => $('#resumen').hidden = true);
 document.querySelectorAll('[data-nivel]').forEach(b => b.onclick = () => { nivel = +b.dataset.nivel; guardar('nivel', nivel); espiar = false; pintar(); b.blur(); });
 document.querySelectorAll('[data-soy]').forEach(b => b.onclick = () => { soy = b.dataset.soy; guardar('soy', soy); pintar(); b.blur(); });
