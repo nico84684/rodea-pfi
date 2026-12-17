@@ -672,7 +672,10 @@ body.inap .apnav{display:flex}
   .scir .circ b{color:var(--ink)}
   .scir .circ .vuelta{background:none;border:2px dashed color-mix(in srgb,var(--c1) 60%,transparent)}
   .scir .circ .vuelta::before{content:"↺";background:none;font-size:max(20px,calc(var(--u)*4.2))}
-  .scir .row{margin-top:calc(var(--u)*2)}
+  .scir .row{margin-top:calc(var(--u)*1.6)}
+  .scir .stat{padding:calc(var(--u)*1.4) calc(var(--u)*1.8)}
+  .scir .foot{margin-top:calc(var(--u)*1.4)}
+  .scir .deep{margin-top:calc(var(--u)*1.4)}
   </style>
   <div class="panel bare stage scir">
     <div class="split">
@@ -684,13 +687,15 @@ body.inap .apnav{display:flex}
           <div class="rv"><span><b>Rodea Panel:</b> puntajes a ciegas, desde la web</span></div>
           <div class="rv"><span><b>Entrenamiento:</b> las fotos y sus puntajes</span></div>
           <div class="rv"><span><b>Rodea:</b> el modelo viaja adentro de la app</span></div>
-          <div class="rv vuelta"><span>Si el productor lo autoriza, sus registros pueden entrenar la versión siguiente</span></div>
+          <div class="rv vuelta"><span>Los registros autorizados pueden entrenar otra versión</span></div>
         </div>
         <div class="row rv">
+          <div class="stat"><div class="l">Jornadas</div><div class="n">8</div></div>
           <div class="stat"><div class="l">Animales</div><div class="n">99</div></div>
           <div class="stat"><div class="l">Fotos</div><div class="n">232</div></div>
-          <div class="stat"><div class="l">Puntajes ciegos</div><div class="n">297</div></div>
+          <div class="stat"><div class="l">Puntajes</div><div class="n">297</div></div>
         </div>
+        <p class="foot rv">Ocho jornadas de campo, con 94 vacas; otras 5, de referencia, salen de videos.</p>
         <div class="deep rv">Profundizar <button type="button" data-go="ap-campo">Rodea Campo</button><button type="button" data-go="ap-panel">Rodea Panel</button></div>
       </div>
       <div class="media rv">
@@ -757,7 +762,7 @@ body.inap .apnav{display:flex}
     <h2 class="rv">Con 99 animales no se empieza de cero: <em>transferencia de conocimiento</em></h2>
     <div class="cards3">
       <div class="card rv" style="--c:var(--c2)"><div class="lvl">1 · A mirar</div><div class="gr">Más de un millón</div><div class="who">de imágenes de todo tipo (ImageNet): formas y texturas</div></div>
-      <div class="card rv" style="--c:var(--c2)"><div class="lvl">2 · A puntuar</div><div class="gr">118 vacas</div><div class="who">de otra raza, vistas desde arriba</div></div>
+      <div class="card rv" style="--c:var(--c2)"><div class="lvl">2 · A puntuar</div><div class="gr">118 vacas</div><div class="who">de un conjunto público, ya puntuadas: raza Criollo, vistas desde arriba</div></div>
       <div class="card rv" style="--c:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)"><div class="lvl">3 · Nuestras vacas</div><div class="gr">99 animales</div><div class="who">de razas argentinas. <b>¿Este paso mejora la estimación?</b></div></div>
     </div>
     <div class="callout rv">Es como enseñarle a puntuar vacas a <b>una persona adulta</b>, y no a un recién nacido.</div>
