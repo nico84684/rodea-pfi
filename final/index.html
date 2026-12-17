@@ -162,7 +162,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c1)
 :root{--u:min(1vh,.5625vw)}
 body{background:radial-gradient(1400px 820px at 88% -5%,#21523a 0%,transparent 62%),radial-gradient(1000px 700px at 0% 105%,#0a1d12 0%,transparent 65%),var(--bg)}
 body.no3d .slide{justify-content:center;padding:max(58px,calc(var(--u)*9)) 5vw max(66px,calc(var(--u)*10.5))}
-body.no3d .panel.stage{width:min(1600px,100%);max-height:none;overflow:visible;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:1}
+body.no3d .panel.stage{width:min(max(1600px,calc(var(--u)*160)),100%);max-height:none;overflow:visible;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:1}
 .brand .mini{font-family:"Roboto",system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.03em}
 .brand .mini svg{width:28px;height:28px}
 body.first .brand{opacity:0}
@@ -1488,7 +1488,7 @@ function go(n,force){n=clamp(n,0,NSL-1);if(n===cur&&!force)return;const fa=actOf
   const m=META[cur],sp=spkInfo(m.spk),A=ACTS[ta];$('#spkI').textContent=sp.tag;$('#spkN').textContent=sp.name;$('#spk').style.setProperty('--sc',sp.color);
   $('#actPill').textContent=A.name;if(A.color)$('#actPill').style.setProperty('--ac',A.color);$('#tAct').textContent=A.short||A.name;$('#tActT').textContent=fmt(A.target||600);
   $('#nh').textContent='Slide '+(cur+1)+' · '+sp.name+' · objetivo '+fmt(m.t);$('#nb').textContent=m.notes;$('#tTg').textContent=fmt(m.t);lastSec=-1;
-  try{if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1))}catch(_){}}
+  try{if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1))}catch(_){}encajar()}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-(loop.last||now))/1000,.05)*(RM?.25:1);loop.last=now;
   if(GL){const s=scenes[cur],tp=new THREE.Vector3(cur*SP+s.cam[0]+mouse.x*1.4,s.cam[1]-mouse.y*.8,s.cam[2]),tl=new THREE.Vector3(cur*SP+s.look[0],s.look[1],s.look[2]),k=1-Math.exp(-2.6*dt);
     camPos.lerp(tp,k);camLook.lerp(tl,k);camera.position.copy(camPos);camera.lookAt(camLook);new Set([cur,prev]).forEach(i=>{scenes[i].t+=dt;scenes[i].update(scenes[i].t,dt)});stars.position.x=camPos.x*.92;stars.rotation.y+=dt*.01;renderer.render(scene,camera)}
@@ -1515,6 +1515,8 @@ function boot(){if(GL){try{setup3D()}catch(e){console.warn('3D desactivado:',e);
   const hm=/^#s(\d+)$/.exec(location.hash);go(hm?clamp(+hm[1]-1,0,NSL-1):0,true);
   if(GL&&scenes.length){const s=scenes[cur];camPos.set(cur*SP+s.cam[0],s.cam[1],s.cam[2]);camLook.set(cur*SP+s.look[0],s.look[1],s.look[2])}
   $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),900);requestAnimationFrame(loop)}
+function encajar(){const s=slides[cur],p=s&&s.querySelector('.panel');if(!p)return;p.style.removeProperty('--u');const cs=getComputedStyle(s);let k=1;for(let j=0;j<5;j++){const d=innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=p.offsetHeight;if(h<=d)break;k*=Math.max(.6,d/h*.99);p.style.setProperty('--u','calc(min(1vh,.5625vw)*'+k.toFixed(3)+')')}}
+addEventListener('resize',encajar);addEventListener('load',encajar);if(document.fonts)document.fonts.ready.then(encajar);
 addEventListener('hashchange',()=>{const hm=/^#s(\d+)$/.exec(location.hash);if(hm)go(clamp(+hm[1]-1,0,NSL-1))});
 window.deck={go:n=>go(n),get current(){return cur},scenes:Object.keys(SCENES)};
 const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
