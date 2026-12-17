@@ -687,9 +687,9 @@ body.inap .apnav{display:flex}
       <div class="box2 rv">
         <p class="concl">En foto, los puntajes suelen coincidir</p>
         <p class="que">99 vacas, puntuadas por los mismos dos · 95 % a ±1 punto</p>
-        <div class="hb"><div class="t">Mismo puntaje <b>66 <small>vacas</small></b></div><div class="track"><i style="--w:67%;--c:var(--ok)"></i></div></div>
-        <div class="hb"><div class="t">1 punto de diferencia <b>28 <small>vacas</small></b></div><div class="track"><i style="--w:28%;--c:var(--soft)"></i></div></div>
-        <div class="hb"><div class="t">2 puntos de diferencia <b>5 <small>vacas</small></b></div><div class="track"><i style="--w:5%;--c:var(--risk)"></i></div></div>
+        <div class="hb"><div class="t">Mismo puntaje <b>67 %</b></div><div class="track"><i style="--w:67%;--c:var(--ok)"></i></div></div>
+        <div class="hb"><div class="t">1 punto de diferencia <b>28 %</b></div><div class="track"><i style="--w:28%;--c:var(--soft)"></i></div></div>
+        <div class="hb"><div class="t">2 puntos de diferencia <b>5 %</b></div><div class="track"><i style="--w:5%;--c:var(--risk)"></i></div></div>
       </div>
     </div>
     <div class="callout rv"><b>Decisión:</b> no mezclarlos. Entrenamos solo con puntajes sobre fotos, lo mismo que ve el modelo.</div>
@@ -784,7 +784,7 @@ body.inap .apnav{display:flex}
           <tbody>
             <tr><td>32 bits</td><td>11,9 MB</td><td>Idéntico a PyTorch</td></tr>
             <tr><td>16 bits</td><td>6,0 MB</td><td><span class="st">Equivalente · H3 se cumple</span></td></tr>
-            <tr><td>8 bits</td><td>menor</td><td><span class="st risk">Cambia la CC de 13 a 30 de 99 animales</span></td></tr>
+            <tr><td>8 bits</td><td>menor</td><td><span class="st risk">Cambia la CC de hasta el 30 % de los animales</span></td></tr>
           </tbody>
         </table></div>
         <p class="foot rv">A15: promedio de 10 mediciones, todas por debajo de 2 s. Cada foto se prepara mientras se saca la siguiente. Cinco recuadros por foto, promediados: estabilidad ante el encuadre.</p>
@@ -837,7 +837,7 @@ body.inap .apnav{display:flex}
     <div class="tw rv"><table class="tbl">
       <thead><tr><th>Objetivo</th><th>Evidencia</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>OE1 · Conjunto de datos</td><td>Doble etiquetado ciego y concordancia medida; 232 de 500 imágenes</td><td><span class="st plan">Parcial</span></td></tr>
+        <tr><td>OE1 · Conjunto de datos</td><td>Doble etiquetado ciego y concordancia medida; 46 % del volumen (232 de 500 fotos)</td><td><span class="st plan">Parcial</span></td></tr>
         <tr><td>OE2 · Línea de base</td><td>Dos arquitecturas: MobileNetV3-Large y ResNet50</td><td><span class="st">Cumplido</span></td></tr>
         <tr><td>OE3 · Contraste de la mejora</td><td>Realizado con las pruebas fijadas: H0 no se rechaza</td><td><span class="st risk" style="white-space:nowrap">No alcanzado</span></td></tr>
         <tr><td>OE4 · En el teléfono</td><td>1,7 s en gama media; falta un modelo válido</td><td><span class="st plan">Parcial</span></td></tr>
