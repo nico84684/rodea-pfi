@@ -427,9 +427,9 @@ body.inap .apnav{display:flex}
   },
   "acts": [
     {"name": "Acto 1 · Problema, investigación, Rodea y demo", "short": "PROBLEMA", "target": 410},
-    {"name": "Acto 2 · Datos, modelo y teléfono", "short": "TÉCNICA", "target": 376},
+    {"name": "Acto 2 · Datos, modelo y teléfono", "short": "TÉCNICA", "target": 369},
     {"name": "Acto 3 · Negocio, objetivos y cierre", "short": "CIERRE", "target": 160},
-    {"name": "Anexo · Para profundizar", "short": "ANEXO", "target": 580}
+    {"name": "Anexo · Para profundizar", "short": "ANEXO", "target": 665}
   ]
 }
 </script>
@@ -629,18 +629,64 @@ body.inap .apnav{display:flex}
 
 
 
-<section class="slide" data-act="2" data-spk="B" data-t="60" data-scene="">
-  <div class="panel bare stage">
+<section class="slide" data-act="2" data-spk="B" data-t="76" data-scene="">
+  <style>
+  .stel .tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*3.6);align-items:start}
+  .stel .paso{position:relative}
+  .stel .paso+.paso::before{content:"→";position:absolute;left:calc(var(--u)*-3.1);top:calc(var(--u)*11);color:var(--c1);font-weight:700;font-size:max(15px,calc(var(--u)*3.2))}
+  .stel .foto{width:100%;aspect-ratio:90/64;border-radius:calc(var(--u)*1.8);overflow:hidden;background:#0a1c12;display:grid;place-items:center;text-align:center}
+  .stel .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .stel .foto .cc{font-family:var(--display);font-weight:800;font-size:max(30px,calc(var(--u)*8));line-height:1;color:var(--ink)}
+  .stel .foto .cc small{display:block;font-family:var(--body);font-weight:600;font-size:max(12px,calc(var(--u)*2.5));color:var(--c1);margin-top:.6em}
+  .stel .foto.r{background:color-mix(in srgb,var(--c2) 16%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c2) 60%,transparent)}
+  .stel .paso b{display:block;font-family:var(--display);font-size:max(16px,calc(var(--u)*3.2));color:var(--ink);margin-top:calc(var(--u)*1.3);line-height:1.15}
+  .stel .paso p{font-size:max(13px,calc(var(--u)*2.4));color:var(--soft);line-height:1.28;margin-top:calc(var(--u)*.6)}
+  .stel .stat .n{color:var(--c1)}
+  .stel .stat .d{font-size:max(12px,calc(var(--u)*2.25));color:var(--soft);margin-top:calc(var(--u)*.4)}
+  @media (max-width:900px){.stel .tira{grid-template-columns:repeat(2,minmax(0,1fr))}.stel .paso+.paso::before{content:none}}
+  </style>
+  <div class="panel bare stage stel">
+    <p class="kicker rv">06 · Qué pasó en el teléfono</p>
+    <h2 class="rv">En esos segundos, <em>todo ocurrió adentro del teléfono</em></h2>
+    <div class="tira">
+      <div class="paso rv"><div class="foto"><img src="img/tel-1-encuentra.jpg" alt="Vaca de costado con un recuadro verde que la marca"></div><b>1 · Encuentra la vaca</b><p>Primera red neuronal. Si no la ve, la app no calcula.</p></div>
+      <div class="paso rv"><div class="foto"><img src="img/tel-2-recorta.jpg" alt="La misma foto, recortada a la vaca"></div><b>2 · Recorta la foto</b><p>Descarta lo que hay alrededor.</p></div>
+      <div class="paso rv"><div class="foto"><img src="img/tel-3-cinco.jpg" alt="La vaca con cinco recuadros apenas distintos"></div><b>3 · La mira cinco veces</b><p>Segunda red neuronal, con cinco recortes apenas distintos.</p></div>
+      <div class="paso rv"><div class="foto r"><div class="cc">CC 1–9<small>estimación orientativa</small></div></div><b>4 · Promedia y responde</b><p>Un solo puntaje por vaca.</p></div>
+    </div>
+    <div class="row rv">
+      <div class="stat"><div class="l">Miradas a la misma vaca</div><div class="n">10</div><div class="d">2 fotos × 5 recortes</div></div>
+      <div class="stat"><div class="l">Samsung A15 · gama media</div><div class="n">1,7 s</div><div class="d">requisito: 2 s o menos</div></div>
+      <div class="stat"><div class="l">Señal necesaria</div><div class="n">Ninguna</div><div class="d">el registro se sube solo cuando vuelve</div></div>
+    </div>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-arq">Arquitectura completa</button><button type="button" data-go="ap-rend">Tiempos y tamaño</button><button type="button" data-go="ap-adr">Decisiones</button></div>
+  </div>
+  
+</section>
+
+<section class="slide" data-act="2" data-spk="B" data-t="57" data-scene="">
+  <style>
+  .scir .circ{display:grid;gap:calc(var(--u)*1);counter-reset:c}
+  .scir .circ>div{counter-increment:c;display:grid;grid-template-columns:calc(var(--u)*5) minmax(0,1fr);gap:calc(var(--u)*1.8);align-items:center;padding:calc(var(--u)*.9) calc(var(--u)*1.8);border-radius:calc(var(--u)*1.8);background:var(--glass);font-size:max(14px,calc(var(--u)*2.7));color:var(--soft);line-height:1.25}
+  .scir .circ>div::before{content:counter(c);display:grid;place-items:center;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);border-radius:50%;background:color-mix(in srgb,var(--c1) 22%,transparent);color:var(--c1);font-family:var(--display);font-weight:800;font-size:max(15px,calc(var(--u)*2.7))}
+  .scir .circ b{color:var(--ink)}
+  .scir .circ .vuelta{background:none;border:2px dashed color-mix(in srgb,var(--c1) 60%,transparent)}
+  .scir .circ .vuelta::before{content:"↺";background:none;font-size:max(20px,calc(var(--u)*4.2))}
+  .scir .row{margin-top:calc(var(--u)*2)}
+  </style>
+  <div class="panel bare stage scir">
     <div class="split">
       <div>
-        <p class="kicker rv">06 · El instrumento y el dataset</p>
-        <h2 class="rv">El dato no existía: <em>construimos el instrumento</em></h2>
-        <ul class="pts">
-          <li class="rv"><b>Rodea Campo:</b> tres vistas guiadas, con raza, sin conexión.</li>
-          <li class="rv"><b>Rodea Panel:</b> puntuación a distancia; el servidor impone el ciego.</li>
-        </ul>
+        <p class="kicker rv">07 · De dónde salió el modelo</p>
+        <h2 class="rv">El dato no existía: <em>construimos el circuito</em></h2>
+        <div class="circ">
+          <div class="rv"><span><b>Rodea Campo:</b> tres fotos guiadas por animal, sin conexión</span></div>
+          <div class="rv"><span><b>Rodea Panel:</b> puntajes a ciegas, desde la web</span></div>
+          <div class="rv"><span><b>Entrenamiento:</b> las fotos y sus puntajes</span></div>
+          <div class="rv"><span><b>Rodea:</b> el modelo viaja adentro de la app</span></div>
+          <div class="rv vuelta"><span>Si el productor lo autoriza, sus registros pueden entrenar la versión siguiente</span></div>
+        </div>
         <div class="row rv">
-          <div class="stat"><div class="l">Jornadas</div><div class="n">8</div></div>
           <div class="stat"><div class="l">Animales</div><div class="n">99</div></div>
           <div class="stat"><div class="l">Fotos</div><div class="n">232</div></div>
           <div class="stat"><div class="l">Puntajes ciegos</div><div class="n">297</div></div>
@@ -671,7 +717,7 @@ body.inap .apnav{display:flex}
   .s9 .callout{margin-top:calc(var(--u)*2)}
   </style>
   <div class="panel bare stage s9">
-    <p class="kicker rv">07 · El puntaje que aprende el modelo</p>
+    <p class="kicker rv">08 · El puntaje que aprende el modelo</p>
     <h2 class="rv">No hay un puntaje verdadero:<br><em>medimos cuánto coinciden las personas</em></h2>
     <p class="lead9 rv">El modelo aprende de puntajes humanos. Si no son parejos, aprende mal.</p>
     <div class="split even">
@@ -697,39 +743,43 @@ body.inap .apnav{display:flex}
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="70" data-scene="">
-  <div class="panel bare stage">
-    <p class="kicker rv">08 · Arquitectura y modelo</p>
-    <h2 class="rv">El modelo corre en el teléfono, <em>porque en el potrero no hay señal</em></h2>
-    <div class="flow">
-      <div class="lane2 rv"><div class="ll"><b>Teléfono</b>sin señal<div class="tks"><i class="tk" title="Flutter"><svg><use href="#i-flutter"/></svg></i><i class="tk" title="Dart"><svg><use href="#i-dart"/></svg></i><i class="tk" title="Android"><svg><use href="#i-android"/></svg></i></div></div>
-        <div class="boxes"><div class="bx"><b>Calidad</b><span>nitidez y brillo</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Detector</b><span>EfficientDet-Lite0 · 16 bits · 7,3 MB</span></div><span class="ar">→</span><div class="bx"><b>Recorte</b><span>al animal · 5 recuadros</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Modelo CC</b><span>MobileNetV3 · TFLite</span></div><span class="ar">→</span><div class="bx"><b>Resultado</b><span>CC + precisión medida</span></div></div></div>
-      <div class="lane2 rv"><div class="ll"><b>Nube</b>cuando hay señal<div class="tks"><i class="tk" title="Firebase"><svg><use href="#i-firebase"/></svg></i></div></div>
-        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>cola local, sin pérdidas</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Re-puntuación</b><span>diseñada, pendiente</span></div></div></div>
-      <div class="lane2 rv"><div class="ll"><b>Modelo</b>cómo aprendió<div class="tks"><i class="tk" title="Python"><svg><use href="#i-python"/></svg></i><i class="tk" title="PyTorch"><svg><use href="#i-pytorch"/></svg></i></div></div>
-        <div class="boxes"><div class="bx"><b>1 · A mirar</b><span>más de un millón de imágenes generales (ImageNet)</span></div><span class="ar">→</span><div class="bx"><b>2 · A puntuar</b><span>118 vacas de otra raza, vistas desde arriba</span></div><span class="ar">→</span><div class="bx key"><b>3 · Nuestras vacas</b><span>99 animales de razas argentinas: ¿mejora?</span></div></div></div>
+<section class="slide" data-act="2" data-spk="B" data-t="50" data-scene="">
+  <style>
+  .sapr .cards3{align-items:stretch;gap:calc(var(--u)*4)}
+  .sapr .card{position:relative;align-content:start}
+  .sapr .card+.card::before{content:"→";position:absolute;left:calc(var(--u)*-3.3);top:42%;color:var(--c1);font-weight:700;font-size:max(15px,calc(var(--u)*3.2))}
+  .sapr .card .gr{font-family:var(--display);font-weight:800;font-size:max(22px,calc(var(--u)*5.2));line-height:1.08;color:var(--ink);letter-spacing:-.02em}
+  .sapr .card .who b{color:var(--ink)}
+  @media (max-width:900px){.sapr .card+.card::before{content:none}}
+  </style>
+  <div class="panel bare stage sapr">
+    <p class="kicker rv">09 · Cómo aprendió el modelo</p>
+    <h2 class="rv">Con 99 animales no se empieza de cero: <em>transferencia de conocimiento</em></h2>
+    <div class="cards3">
+      <div class="card rv" style="--c:var(--c2)"><div class="lvl">1 · A mirar</div><div class="gr">Más de un millón</div><div class="who">de imágenes de todo tipo (ImageNet): formas y texturas</div></div>
+      <div class="card rv" style="--c:var(--c2)"><div class="lvl">2 · A puntuar</div><div class="gr">118 vacas</div><div class="who">de otra raza, vistas desde arriba</div></div>
+      <div class="card rv" style="--c:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)"><div class="lvl">3 · Nuestras vacas</div><div class="gr">99 animales</div><div class="who">de razas argentinas. <b>¿Este paso mejora la estimación?</b></div></div>
     </div>
-    <div class="deep rv">Profundizar <button type="button" data-go="ap-adr">Decisiones de arquitectura</button><button type="button" data-go="ap-req">Requerimientos</button><button type="button" data-go="ap-pruebas">Pruebas</button></div>
+    <div class="callout rv">Es como enseñarle a puntuar vacas a <b>una persona adulta</b>, y no a un recién nacido.</div>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-corridas">Corridas de entrenamiento</button><button type="button" data-go="ap-arq">Arquitectura completa</button></div>
   </div>
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="72" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="74" data-scene="">
   <div class="panel bare stage">
-    <p class="kicker rv">09 · El contraste de la hipótesis</p>
+    <p class="kicker rv">10 · La respuesta</p>
     <h2 class="rv">No rechazamos la hipótesis nula, <em>y sabemos por qué</em></h2>
     <div class="split even">
       <div class="box2 rv">
-        <p class="h3">H1 · pruebas fijadas de antemano</p>
+        <p class="h3">Las tres hipótesis, fijadas antes de medir</p>
         <div class="tw"><table class="tbl sm">
-          <thead><tr><th>Conjunto</th><th>Después contra antes</th><th>Resultado</th></tr></thead>
           <tbody>
-            <tr><td>51 animales</td><td>Error +0,04 (IC −0,02 a +0,10) · McNemar p = 1,00</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
-            <tr><td>99 animales</td><td>Error −0,085 (IC −0,14 a −0,03) · aciertos a ±1 sin cambio (p = 1,00)</td><td><span class="st risk" style="white-space:nowrap">H0 se mantiene</span></td></tr>
+            <tr><td>1 · ¿Nuestras fotos lo mejoran?<small style="display:block;font-weight:400;color:var(--soft);font-size:.86em;margin-top:.25em">Error −12 %, pero los aciertos casi no cambian</small></td><td><span class="st risk" style="white-space:nowrap">No demostrado</span></td></tr>
+            <tr><td>2 · ¿Se acerca al acuerdo entre personas?<small style="display:block;font-weight:400;color:var(--soft);font-size:.86em;margin-top:.25em">Acuerdo (Kappa): 0,18 contra 0,73</small></td><td><span class="st risk" style="white-space:nowrap">No se cumple</span></td></tr>
+            <tr><td>3 · ¿Se puede achicar sin perder?<small style="display:block;font-weight:400;color:var(--soft);font-size:.86em;margin-top:.25em">La mitad de tamaño, el mismo resultado</small></td><td><span class="st" style="white-space:nowrap">Se cumple</span></td></tr>
           </tbody>
         </table></div>
-        <p class="h3" style="margin-top:calc(var(--u)*2.2)">H2 · acuerdo con el evaluador (Kappa)</p>
-        <p style="font-size:max(14px,calc(var(--u)*2.6));color:var(--soft);line-height:1.35">Modelo <b style="color:var(--ink)">0,18</b> · dos personas <b style="color:var(--ink)">0,73</b> <span class="st risk" style="white-space:nowrap;font-size:.72em">No se cumple</span></p>
       </div>
       <div class="box2 rv">
         <p class="h3">99 animales · error medio (MAE)</p>
@@ -739,16 +789,16 @@ body.inap .apnav{display:flex}
         <p class="say">Aprendió <em>de dónde viene la foto</em>, no la condición de la vaca.</p>
       </div>
     </div>
-    <p class="foot rv">Siempre medido con animales que el modelo no vio. La jornada arrastra establecimiento, raza, luz y teléfono; dentro de cada una, correlación ≈ 0.</p>
-    <div class="deep rv">Profundizar <button type="button" data-go="ap-corridas">Corridas de entrenamiento</button></div>
+    <p class="foot rv">Hipótesis 1: error −0,085 (IC 95 % −0,14 a −0,03); aciertos a ±1 sin cambio (McNemar, p = 1,00); H0 se mantiene. Siempre medido con animales que el modelo no vio. La jornada arrastra establecimiento, raza, luz y teléfono; dentro de cada una, correlación ≈ 0.</p>
+    <div class="deep rv">Profundizar <button type="button" data-go="ap-corridas">Corridas de entrenamiento</button><button type="button" data-go="ap-objetivos">Objetivos en detalle</button><button type="button" data-go="ap-rend">Tiempos y tamaño</button></div>
   </div>
   
 </section>
 
-<section class="slide" data-act="2" data-spk="B" data-t="60" data-scene="">
+<section class="slide" data-act="2" data-spk="B" data-t="50" data-scene="">
   <div class="panel bare stage">
-    <p class="kicker rv">10 · Recorte y sintéticas</p>
-    <h2 class="rv">Dos intentos de <em>sacarle el atajo</em></h2>
+    <p class="kicker rv">11 · Recorte y sintéticas</p>
+    <h2 class="rv">Recortar la foto ayudó; <em>las vacas generadas, todavía no</em></h2>
     <div class="split even">
       <div class="box2 rv">
         <p class="h3">Recortar la foto al animal · jornadas nunca vistas</p>
@@ -764,35 +814,6 @@ body.inap .apnav{display:flex}
       </div>
     </div>
     <p class="foot rv">MAE: error medio en puntos de la escala 1–9. Recorte: seis semillas, dejando afuera una jornada por vez. Sintéticas, solo en entrenamiento; cambio del MAE (IC 95 %). Jornadas ya vistas, foto completa: +0,12 (0,06 a 0,18) con un evaluador, en las barras, y +0,15 (0,08 a 0,23) con tres*. Jornadas nuevas: −0,01 (−0,07 a 0,06)* con foto completa y −0,05 (−0,13 a 0,02) con recorte. *Posterior a la entrega.</p>
-  </div>
-  
-</section>
-
-<section class="slide" data-act="2" data-spk="B" data-t="52" data-scene="">
-  <div class="panel bare stage">
-    <div class="split">
-      <div>
-        <p class="kicker rv">11 · En el teléfono</p>
-        <h2 class="rv"><em>1,7 segundos</em> por animal en un teléfono de gama media</h2>
-        <div class="row rv">
-          <div class="stat"><div class="l">Galaxy A15 · requisito ≤ 2 s</div><div class="n">1,7<small>s</small></div></div>
-          <div class="stat"><div class="l">Galaxy Z Fold5</div><div class="n">1,05<small>s</small></div></div>
-          <div class="stat"><div class="l">moto g15</div><div class="n">≈ 2,5<small>s</small></div></div>
-        </div>
-        <div class="tw rv" style="margin-top:calc(var(--u)*3)"><table class="tbl sm">
-          <thead><tr><th>Modelo de CC</th><th>Tamaño</th><th>Resultado</th></tr></thead>
-          <tbody>
-            <tr><td>32 bits</td><td>11,9 MB</td><td>Idéntico a PyTorch</td></tr>
-            <tr><td>16 bits</td><td>6,0 MB</td><td><span class="st">Equivalente · H3 se cumple</span></td></tr>
-            <tr><td>8 bits</td><td>menor</td><td><span class="st risk">Cambia la CC de hasta el 30 % de los animales</span></td></tr>
-          </tbody>
-        </table></div>
-        <p class="foot rv">A15: promedio de 10 mediciones, todas por debajo de 2 s. Cada foto se prepara mientras se saca la siguiente. Cinco recuadros por foto, promediados: estabilidad ante el encuadre.</p>
-      </div>
-      <div class="phones rv">
-        <div class="phone"><img src="img/r071_precision.jpg" alt="Rodea 0.7.1: precisión medida del modelo y tiempos del cálculo"></div>
-      </div>
-    </div>
   </div>
   
 </section>
@@ -893,7 +914,8 @@ body.inap .apnav{display:flex}
       <div class="grp" style="--gc:#9fcfa5"><h3>Producto</h3>
         <button type="button" data-go="ap-campo"><i>A7</i><b>Rodea Campo</b>captura y etiquetado</button>
         <button type="button" data-go="ap-panel"><i>A8</i><b>Rodea Panel</b>gestión del dataset</button>
-        <button type="button" data-go="ap-rodea"><i>A9</i><b>Rodea</b>la app del productor</button></div>
+        <button type="button" data-go="ap-rodea"><i>A9</i><b>Rodea</b>la app del productor</button>
+        <button type="button" data-go="ap-arq"><i>A16</i><b>Arquitectura</b>el sistema completo</button></div>
       <div class="grp" style="--gc:#7fb3e6"><h3>Técnica</h3>
         <button type="button" data-go="ap-req"><i>A10</i><b>Requerimientos</b>y su estado</button>
         <button type="button" data-go="ap-adr"><i>A11</i><b>Decisiones</b>y lo que descartamos</button>
@@ -901,7 +923,8 @@ body.inap .apnav{display:flex}
         <button type="button" data-go="ap-pruebas"><i>A13</i><b>Pruebas</b>y mejoras del campo</button></div>
       <div class="grp" style="--gc:#c9a3e6"><h3>Cierre</h3>
         <button type="button" data-go="ap-legal"><i>A14</i><b>Legal y seguridad</b>condiciones de viabilidad</button>
-        <button type="button" data-go="ap-objetivos"><i>A15</i><b>Objetivos</b>qué cumplimos y qué falta</button></div>
+        <button type="button" data-go="ap-objetivos"><i>A15</i><b>Objetivos</b>qué cumplimos y qué falta</button>
+        <button type="button" data-go="ap-rend"><i>A17</i><b>Rendimiento</b>tiempos y tamaño</button></div>
     </div>
     <p class="foot rv">Tocá un tema para ir a su slide; «↩ Volver» regresa a donde estabas.</p>
   </div>
@@ -1101,7 +1124,7 @@ body.inap .apnav{display:flex}
     <div class="tw rv"><table class="tbl sm">
       <thead><tr><th>Requerimiento</th><th>Qué exige</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>RNF-02 · Sin conexión</td><td>Captura, calidad, estimación y guardado solo con el teléfono</td><td><span class="st">Cumple</span></td></tr>
+        <tr><td>RNF-02 · Sin conexión</td><td>Captura, detección de la vaca, estimación y guardado solo con el teléfono</td><td><span class="st">Cumple</span></td></tr>
         <tr><td>RNF-03 · Rendimiento</td><td>≤ 2 s por animal (p95) en gama media, Galaxy A15</td><td><span class="st">Cumple: 1,7 s en el A15</span></td></tr>
         <tr><td>RNF-04 · Exactitud</td><td>≥ 75 % a ±1 punto en escala 1–9, validado por el usuario (E5)</td><td><span class="st mid">84 %, pero el promedio da 86 %</span></td></tr>
         <tr><td>RNF-01 · Usabilidad</td><td>≤ 3 interacciones por captura; botones operables con guantes</td><td><span class="st plan">Prueba SUS pendiente</span></td></tr>
@@ -1167,7 +1190,7 @@ body.inap .apnav{display:flex}
       <thead><tr><th>Hallazgo en el campo</th><th>Mejora</th></tr></thead>
       <tbody>
         <tr><td>25 % de las laterales con el ángulo invertido</td><td>Guía con el lado de la cabeza marcado</td></tr>
-        <tr><td>Fotos movidas u oscuras descubiertas tarde</td><td>Control de nitidez y brillo en el teléfono</td></tr>
+        <tr><td>Fotos movidas u oscuras descubiertas tarde</td><td>Control de nitidez y brillo en Rodea Campo</td></tr>
         <tr><td>Primera detección de más de 8 s</td><td>Precalentamiento del detector</td></tr>
         <tr><td>El teléfono recortaba distinto que el entrenamiento</td><td>Preprocesamiento idéntico, píxel por píxel</td></tr>
         <tr><td>Correr el recuadro un 4 % movía la estimación unos 0,2 puntos</td><td>Recuadro obligatorio y promedio de cinco variantes</td></tr>
@@ -1214,6 +1237,52 @@ body.inap .apnav{display:flex}
       </tbody>
     </table></div>
     <p class="foot rv">OE3: diferencia de MAE entre el modelo ajustado y el de referencia. La regla fijada de antemano exige las dos condiciones: menos error y más aciertos a ±1.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-arq" data-act="4" data-spk="B" data-t="45" data-scene="">
+  <div class="panel bare stage">
+    <p class="kicker rv">A16 · Arquitectura completa</p>
+    <h2 class="rv">La estimación, en el teléfono; <em>la nube, para crear y guardar el dato</em></h2>
+    <div class="flow">
+      <div class="lane2 rv"><div class="ll"><b>Teléfono</b>sin señal<div class="tks"><i class="tk" title="Flutter"><svg><use href="#i-flutter"/></svg></i><i class="tk" title="Dart"><svg><use href="#i-dart"/></svg></i><i class="tk" title="Android"><svg><use href="#i-android"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>Foto</b><span>con guía de encuadre</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Detector</b><span>EfficientDet-Lite0 · 16 bits · 7,3 MB</span></div><span class="ar">→</span><div class="bx"><b>Recorte</b><span>al animal · 5 recuadros</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Modelo CC</b><span>MobileNetV3 · 32 bits · 11,9 MB</span></div><span class="ar">→</span><div class="bx"><b>Resultado</b><span>CC + precisión medida</span></div></div></div>
+      <div class="lane2 rv"><div class="ll"><b>Nube</b>cuando hay señal<div class="tks"><i class="tk" title="Firebase"><svg><use href="#i-firebase"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>control de nitidez · cola local</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Re-puntuación</b><span>diseñada, pendiente</span></div></div></div>
+      <div class="lane2 rv"><div class="ll"><b>Modelo</b>cómo aprendió<div class="tks"><i class="tk" title="Python"><svg><use href="#i-python"/></svg></i><i class="tk" title="PyTorch"><svg><use href="#i-pytorch"/></svg></i></div></div>
+        <div class="boxes"><div class="bx"><b>1 · A mirar</b><span>más de un millón de imágenes generales (ImageNet)</span></div><span class="ar">→</span><div class="bx"><b>2 · A puntuar</b><span>118 vacas de otra raza, vistas desde arriba</span></div><span class="ar">→</span><div class="bx key"><b>3 · Nuestras vacas</b><span>99 animales de razas argentinas: ¿mejora?</span></div></div></div>
+    </div>
+    <p class="foot rv">Rodea guarda cada registro primero en el teléfono y lo sincroniza con Firebase cuando vuelve la señal. El aporte de registros para entrenar es voluntario y está implementado; todavía no se usó en el campo.</p>
+  </div>
+  
+</section>
+
+<section class="slide ap" id="ap-rend" data-act="4" data-spk="B" data-t="40" data-scene="">
+  <div class="panel bare stage">
+    <div class="split">
+      <div>
+        <p class="kicker rv">A17 · Tiempos y tamaño</p>
+        <h2 class="rv"><em>1,7 segundos</em> por animal en un teléfono de gama media</h2>
+        <div class="row rv">
+          <div class="stat"><div class="l">Galaxy A15 · requisito ≤ 2 s</div><div class="n">1,7<small>s</small></div></div>
+          <div class="stat"><div class="l">Galaxy Z Fold5</div><div class="n">1,05<small>s</small></div></div>
+          <div class="stat"><div class="l">moto g15</div><div class="n">≈ 2,5<small>s</small></div></div>
+        </div>
+        <div class="tw rv" style="margin-top:calc(var(--u)*3)"><table class="tbl sm">
+          <thead><tr><th>Modelo de CC</th><th>Tamaño</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>32 bits</td><td>11,9 MB</td><td>Idéntico a PyTorch</td></tr>
+            <tr><td>16 bits</td><td>6,0 MB</td><td><span class="st">Equivalente · H3 se cumple</span></td></tr>
+            <tr><td>8 bits</td><td>menor</td><td><span class="st risk">Cambia la CC de hasta el 30 % de los animales</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="foot rv">A15: promedio de 10 mediciones, todas por debajo de 2 s, desde «Calcular» hasta el resultado. Cada foto se prepara mientras se saca la siguiente. La app integra la versión de 32 bits.</p>
+      </div>
+      <div class="phones rv">
+        <div class="phone"><img src="img/r071_precision.jpg" alt="Rodea 0.7.1: precisión medida del modelo y tiempos del cálculo"></div>
+      </div>
+    </div>
   </div>
   
 </section>
