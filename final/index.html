@@ -169,6 +169,7 @@ body.first .brand{opacity:0}
 body.nohud .hud,body.nohud .brand,body.nohud .bar-top,body.nohud .slidebar{opacity:0}
 .hud,.brand,.bar-top{transition:opacity .4s}
 /* versión publicada: sin cronómetro ni orador, con marca, unidad y avance */
+body:not(.cronometro) .timer,body:not(.cronometro) .bar-top{display:none}
 body.public .spk,body.public .timer,body.public .notes,body.public .bar-top{display:none}
 /* pie: avance según la slide */
 .brand .pill{font-size:12px;padding:7px 14px;color:var(--c2)}
@@ -598,6 +599,20 @@ body.inap .apnav{display:flex}
 </section>
 
 <section class="slide" data-act="1" data-spk="B" data-t="150" data-scene="">
+  <style>
+  /* Video de vacas para la demo (solo en la copia local: no se publica). Con él, el video a la izquierda y los pasos a la derecha. */
+  .demo-vacas{display:none;height:auto;width:100%;aspect-ratio:16/9}
+  .demo-vacas video{object-fit:contain;background:#000}
+  .demo-media.vacas .demo-vacas{display:block}
+  .demo-media.vacas .media,.demo-media.vacas .phones{display:none}
+  .demo-media.vacas{order:-1}
+  .split:has(.demo-media.vacas){grid-template-columns:minmax(0,1.9fr) minmax(0,.75fr);gap:calc(var(--u)*3)}
+  /* Con el video, la columna derecha queda para la ventana del celular: solo el título, chico. */
+  .split:has(.demo-media.vacas) .steps,.split:has(.demo-media.vacas) .foot{display:none}
+  .split:has(.demo-media.vacas) h2{font-size:max(18px,calc(var(--u)*3.4));line-height:1.15}
+  .split:has(.demo-media.vacas) .kicker{font-size:max(11px,calc(var(--u)*1.5))}
+  .split:has(.demo-media.vacas)>div:not(.demo-media){align-self:start}
+  </style>
   <div class="panel bare stage">
     <div class="split">
       <div>
@@ -615,6 +630,7 @@ body.inap .apnav{display:flex}
         
       </div>
       <div class="demo-media rv" id="demoMedia">
+        <figure class="clip demo-vacas"><video src="demo-video/demo-vacas-8m28s.mp4" muted playsinline preload="auto" loop controls controlslist="nodownload nofullscreen noplaybackrate noremoteplayback" disablepictureinpicture aria-label="Video de vacas para fotografiar en la demo"></video></figure>
         <div class="media"><figure class="clip demo-rec"><video src="img/demo-rodea.mp4" muted playsinline preload="auto" aria-label="Grabación de la demo de Rodea"></video></figure></div>
         <div class="phones sm">
           <div class="phone"><img src="img/r071_falta.jpg" alt="Rodea 0.7.1: aviso de que no se detectó la vaca"></div>
@@ -1259,7 +1275,7 @@ body.inap .apnav{display:flex}
       <div class="lane2 rv"><div class="ll"><b>Teléfono</b>sin señal<div class="tks"><i class="tk" title="Flutter"><svg><use href="#i-flutter"/></svg></i><i class="tk" title="Dart"><svg><use href="#i-dart"/></svg></i><i class="tk" title="Android"><svg><use href="#i-android"/></svg></i></div></div>
         <div class="boxes"><div class="bx"><b>Foto</b><span>con guía de encuadre</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Detector</b><span>EfficientDet-Lite0 · 16 bits · 7,3 MB</span></div><span class="ar">→</span><div class="bx"><b>Recorte</b><span>al animal · 5 recuadros</span></div><span class="ar">→</span><div class="bx key"><b><i class="tk"><svg><use href="#i-tensorflow"/></svg></i>Modelo CC</b><span>MobileNetV3 · 32 bits · 11,9 MB</span></div><span class="ar">→</span><div class="bx"><b>Resultado</b><span>CC + precisión medida</span></div></div></div>
       <div class="lane2 rv"><div class="ll"><b>Nube</b>cuando hay señal<div class="tks"><i class="tk" title="Firebase"><svg><use href="#i-firebase"/></svg></i></div></div>
-        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>control de nitidez · cola local</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Re-puntuación</b><span>diseñada, pendiente</span></div></div></div>
+        <div class="boxes"><div class="bx"><b>Rodea Campo</b><span>control de nitidez · cola local</span></div><span class="ar">→</span><div class="bx"><b><i class="tk"><svg><use href="#i-firebase"/></svg></i>Firebase</b><span>Auth · Firestore · Storage · reglas del ciego</span></div><span class="ar">→</span><div class="bx"><b>Rodea Panel</b><span>web: puntuación y exportación</span></div><span class="ar">→</span><div class="bx plan"><b><i class="tk"><svg><use href="#i-fastapi"/></svg></i>Recálculo en el servidor</b><span>con modelos nuevos · diseñado, pendiente</span></div></div></div>
       <div class="lane2 rv"><div class="ll"><b>Modelo</b>cómo aprendió<div class="tks"><i class="tk" title="Python"><svg><use href="#i-python"/></svg></i><i class="tk" title="PyTorch"><svg><use href="#i-pytorch"/></svg></i></div></div>
         <div class="boxes"><div class="bx"><b>1 · A mirar</b><span>más de un millón de imágenes generales (ImageNet)</span></div><span class="ar">→</span><div class="bx"><b>2 · A puntuar</b><span>118 vacas de otra raza, vistas desde arriba</span></div><span class="ar">→</span><div class="bx key"><b>3 · Nuestras vacas</b><span>99 animales de razas argentinas: ¿mejora?</span></div></div></div>
     </div>
@@ -1521,6 +1537,8 @@ function boot(){if(GL){try{setup3D()}catch(e){console.warn('3D desactivado:',e);
 function encajar(){const s=slides[cur],p=s&&s.querySelector('.panel');if(!p)return;p.style.removeProperty('--u');const cs=getComputedStyle(s);let k=1;for(let j=0;j<5;j++){const d=innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=p.offsetHeight;if(h<=d)break;k*=Math.max(.6,d/h*.99);p.style.setProperty('--u','calc(min(1vh,.5625vw)*'+k.toFixed(3)+')')}}
 addEventListener('resize',encajar);addEventListener('load',encajar);if(document.fonts)document.fonts.ready.then(encajar);
 addEventListener('hashchange',()=>{const hm=/^#s(\d+)$/.exec(location.hash);if(hm)go(clamp(+hm[1]-1,0,NSL-1))});
+(()=>{const m=document.getElementById('demoMedia'),v=m&&m.querySelector('.demo-vacas video');if(!v)return;const ok=()=>m.classList.add('vacas');if(v.readyState>=2)ok();else v.addEventListener('loadeddata',ok,{once:true});v.closest('figure').addEventListener('click',e=>e.stopPropagation());addEventListener('keydown',e=>{if(!m.closest('.slide').classList.contains('active')||!m.classList.contains('vacas')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='k'){v.paused?v.play().catch(()=>{}):v.pause()}else if(k==='j'){v.currentTime=Math.max(0,v.currentTime-5)}else if(k==='l'){v.currentTime=Math.min(v.duration||1e9,v.currentTime+5)}});addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.ctrlKey&&!e.metaKey&&!(e.target.matches&&e.target.matches('input,textarea'))&&v.readyState>=2)m.classList.toggle('vacas')})})();
+addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&!e.ctrlKey&&!e.metaKey&&!(e.target.matches&&e.target.matches('input,textarea')))document.body.classList.toggle('cronometro')});
 window.deck={go:n=>go(n),get current(){return cur},scenes:Object.keys(SCENES)};
 const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 Promise.race([fontsReady,new Promise(r=>setTimeout(r,2500))]).then(boot);
