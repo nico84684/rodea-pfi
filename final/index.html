@@ -802,26 +802,28 @@ body.inap .apnav{display:flex}
 
 <section class="slide" data-act="2" data-spk="B" data-t="72" data-scene="">
   <div class="panel bare stage">
-    <style>.pq{margin:0 0 calc(var(--u)*1.2);font-size:max(14px,calc(var(--u)*2.5));line-height:1.3;color:var(--soft)}.pq b{color:var(--ink)}</style>
+    <style>.pq{margin:0 0 calc(var(--u)*1.2);font-size:max(14px,calc(var(--u)*2.5));line-height:1.3;color:var(--soft)}.pq b{color:var(--ink)}.ver{display:grid;margin-top:calc(var(--u)*.6)}.ver>div{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:calc(var(--u)*1.6);align-items:baseline;padding:calc(var(--u)*1.3) 0;border-top:1px solid var(--line);font-size:max(14px,calc(var(--u)*2.6));line-height:1.3}.ver span{color:var(--soft)}.ver b{color:var(--ink);font-weight:600}.ver b.mal{color:var(--risk)}</style>
     <p class="kicker rv">11 · Recorte y sintéticas</p>
     <h2 class="rv">Recortar la foto ayudó; <em>las vacas generadas, todavía no</em></h2>
     <div class="split even">
       <div class="box2 rv">
-        <p class="h3">Campos nuevos, como el del productor · foto recortada</p>
+        <p class="h3">Campos nuevos, como el del productor</p>
         <div class="hb"><div class="t">Responder siempre el promedio <b>0,83</b></div><div class="track"><i style="--w:83%;--c:var(--mute)"></i></div></div>
-        <div class="hb"><div class="t">Solo vacas reales <b>0,78<small style="font-family:var(--body);font-weight:600;font-size:.62em;margin-left:.3em;color:var(--mute)">no se puede afirmar que le gane</small></b></div><div class="track"><i style="--w:78%;--c:var(--c2)"></i></div></div>
-        <div class="hb"><div class="t">Reales + sintéticas, el de la app <b>0,73<small style="font-family:var(--body);font-weight:600;font-size:.68em;margin-left:.3em;color:var(--c1)">−12 %</small></b></div><div class="track"><i style="--w:73%;--c:var(--ok)"></i></div></div>
-        <p class="say">Le gana al promedio, <em>pero todavía no ordena:</em> por eso la app dice «orientativa».</p>
+        <div class="hb"><div class="t">Rodea, con la foto recortada <b>0,73</b></div><div class="track"><i style="--w:73%;--c:var(--ok)"></i></div></div>
+        <p class="say">Le gana por poco; con la foto completa, perdía. <em>Todavía no ordena:</em> por eso la app dice «orientativo».</p>
       </div>
       <div class="box2 rv">
-        <p class="h3">Campos ya vistos · foto completa · 269 vacas generadas</p>
+        <p class="h3">Vacas generadas con inteligencia artificial</p>
         <p class="pq"><b>Para qué:</b> casi no hay vacas reales muy flacas ni muy gordas</p>
-        <div class="hb"><div class="t">Solo vacas reales <b>0,60</b></div><div class="track"><i style="--w:60%;--c:var(--c2)"></i></div></div>
-        <div class="hb"><div class="t">Reales + sintéticas <b>0,72<small style="font-family:var(--body);font-weight:600;font-size:.68em;margin-left:.3em;color:var(--risk)">+20 %</small></b></div><div class="track"><i style="--w:72%;--c:var(--risk)"></i></div></div>
-        <p class="say">Acá empeoran; en campos nuevos, no. <em>No podemos afirmar que ayuden:</em> en los extremos falta con qué medirlo.</p>
+        <div class="ver">
+          <div><span>Campos conocidos</span><b class="mal">+20 % de error</b></div>
+          <div><span>Campos nuevos</span><b>con ellas le gana al promedio; sin ellas, no se puede afirmar</b></div>
+          <div><span>Extremos</span><b>faltan vacas reales para medirlo</b></div>
+        </div>
+        <p class="say">Por eso las dejamos, <em>aunque no probamos que ayuden.</em></p>
       </div>
     </div>
-    <p class="foot rv">MAE: error medio en puntos de la escala 1–9. Recorte: seis semillas, dejando afuera una jornada por vez. Sintéticas, solo en entrenamiento; cambio del MAE (IC 95 %). Jornadas ya vistas, foto completa: +0,12 (0,06 a 0,18) con un evaluador, en las barras, y +0,15 (0,08 a 0,23) con tres*. Jornadas nuevas: −0,01 (−0,07 a 0,06)* con foto completa y −0,05 (−0,13 a 0,02) con recorte, en las barras. *Posterior a la entrega.</p>
+    <p class="foot rv">Error medio en puntos de la escala 1 a 9. Detalle de las corridas: anexo A12.</p>
   </div>
   
 </section>
